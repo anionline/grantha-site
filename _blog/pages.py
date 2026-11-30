@@ -140,7 +140,53 @@ def home(design_dir):
     if n != 1:
         sys.exit("home: reader icon not found")
     body = body.replace('href="#how"', 'href="/#how"').replace('href="#top"', 'href="/"')
+    body = promise_second(body)
+    body, css = views_inline(body, css, design_dir)
     return body, css
+
+
+def section(body, sid):
+    """(start, end) of <section id="sid"> … </section>."""
+    i = body.index(f'<section id="{sid}"')
+    return i, find_block(body, "section", i)[1]
+
+
+def promise_second(body):
+    """Ani, 30 Nov: "Let your people and your AI work from one context" is the second section, right after the hero.
+    It joins the hero's sea: the hero's wave moves to the bottom of the promise, and the promise's top wave goes."""
+    hs, he = section(body, "top")
+    hero = body[hs:he]
+    w0 = hero.rindex('<svg viewBox="0 0 1440 120"')
+    w1 = hero.index("</svg>", w0) + 6
+    wave = hero[w0:w1]
+    hero = hero[:w0] + hero[w1:]
+    cs, ce = section(body, "close")
+    close = body[cs:ce]
+    t0 = close.index("<svg")
+    t1 = close.index("</svg>", t0) + 6
+    close = close[:t0] + '<canvas class="water" aria-hidden="true"></canvas>' + close[t1:]
+    close = close.replace('<section id="close" style="', '<section id="promise" class="ss-hero ss-promise" style="', 1)
+    close = close[:close.rindex("</section>")] + wave + "\n</section>"
+    rest = body[he:cs] + body[ce:]
+    return body[:hs] + hero + "\n\n<!-- 2 · THE PROMISE (moved up, Ani 30 Nov) -->\n" + close + rest
+
+
+def views_inline(body, css, design_dir):
+    """Ani, 30 Nov: the three views from the SeaScape page (tabs: Executive, Manager, Employee) replace the
+    figure in 02 Better answers. The SeaScape page itself is removed."""
+    sbody, scss = seascape(design_dir)
+    vs, ve = section(sbody, "views")
+    views = sbody[vs:ve]
+    f0 = views.index("<figure")
+    f1 = find_block(views, "figure", f0)[1]
+    fig = views[f0:f1]
+    a0, a1 = section(body, "answers")
+    ans = body[a0:a1]
+    g0 = ans.index("<figure")
+    g1 = find_block(ans, "figure", g0)[1]
+    ans = ans[:g0] + fig + ans[g1:]
+    body = body[:a0] + ans + body[a1:]
+    return body, css + "\n/* SeaScape views (board 8) */\n" + scss
 
 
 def seascape(design_dir):

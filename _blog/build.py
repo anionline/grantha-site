@@ -373,7 +373,8 @@ def build_home():
         description="Do you know what your AI knows about your company’s work? SeaSand gives your people and your AI one context: lower AI cost, better answers, and derived knowledge to build on.",
         current="home", body=body, css=board_css(css),
         js=("if (location.hash === '#hiring') location.replace('/hiring/');  /* old links to the Hiring section */\n"
-            + COVER_FX_JS + pages.band_fx_call("#top.ss-hero", bubbles=False) + HUSH_JS),  # no bubbles on home (Ani, 30 Nov)
+            + COVER_FX_JS + pages.band_fx_call("#top.ss-hero", bubbles=False) + HUSH_JS  # no bubbles on home (Ani, 30 Nov)
+            + pages.SEASCAPE_JS),  # the three views' tabs (Ani, 30 Nov)
     ))
 
 
@@ -490,8 +491,7 @@ def clean_stale():
 
 
 if __name__ == "__main__":
-    build_home()
-    build_seascape_redirect()
+    build_home()  # the SeaScape page is removed (Ani, 30 Nov); its three views are on home
     build_hiring()
     build_index()
     for i in range(len(posts)):
