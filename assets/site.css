@@ -69,3 +69,23 @@
 
 /* SeaScape: the three views switch in place */
 .ss-viewset > [hidden] { display: none !important; }
+
+/* 01 · the rocket lands (Ani, 30 Nov). Without motion, or before it is armed, it simply stands on its pad. */
+.rk .rk-ship, .rk .rk-burn, .rk .rk-legs, .rk .rk-puff, .rk .rk-glow { transform-box: fill-box; }
+.rk .rk-burn, .rk .rk-glow, .rk .rk-puff { opacity: 0; }
+.rk .rk-burn { transform-origin: 50% 0; }
+.rk .rk-legs { transform-origin: 50% 0; }
+.rk .rk-puff { transform-origin: 50% 50%; }
+.rk.armed:not(.go) .rk-ship { transform: translateY(-420px); }
+.rk.go .rk-ship { animation: rk-descend 3.4s cubic-bezier(.15,.65,.25,1) both; }
+.rk.go .rk-burn { animation: rk-burn 3.4s linear both; }
+.rk.go .rk-burn .rk-core { animation: rk-flicker .09s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+.rk.go .rk-legs { animation: rk-legs 3.4s ease-out both; }
+.rk.go .rk-glow { animation: rk-glow 3.4s ease-out both; }
+.rk.go .rk-puff { animation: rk-puff 3.4s ease-out both; }
+@keyframes rk-descend { 0% { transform: translateY(-420px); } 72% { transform: translateY(-22px); } 100% { transform: translateY(0); } }
+@keyframes rk-burn { 0% { opacity: 1; transform: scaleY(1.25); } 78% { opacity: 1; transform: scaleY(.85); } 92% { opacity: .6; transform: scaleY(.35); } 100% { opacity: 0; transform: scaleY(.1); } }
+@keyframes rk-flicker { from { transform: scaleY(.82); } to { transform: scaleY(1.08); } }
+@keyframes rk-legs { 0%, 55% { transform: scaleY(.2); } 80%, 100% { transform: scaleY(1); } }
+@keyframes rk-glow { 0%, 45% { opacity: 0; } 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes rk-puff { 0%, 82% { opacity: 0; transform: scale(.4); } 90% { opacity: .75; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }

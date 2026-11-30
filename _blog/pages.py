@@ -140,6 +140,7 @@ def home(design_dir):
     if n != 1:
         sys.exit("home: reader icon not found")
     body = body.replace('href="#how"', 'href="/#how"').replace('href="#top"', 'href="/"')
+    body = rocket_lands(body)
     body = promise_second(body)
     body, css = views_inline(body, css, design_dir)
     return body, css
@@ -262,6 +263,50 @@ def seascape(design_dir):
     body = hero_band(body, hush=False)
     body = people(body, "s")
     return body, css
+
+
+# ---------- 01 · the rocket lands (Ani, 30 Nov: "have the rocket land ... animate it") ----------
+OLD_ROCKET = re.compile(r'<svg viewBox="66 34 88 356" aria-hidden="true" style="width: 40px; height: auto; display: block">.*?</svg>', re.S)
+NEW_ROCKET = """<svg class="rk" viewBox="0 0 170 430" aria-hidden="true" style="width: 120px; height: auto; display: block; overflow: hidden">
+<defs><radialGradient id="rk-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6d48f" stop-opacity=".9"/><stop offset="1" stop-color="#f6d48f" stop-opacity="0"/></radialGradient></defs>
+<ellipse class="rk-glow" cx="85" cy="404" rx="70" ry="16" fill="url(#rk-glow)"/>
+<g class="rk-ship">
+  <g class="rk-burn"><path d="M73 396 C75 428 79 448 85 474 C91 448 95 428 97 396 Z" fill="#c9a46c"/><path class="rk-core" d="M79 396 C81 418 83 432 85 448 C87 432 89 418 91 396 Z" fill="#fbf8f2" opacity=".8"/></g>
+  <path d="M85 120 C97 134 103 154 103 176 L103 380 L67 380 L67 176 C67 154 73 134 85 120 Z" fill="#fbf8f2"/>
+  <rect x="67" y="276" width="36" height="5" fill="#264f86"/>
+  <rect x="67" y="330" width="36" height="3" fill="#c9a46c"/>
+  <path d="M79 380 L91 380 L89 394 L81 394 Z" fill="#dbe4ef"/>
+  <g class="rk-legs"><path d="M67 332 L47 380 L45 396 L51 396 L67 380 Z" fill="#dbe4ef"/><path d="M103 332 L123 380 L125 396 L119 396 L103 380 Z" fill="#dbe4ef"/></g>
+</g>
+<ellipse class="rk-puff rk-puff-l" cx="52" cy="398" rx="22" ry="9" fill="#dbe4ef"/>
+<ellipse class="rk-puff rk-puff-r" cx="118" cy="398" rx="22" ry="9" fill="#dbe4ef"/>
+<rect x="18" y="396" width="134" height="7" fill="#c9a46c"/>
+<rect x="30" y="403" width="110" height="14" fill="#3d5f8f"/>
+<rect x="0" y="417" width="170" height="13" fill="#264f86"/>
+</svg>"""
+
+ROCKET_JS = """
+/* 01 · the rocket comes down on its flame, puts its legs out, lands and stays; again each time it scrolls into view. */
+(function () {
+  var rk = document.querySelector('svg.rk');
+  if (!rk) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  rk.classList.add('armed');
+  if (!('IntersectionObserver' in window)) { rk.classList.add('go'); return; }
+  new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (e.isIntersecting) { rk.classList.remove('go'); void rk.getBoundingClientRect(); rk.classList.add('go'); }
+    });
+  }, { threshold: 0.5 }).observe(rk);
+})();
+"""
+
+
+def rocket_lands(body):
+    body, n = OLD_ROCKET.subn(NEW_ROCKET, body)
+    if n != 1:
+        sys.exit("home: rocket not found")
+    return body
 
 
 SEASCAPE_JS = """

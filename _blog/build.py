@@ -374,7 +374,7 @@ def build_home():
         current="home", body=body, css=board_css(css),
         js=("if (location.hash === '#hiring') location.replace('/hiring/');  /* old links to the Hiring section */\n"
             + COVER_FX_JS + pages.band_fx_call("#top.ss-hero", bubbles=False) + HUSH_JS  # no bubbles on home (Ani, 30 Nov)
-            + pages.SEASCAPE_JS),  # the three views' tabs (Ani, 30 Nov)
+            + pages.SEASCAPE_JS + pages.ROCKET_JS),  # the three views' tabs; the rocket lands (Ani, 30 Nov)
     ))
 
 
