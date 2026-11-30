@@ -151,24 +151,73 @@ def section(body, sid):
     return i, find_block(body, "section", i)[1]
 
 
+def _svg_before(body, marker):
+    """The wave <svg> that sits right before a section marker or tag."""
+    i = body.index(marker)
+    j = body.rindex("<svg", 0, i)
+    k = body.index("</svg>", j) + 6
+    return body[j:k]
+
+
+def _svg_after(body, marker):
+    i = body.index(marker)
+    j = body.index("</section>", i) + len("</section>")
+    k = body.index("<svg", j)
+    return body[k:body.index("</svg>", k) + 6]
+
+
+# Ink and sand colours of a section → their sea-band equivalents (text, kickers, rules, hairlines, chart lines).
+TO_SEA = [
+    ("color: #151821", "color: #fbf8f2"), ('fill="#151821"', 'fill="#fbf8f2"'),
+    ("color: #5c5a52", "color: #dbe4ef"), ('fill="#5c5a52"', 'fill="#dbe4ef"'),
+    ("color: #6e5729", "color: #c9a46c"), ('fill="#6e5729"', 'fill="#c9a46c"'),
+    ("background: #264f86", "background: #c9a46c"),
+    ('stroke="#264f86"', 'stroke="#fbf8f2"'), ('fill="#264f86"', 'fill="#fbf8f2"'),
+    ('stroke="#e4dccd"', 'stroke="#4d6d9b"'), ('stroke="#d8cfbf"', 'stroke="#5873a0"'),
+    ("1px solid #d8cfbf", "1px solid #5873a0"), ("1px solid #151821", "1px solid #fbf8f2"), ("2px solid #151821", "2px solid #fbf8f2"),
+    ('fill="#a8a9a3"', 'fill="#a8bcd8"'), ("color: #a8a9a3", "color: #a8bcd8"),
+    ('fill="#6e7079"', 'fill="#a8bcd8"'), ('fill="#8a6d33"', 'fill="#c9a46c"'), ("color: #8a6d33", "color: #c9a46c"),
+    ('fill="#bfb4a2"', 'fill="#7f97ba"'),
+    ('fill="#e9eef5"', 'fill="#3d5f8f"'),  # chart call-out box
+]
+
+
+def sea_band(sec, wave_in, wave_out):
+    """Put a sand section on a full-width sea band, with the waves in and out."""
+    sec = sec.replace("border-top: 1px solid #d8cfbf; ", "")
+    for a, b in TO_SEA:
+        sec = sec.replace(a, b)
+    return (wave_in + '\n<div class="ss-sea-band" style="background: #264f86; color: #fbf8f2; overflow: hidden">\n'
+            + sec + ("\n" + wave_out if wave_out else "") + "\n</div>")
+
+
 def promise_second(body):
     """Ani, 30 Nov: "Let your people and your AI work from one context" is the second section, right after the hero.
-    It joins the hero's sea: the hero's wave moves to the bottom of the promise, and the promise's top wave goes."""
-    hs, he = section(body, "top")
-    hero = body[hs:he]
-    w0 = hero.rindex('<svg viewBox="0 0 1440 120"')
-    w1 = hero.index("</svg>", w0) + 6
-    wave = hero[w0:w1]
-    hero = hero[:w0] + hero[w1:]
+    Ani, 7:23 am: "readjust the backgrounds so it's not blue after blue or sand after sand". The bands now alternate:
+    hero sea · promise sand · why now sea · how it works sand · 01 cost sea · 02 answers sand · 03 knowledge sea."""
+    wave_in = _svg_before(body, '<section id="cost"')   # sand above, sea below
+    wave_out = _svg_after(body, '<section id="cost"')   # sea above, sand below
+    # The promise, moved up, on sand.
     cs, ce = section(body, "close")
     close = body[cs:ce]
     t0 = close.index("<svg")
-    t1 = close.index("</svg>", t0) + 6
-    close = close[:t0] + '<canvas class="water" aria-hidden="true"></canvas>' + close[t1:]
-    close = close.replace('<section id="close" style="', '<section id="promise" class="ss-hero ss-promise" style="', 1)
-    close = close[:close.rindex("</section>")] + wave + "\n</section>"
-    rest = body[he:cs] + body[ce:]
-    return body[:hs] + hero + "\n\n<!-- 2 · THE PROMISE (moved up, Ani 30 Nov) -->\n" + close + rest
+    close = close[:t0] + close[close.index("</svg>", t0) + 6:]
+    close = close.replace('<section id="close" style="background: #264f86; color: #fbf8f2;',
+                          '<section id="promise" class="ss-promise" style="background: #f3ebdd; color: #151821;', 1)
+    close = (close.replace('fill="#dbe4ef"', 'fill="#5c5a52"').replace("padding: 56px 40px 96px", "padding: 88px 40px 96px"))
+    body = body[:cs] + body[ce:]
+    hs, he = section(body, "top")
+    body = body[:he] + "\n\n<!-- 2 · THE PROMISE (moved up and on sand, Ani 30 Nov) -->\n" + close + body[he:]
+    # Why now and 03 knowledge go onto sea bands; How it works loses its hairline (sea comes before it now).
+    w0 = body.index("<!-- 2 · WHY NOW")
+    ws = body.index("<section", w0)
+    we = find_block(body, "section", ws)[1]
+    body = body[:ws] + sea_band(body[ws:we], wave_in, wave_out) + body[we:]
+    ks, ke = section(body, "knowledge")
+    body = body[:ks] + sea_band(body[ks:ke], wave_in, "") + body[ke:]
+    hs2, he2 = section(body, "how")
+    body = body[:hs2] + body[hs2:he2].replace("border-top: 1px solid #d8cfbf; ", "", 1) + body[he2:]
+    return body
 
 
 def views_inline(body, css, design_dir):
