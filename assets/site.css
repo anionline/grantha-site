@@ -111,3 +111,8 @@
   .ss-viewset .ss-scape > div:last-child > .ss-aipanel { grid-column: 2; grid-row: 2 / span 2; border-top: 0 !important; border-left: 2px solid #c9a46c; align-self: stretch; }
   .ss-viewset .ss-aipanel .ss-aistats > div > span:nth-child(2) { font-size: 16px !important; }
 }
+
+/* Hero outcomes on phones: no stray dots at the start of a wrapped line (30 Nov, four outcomes). */
+@media (max-width: 720px) {
+  #top p[style*="flex-wrap"] > span[aria-hidden="true"] { display: none; }
+}

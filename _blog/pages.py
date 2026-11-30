@@ -117,6 +117,10 @@ def home(design_dir):
 CO_CONTEXT_HEADS = [
     ("work from one context.</h2>", "work from one <span style=\"white-space:nowrap\">Co-context™</span> layer.</h2>"),
     (">One layer under every AI.</h2>", ">One <span style=\"white-space:nowrap\">Co-context</span> layer under every AI.</h2>"),
+    # Ani, 30 Nov 1:32 pm: "It's missing the human getting context as well...in the hero section of the home page."
+    ('<span>Better answers</span><span aria-hidden="true" style="color: #c9a46c">·</span>',
+     '<span>Better answers</span><span aria-hidden="true" style="color: #c9a46c">·</span>'
+     '<span>Context for your people</span><span aria-hidden="true" style="color: #c9a46c">·</span>'),
     # Ani, 30 Nov 10:31 am: "this sentence is too complicated"
     (">What your people and your AI work out becomes the base for what you build next.</h2>",
      ">Build on everything your people and your AI learn.</h2>"),
