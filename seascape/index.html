@@ -605,6 +605,7 @@ function initCover(fig, GEO, SANDMASK) {
   }
   for (var j = 0; j < 14; j++) { spawn(Math.random() < 0.5); bubbles[j].y = Math.random(); }
   function drawBubbles(dt, t) {
+    if (G.bubbles === false) return;  /* CIT&S: off on the home hero (Ani, 30 Nov) */
     if (Math.random() < dt * 1.6) spawn(true);
     if (Math.random() < dt * 0.9) spawn(false);
     ctx.save();

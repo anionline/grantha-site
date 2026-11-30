@@ -16,8 +16,9 @@ NO_SAND = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAA
 BAND_GEO = '{"pearl": [0, 0, 0], "shell": [0.86, 1.04, 0.22], "floor": 1.0, "light": [0.8, -0.45]}'
 
 
-def band_fx_call(selector):
-    return f'initCover(document.querySelector("{selector}"), {BAND_GEO}, "{NO_SAND}");\n'
+def band_fx_call(selector, bubbles=True):
+    geo = BAND_GEO if bubbles else BAND_GEO[:-1] + ', "bubbles": false}'
+    return f'initCover(document.querySelector("{selector}"), {geo}, "{NO_SAND}");\n'
 
 
 # ---------- people, drawn (Ani, 29 Nov: "make the human icon a lot better") ----------

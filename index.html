@@ -663,6 +663,7 @@ function initCover(fig, GEO, SANDMASK) {
   }
   for (var j = 0; j < 14; j++) { spawn(Math.random() < 0.5); bubbles[j].y = Math.random(); }
   function drawBubbles(dt, t) {
+    if (G.bubbles === false) return;  /* CIT&S: off on the home hero (Ani, 30 Nov) */
     if (Math.random() < dt * 1.6) spawn(true);
     if (Math.random() < dt * 0.9) spawn(false);
     ctx.save();
@@ -840,7 +841,7 @@ function initCover(fig, GEO, SANDMASK) {
   } else { mask.addEventListener('load', function () { frame(t0 + 3000); }); if (rImg) rImg.addEventListener('load', function () { frame(performance.now()); }); }
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (still && !raf) frame(performance.now()); }, 150); });
 }
-initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": [0.86, 1.04, 0.22], "floor": 1.0, "light": [0.8, -0.45]}, "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=");
+initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": [0.86, 1.04, 0.22], "floor": 1.0, "light": [0.8, -0.45], "bubbles": false}, "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=");
 /* Hero headline on the sea floor: sand settles over it and the pointer blows it off (from the "SeaSand is coming soon" home, 12 Nov). Verbatim. */
 (function () {
   var h = document.querySelector('#stealth .hush');
