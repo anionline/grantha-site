@@ -1,0 +1,69 @@
+/* SeaSand shared shell, on every page (Ani, 29 Nov: "ensure uniformity of design").
+   One header and nav with a Talk to us action, one ink footer, one light theme (sand ground, sea bands). */
+
+/* Header: the same sticky sea bar everywhere, with the action at the end of the nav */
+.bar .top nav ul { align-items: center; }
+.bar .top nav .cta a { background: #fbf8f2; color: #264f86 !important; font-weight: 600; padding: 10px 18px; border-bottom: 0 !important; }
+.bar .top nav .cta a:hover { background: #ffffff; }
+@media (max-width: 759px) {
+  .bar .top { gap: 10px; }
+  .bar .top nav { width: 100%; }
+  .bar .top nav ul { flex-wrap: nowrap; overflow-x: auto; gap: 4px 20px; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .bar .top nav ul::-webkit-scrollbar { display: none; }
+  .bar .top nav li { flex: none; }
+}
+
+/* Footer: ink, the same on every page */
+.ss-foot { background: #151821; color: #a8a9a3; font-size: 14px; }
+.ss-foot .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 32px; padding-block: 36px 44px; }
+.ss-foot .lockup { height: 22px; }
+.ss-foot nav { display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.ss-foot a { color: #a8a9a3; text-decoration: none; }
+.ss-foot a:hover { color: #f3ebdd; text-decoration: underline; }
+.ss-foot .addr-small { font-family: 'IBM Plex Mono', monospace; user-select: all; }
+
+/* Every top sea band carries the moving water, the sun shafts and the drifting motes */
+.sea-sub > canvas.fx { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: 0; pointer-events: none; }
+
+/* Hiring page (moved from the home page, 29 Nov) */
+.hiring .body { min-width: 0; display: flex; flex-direction: column; gap: 40px; }
+.hiring h2 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; max-width: 22ch; }
+.hiring .lede { margin: 0; max-width: 60ch; font-size: 18px; color: var(--text-2); }
+.hiring .roles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
+.hiring .role { display: grid; grid-template-columns: 1fr; gap: 6px 40px; padding-block: 26px; border-bottom: 1px solid var(--hair); }
+@media (min-width: 760px) { .hiring .role { grid-template-columns: minmax(0, 1fr) 140px; } }
+.hiring .role h3 { margin: 0; font-family: var(--display); font-weight: 500; font-size: 23px; line-height: 1.25; letter-spacing: -0.01em; }
+.hiring .role p { margin: 0; max-width: 60ch; color: var(--text-2); }
+.hiring .role .area { font-family: var(--mono); font-size: 13px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-2); }
+@media (min-width: 760px) { .hiring .role .area { grid-column: 2; grid-row: 1 / span 2; text-align: right; padding-top: 6px; } }
+.hiring .reach { --reach: var(--gold); display: grid; gap: 12px; padding-top: 8px; color: var(--reach); font-family: var(--mono); }
+.hiring .reach p { margin: 0; max-width: 60ch; font-family: var(--mono); font-size: 14px; font-weight: 400; line-height: 1.6; }
+.hiring .addr-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.hiring .addr { font-family: var(--mono); font-size: clamp(18px, 2vw, 22px); color: var(--reach); user-select: all; overflow-wrap: anywhere; }
+.hiring .copy { font: 400 13px/1 var(--mono); letter-spacing: 1.5px; text-transform: uppercase; min-height: 44px; padding: 0 16px; cursor: pointer; background: transparent; color: var(--reach); border: 1px solid currentColor; border-radius: 0; }
+.hiring .copy:hover { background: var(--reach); color: var(--ground); }
+
+/* Home and SeaScape (designs from the Positioning thread's canvas, boards 7 and 8) */
+.ss-page { font-family: 'Noto Sans JP', system-ui, sans-serif; color: #151821; background: #f3ebdd; }
+.ss-page h1, .ss-page h2, .ss-page h3, .ss-page p { margin: 0; }
+.ss-page .ss-pad { box-sizing: border-box; padding-left: max(48px, env(safe-area-inset-left, 0px)) !important; padding-right: max(48px, env(safe-area-inset-right, 0px)) !important; }
+@media (max-width: 759px) { .ss-page .ss-pad { padding-left: max(16px, env(safe-area-inset-left, 0px)) !important; padding-right: max(16px, env(safe-area-inset-right, 0px)) !important; } }
+.ss-page section { scroll-margin-top: 96px; }
+
+/* Home hero: water, shafts and motes behind; the question lies on the sea floor (hush); sand grains blow off on hover */
+.ss-hero { position: relative; isolation: isolate; }
+.ss-hero > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+.ss-hero > canvas.water { z-index: 0; }
+.ss-hero > canvas.fx { z-index: 1; }
+.ss-hero > canvas.grains { z-index: 3; }
+.ss-hero > :not(canvas) { position: relative; z-index: 2; }
+.hush .ch { display: inline-block; white-space: pre; }
+@media (prefers-reduced-motion: no-preference) {
+  .hush:not(.split) { opacity: 0.78; filter: blur(0.6px); }
+  .hush .ch.settled { opacity: 0.22; filter: blur(2.5px); }
+  .hush .ch.settled { transition: opacity 2.4s ease .4s, filter 2.4s ease .4s; }
+  .hush .ch.settled.blown { opacity: 0.78; filter: blur(0.6px); transition: opacity .6s ease, filter .6s ease; }
+}
+
+/* SeaScape: the three views switch in place */
+.ss-viewset > [hidden] { display: none !important; }

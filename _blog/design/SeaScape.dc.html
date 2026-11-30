@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SeaScape — SeaSand</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;family=Noto+Sans+JP:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f3ebdd}
+a{color:#264f86}a:hover{color:#1b3a63}
+h1,h2,h3,p{margin:0}
+@keyframes ss-wave{from{transform:translateX(0)}to{transform:translateX(-1440px)}}
+@keyframes ss-draw{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+@keyframes ss-up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.ss-wave{animation:ss-wave 22s linear infinite}
+.ss-draw{stroke-dasharray:700;animation:ss-draw 2.6s ease-out both}
+.ss-up{animation:ss-up .7s ease-out both}
+@keyframes ss-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ss-grow{transform-origin:bottom;transform-box:fill-box;animation:ss-grow 1.4s ease-out both}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+@media (max-width: 720px){.ss-navlink{display:none}}
+@media (max-width: 1040px){.ss-oyster-inner{zoom:.8}}
+@media (max-width: 860px){.ss-oyster-inner{zoom:.68}}
+@media (max-width: 900px){.ss-scape{grid-template-columns:minmax(0,1fr)!important;align-items:stretch!important}.ss-scape>div:first-child{max-width:420px;margin:0 auto}.ss-mgrcard{grid-template-columns:minmax(0,1fr)!important}.ss-trend{grid-template-columns:minmax(0,1fr)!important}}
+@media (max-width: 720px){.ss-pad{padding-left:20px!important;padding-right:20px!important}.ss-scape{padding:24px 16px 28px!important;gap:24px!important}.ss-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}.ss-tabs button{padding:12px 10px!important;letter-spacing:1px!important;font-size:12px!important}.ss-oyster{display:none!important}.ss-oyster-m{display:flex!important}.ss-apptabs span{padding:8px 7px!important;font-size:10px!important;letter-spacing:.5px!important}.ss-aistats{grid-template-columns:minmax(0,1fr)!important}}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans JP', system-ui, sans-serif; color: #151821; background: #f3ebdd; min-height: 100vh">
+
+<!-- NAV -->
+<header style="background: #264f86">
+<div class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 22px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="/" aria-label="SeaSand home" style="display: flex; align-items: flex-end; gap: 8px; text-decoration: none; padding: 2px">
+<svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" style="display: block; outline: 1.8px solid #fbf8f2"><rect width="40" height="40" fill="#264f86"/><path d="M0 24.4 C6 21.6 14 21.6 20 24.4 S34 27.2 40 24.4 L40 40 L0 40 Z" fill="#c9a46c"/><path d="M0 21.4 C6 19.4 14 21.2 20 23.9 S34 25.8 40 21.4 L40 24.4 C34 27.2 26 27.2 20 24.4 S6 21.6 0 24.4 Z" fill="#fbf8f2"/></svg>
+<span style="font-family: 'Inter Tight', sans-serif; font-weight: 300; font-size: 41px; line-height: 30px; color: #f3ebdd">SeaSand</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a href="/#how" class="ss-navlink" style="color: #fbf8f2; text-decoration: none">How it works</a>
+<a href="/seascape/" class="ss-navlink" aria-current="page" style="color: #fbf8f2; text-decoration: underline; text-underline-offset: 6px">SeaScape</a>
+<a href="/blog/" class="ss-navlink" style="color: #fbf8f2; text-decoration: none">Ship’s Log</a>
+<a href="/sea-suite/" class="ss-navlink" style="color: #fbf8f2; text-decoration: none">Sea Suite</a>
+<a href="/hiring/" class="ss-navlink" style="color: #fbf8f2; text-decoration: none">Hiring</a>
+<a href="mailto:info@seasand.ai?subject=Talk%20to%20SeaSand" style="background: #fbf8f2; color: #264f86; text-decoration: none; font-weight: 600; padding: 12px 20px">Talk to us</a>
+</nav>
+</div>
+</header>
+
+
+
+<!-- 1 · SEASCAPE HERO -->
+<section id="top" style="background: #264f86; color: #fbf8f2; overflow: hidden">
+<div class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 56px; display: flex; flex-direction: column; gap: 22px">
+<div style="display: flex; flex-direction: column; gap: 14px">
+<span style="display: block; width: 48px; height: 2px; background: #c9a46c"></span>
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #c9a46c">SEASCAPE</span>
+</div>
+<h1 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(38px, 4.6vw, 64px); line-height: 1.06; letter-spacing: -1.5px; max-width: 980px; text-wrap: balance">See the work, and AI’s part in it.</h1>
+<p style="font-size: 20px; line-height: 1.55; max-width: 760px; color: #dbe4ef">SeaScape shows each person the work they own first, then where AI is helping, growing, drifting or holding back. One context underneath, three views on top.</p>
+</div>
+<svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 96px"><g class="ss-wave"><path d="M0 60 C120 47 240 40 360 40 S600 47 720 60 S960 80 1080 80 S1320 73 1440 60 C1560 47 1680 40 1800 40 S2040 47 2160 60 S2400 80 2520 80 S2760 73 2880 60 L2880 120 L0 120 Z" fill="#f3ebdd"/><path d="M0 50 C120 37 240 31 360 33 S600 45 720 58 S960 75 1080 72 S1320 61 1440 50 C1560 37 1680 31 1800 33 S2040 45 2160 58 S2400 75 2520 72 S2760 61 2880 50 L2880 60 C2760 73 2640 80 2520 80 S2280 73 2160 60 S1920 40 1800 40 S1560 47 1440 60 C1320 73 1200 80 1080 80 S840 73 720 60 S480 40 360 40 S120 47 0 60 Z" fill="#fbf8f2"/></g></svg>
+</section>
+
+<!-- 2 · THE THREE VIEWS -->
+<section id="views" class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 72px 40px 56px; display: flex; flex-direction: column; gap: 32px">
+<div style="display: flex; flex-direction: column; gap: 16px; max-width: 820px">
+<span style="display: block; width: 48px; height: 2px; background: #264f86"></span>
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #6e5729">THREE VIEWS OF THE SAME WORK</span>
+<h2 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(30px, 3.4vw, 42px); line-height: 1.12; letter-spacing: -0.5px; text-wrap: balance">One change in Treasury, as the executive, the manager and the employee each see it.</h2>
+</div>
+<figure aria-label="SeaScape, three views of the same work in Treasury, in the style of a product screen. Executive: the CIO sees teams aligned, AI spend down 21 percent, Treasury aligned and Lending at risk. Manager: Dan K. reads Maya's weekly report and moves FX cut-off to Sam. Employee: Maya R. files her weekly report on wire limits. Sample." style="margin: 0; background: #fbf8f2; color: #151821; border: 1px solid #d8cfbf">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 16px 28px; border-bottom: 1px solid #d8cfbf; font-size: 13px; color: #5c5a52"><span>SeaScape · the same work, three views</span><span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #151821; background: #c9a46c; padding: 3px 10px">SAMPLE</span></div>
+<div role="tablist" aria-label="Views" class="ss-tabs" style="display: grid; grid-template-columns: repeat(3, minmax(132px, 1fr)); border-bottom: 1px solid #d8cfbf; overflow-x: auto">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="3">
+<button type="button" role="tab" aria-selected="{{ d.selected }}" onClick="{{ d.pick }}" style="font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 2px; text-align: left; cursor: pointer; background: {{ d.bg }}; color: {{ d.color }}; border: none; border-top: 3px solid {{ d.bar }}; padding: 14px 20px; min-height: 52px; white-space: nowrap">{{ d.tab }}</button>
+</sc-for>
+</div>
+<div class="ss-scape" style="display: grid; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 32px; padding: 32px 28px 36px; align-items: end; background: #e9eef5">
+<div style="display: flex; flex-direction: column; align-items: center; gap: 14px">
+<div style="position: relative; background: #3d5f8f; color: #fbf8f2; padding: 22px 22px; font-family: 'Inter Tight', sans-serif; font-size: 19px; line-height: 1.4; text-align: center; display: flex; flex-direction: column; gap: 14px; width: 100%; box-sizing: border-box"><span>{{ story.q1 }}</span><span>{{ story.q2 }}</span><span aria-hidden="true" style="position: absolute; left: 50%; margin-left: -12px; bottom: -12px; width: 0; height: 0; border-left: 12px solid transparent; border-right: 12px solid transparent; border-top: 12px solid #3d5f8f"></span></div>
+<span style="width: 112px; height: 112px; border-radius: 50%; background: #f3ebdd; border: 2px solid #264f86; display: inline-flex; align-items: center; justify-content: center; font-family: 'Inter Tight', sans-serif; font-size: 34px; font-weight: 500; color: #264f86; margin-top: 12px">{{ story.init }}</span>
+<span style="font-size: 14px; color: #5c5a52">{{ story.name }}</span>
+<span style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 500; letter-spacing: 3px; color: #264f86">{{ story.role }}</span>
+</div>
+<div style="min-width: 0; background: #ffffff; border: 1px solid #c9d3e0">
+<sc-if value="{{ view.exec }}" hint-placeholder-val="{{ true }}">
+<div style="background: #264f86; color: #fbf8f2; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 0 0 0 14px; flex-wrap: wrap"><span style="display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 50%; background: #fbf8f2; color: #264f86; border: 1.5px solid #264f86; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; flex: none">CIO</span>The CIO</span><span class="ss-apptabs" style="display: flex"><span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; background: #fbf8f2; color: #264f86">OVERVIEW</span><span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #dbe4ef">REPORTS</span><span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #dbe4ef">PROJECTS</span></span></div>
+<div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 14px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap"><span style="font-size: 15px; font-weight: 600">Company overview</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #5c5a52"><span style="color: #264f86; border-bottom: 1.5px solid #264f86">WEEK</span> · QUARTER · YEAR</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><div style="flex: 1 1 120px; border: 1px solid #e4dccd; display: flex"><div style="flex: 1; padding: 12px 12px 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 500; color: #151821">96%</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #5c5a52">ALIGNED</span></div><div style="width: 54px; background: #f7f2e8; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #2f6b5a">▲ 4%</div></div><div style="flex: 1 1 120px; border: 1px solid #e4dccd; display: flex"><div style="flex: 1; padding: 12px 12px 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 500; color: #151821">$41K</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #5c5a52">AI SPEND</span></div><div style="width: 54px; background: #f7f2e8; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #2f6b5a">▼ 21%</div></div><div style="flex: 1 1 120px; border: 1px solid #e4dccd; display: flex"><div style="flex: 1; padding: 12px 12px 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 500; color: #151821">62%</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #5c5a52">ANSWERS REUSED</span></div><div style="width: 54px; background: #f7f2e8; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #2f6b5a">▲ 9%</div></div><div style="flex: 1 1 120px; border: 1px solid #e4dccd; display: flex"><div style="flex: 1; padding: 12px 12px 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 500; color: #151821">2</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #5c5a52">RED FLAGS</span></div><div style="width: 54px; background: #f7f2e8; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #c8321a">▲ 1</div></div><div style="flex: 1 1 120px; border: 1px solid #e9dcc3; display: flex"><div style="flex: 1; padding: 12px 12px 10px; display: flex; flex-direction: column; gap: 2px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 26px; font-weight: 500; color: #151821">14</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #8a6d33">AI AGENTS</span></div><div style="width: 54px; background: #f7f2e8; display: flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 12px; color: #2f6b5a">▲ 3</div></div></div>
+<div class="ss-trend" style="border: 1px solid #e4dccd; padding: 12px 14px; display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr); gap: 16px; align-items: center"><div><span style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #5c5a52">ALIGNMENT TREND</span><svg viewBox="0 0 420 120" aria-hidden="true" style="width: 100%; height: auto; display: block"><path d="M20 70 L120 62 L220 52 L320 42 L410 30 L410 104 L20 104 Z" fill="#e8dcc4"/><path d="M20 70 L120 62 L220 52 L320 42 L410 30" fill="none" stroke="#8a6d33" stroke-width="2.5"/><g font-family="IBM Plex Mono, monospace" font-size="11" fill="#8a6d33" text-anchor="middle"><text x="20" y="60">88</text><text x="120" y="52">90</text><text x="220" y="42">92</text><text x="320" y="32">94</text><text x="400" y="20">96</text></g><g font-family="IBM Plex Mono, monospace" font-size="10" fill="#5c5a52" text-anchor="middle"><text x="20" y="118">M</text><text x="120" y="118">T</text><text x="220" y="118">W</text><text x="320" y="118">T</text><text x="405" y="118">F</text></g></svg></div><div style="display: flex; flex-direction: column; gap: 10px; font-size: 13px; line-height: 1.45; color: #5c5a52"><span><b style="color: #151821">Alignment</b> is the share of answers, from people and AI, that use the current version.</span><span style="border: 1px solid #264f86; color: #264f86; padding: 6px 10px; text-align: center; font-size: 12px">Detailed overview</span></div></div>
+<span style="font-size: 15px; font-weight: 600">Your portfolio <span style="font-size: 11px; font-weight: 400; color: #5c5a52">· THIS WEEK</span></span>
+<div style="display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; font-size: 13px; color: #5c5a52; background: #f7f2e8; padding: 8px 12px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8a6d33; border: 1px solid #c9a46c; padding: 0 4px; margin-right: 6px">AI</span><span>Copilot, Gemini and 12 agents read from the same context</span><span style="color: #2f6b5a">98% same answer across them</span></div>
+<div style="display: flex; flex-wrap: wrap; gap: 10px"><div style="flex: 1 1 150px; border: 1px solid #e4dccd"><div style="background: #3d5f8f; color: #fbf8f2; padding: 8px 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600"><span>TREASURY</span><span style="color: #9fd3bf">96% ▲</span></div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 10px; letter-spacing: 1px; color: #5c5a52">PEOPLE</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 18px">8</span></div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 10px; letter-spacing: 1px; color: #5c5a52">AI USE</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 18px">▲ more</span></div></div></div><div style="flex: 1 1 150px; border: 1px solid #e4dccd"><div style="background: #3d5f8f; color: #fbf8f2; padding: 8px 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600"><span>LENDING</span><span style="color: #f2a594">71% ▼</span></div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 10px; letter-spacing: 1px; color: #5c5a52">PEOPLE</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 18px">11</span></div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 10px; letter-spacing: 1px; color: #5c5a52">AI USE</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 18px">▼ less</span></div></div></div><div style="flex: 1 1 150px; border: 1px solid #e4dccd"><div style="background: #3d5f8f; color: #fbf8f2; padding: 8px 12px; display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 600"><span>PAYMENTS</span><span style="color: #9fd3bf">92% ▲</span></div><div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px 12px"><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 10px; letter-spacing: 1px; color: #5c5a52">PEOPLE</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 18px">6</span></div><div style="display: flex; flex-direction: column; gap: 2px"><span style="font-size: 10px; letter-spacing: 1px; color: #5c5a52">AI USE</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 18px">▲ more</span></div></div></div></div>
+</div>
+</sc-if>
+<sc-if value="{{ view.mgr }}" hint-placeholder-val="{{ false }}">
+<div style="background: #264f86; color: #fbf8f2; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 0 0 0 14px; flex-wrap: wrap"><span style="display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 50%; background: #fbf8f2; color: #264f86; border: 1.5px solid #264f86; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; flex: none">DK</span>Dan K.</span><span class="ss-apptabs" style="display: flex"><span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #dbe4ef">OVERVIEW</span><span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; background: #fbf8f2; color: #264f86">REPORTS</span><span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #dbe4ef">PROJECTS</span></span></div>
+<div style="padding: 16px 18px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; align-items: center; gap: 12px"><span style="width: 40px; height: 40px; border-radius: 50%; background: #f3ebdd; color: #264f86; border: 1.5px solid #264f86; display: inline-flex; align-items: center; justify-content: center; font-size: 16px; font-weight: 600; flex: none">MR</span><span style="display: flex; flex-direction: column"><span style="font-size: 17px; font-weight: 600">Maya’s weekly report</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #5c5a52">THIS WEEK</span></span></div>
+<div style="background: #f7f2e8; padding: 12px 14px; display: flex; flex-wrap: wrap; gap: 12px 32px; font-size: 15px"><span>3 projects, 7 topics, 8 people</span><span style="color: #5c5a52">Wire limits · FX cut-off · Cash forecasting</span></div>
+<div class="ss-mgrcard" style="border: 1px solid #e4dccd; border-top: 4px solid #c9a46c; display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.3fr)">
+<div style="padding: 14px; display: flex; flex-direction: column; gap: 10px; border-right: 1px solid #ece4d6"><div style="display: flex; justify-content: space-between; align-items: center; gap: 8px"><span style="font-size: 17px; font-weight: 600">Wire limits</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #2f6b5a; border: 1.5px solid #2f6b5a; border-radius: 12px; padding: 3px 10px; white-space: nowrap">ON TRACK</span></div><svg viewBox="0 0 220 90" aria-hidden="true" style="width: 100%; height: auto; display: block"><line x1="20" y1="20" x2="215" y2="20" stroke="#ece4d6"/><line x1="20" y1="60" x2="215" y2="60" stroke="#ece4d6"/><path d="M30 52 L75 44 L120 36 L165 30 L210 22" fill="none" stroke="#c9a46c" stroke-width="2.5"/><g fill="#c9a46c"><circle cx="30" cy="52" r="3.5"/><circle cx="75" cy="44" r="3.5"/><circle cx="120" cy="36" r="3.5"/><circle cx="165" cy="30" r="3.5"/><circle cx="210" cy="22" r="3.5"/></g><g font-family="IBM Plex Mono, monospace" font-size="10" fill="#5c5a52" text-anchor="middle"><text x="30" y="84">M</text><text x="75" y="84">T</text><text x="120" y="84">W</text><text x="165" y="84">T</text><text x="210" y="84">F</text></g></svg><span style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #5c5a52">RESPONSIBLE PEOPLE</span><span style="display: flex; gap: 6px; align-items: center"><span style="width: 28px; height: 28px; background: #fbf8f2; color: #8a6d33; border: 1.5px solid #c9a46c; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; flex: none">PA</span><span style="width: 28px; height: 28px; border-radius: 50%; background: #f3ebdd; color: #264f86; border: 1.5px solid #264f86; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex: none">MR</span><span style="width: 28px; height: 28px; border-radius: 50%; background: #f3ebdd; color: #264f86; border: 1.5px solid #264f86; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex: none">PS</span><span style="width: 28px; height: 28px; border-radius: 50%; background: #f3ebdd; color: #264f86; border: 1.5px solid #264f86; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex: none">ST</span></span></div>
+<div style="padding: 14px; display: flex; flex-direction: column; gap: 8px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #5c5a52">TRENDING TOPICS</span><span style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 11px; letter-spacing: .5px; background: #f3ebdd; padding: 3px 8px; white-space: nowrap"><span style="color: #2f6b5a">▲</span> New-payee limit</span><span style="font-size: 11px; letter-spacing: .5px; background: #f3ebdd; padding: 3px 8px; white-space: nowrap"><span style="color: #c8321a">▼</span> Policy v3</span><span style="font-size: 11px; letter-spacing: .5px; background: #f3ebdd; padding: 3px 8px; white-space: nowrap"><span style="color: #2f6b5a">▲</span> Payments agent</span><span style="font-size: 11px; letter-spacing: .5px; background: #f3ebdd; padding: 3px 8px; white-space: nowrap"><span style="color: #c8321a">▼</span> FX cut-off memo</span></span><span style="font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #5c5a52; margin-top: 6px">HIGHLIGHTS</span><div><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid #ece4d6; font-size: 14px"><span style="color: #2f6b5a; font-size: 12px">●</span><span>Policy v4 is the version everyone uses now.</span></div><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid #ece4d6; font-size: 14px"><span style="color: #2f6b5a; font-size: 12px">●</span><span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8a6d33; border: 1px solid #c9a46c; padding: 0 4px; margin-right: 6px">AI</span>The payments agent drafts the new-payee checks from v4.</span></div><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid #ece4d6; font-size: 14px"><span style="color: #c8321a; font-size: 12px">■</span><span>FX cut-off memo: two versions are in use. <span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8a6d33; border: 1px solid #c9a46c; padding: 0 4px; margin-right: 6px">AI</span>AI holds back until one is current.</span></div><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid #ece4d6; font-size: 14px"><span style="color: #2f6b5a; font-size: 12px">●</span><span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8a6d33; border: 1px solid #c9a46c; padding: 0 4px; margin-right: 6px">AI</span>Compliance gets the same answer in Copilot and Gemini.</span></div></div></div>
+</div>
+<div style="display: flex; gap: 10px; align-items: flex-start; font-size: 13px"><span style="width: 28px; height: 28px; border-radius: 50%; background: #f3ebdd; color: #264f86; border: 1.5px solid #264f86; display: inline-flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 600; flex: none">ST</span><span><b>Sam</b> <span style="color: #5c5a52">I can pick up FX cut-off this week.</span></span></div>
+</div>
+</sc-if>
+<sc-if value="{{ view.emp }}" hint-placeholder-val="{{ false }}">
+<div style="background: #264f86; color: #fbf8f2; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; padding: 0 0 0 14px; flex-wrap: wrap"><span style="display: flex; align-items: center; gap: 10px; padding: 8px 0; font-size: 14px; font-weight: 600"><span style="width: 26px; height: 26px; border-radius: 50%; background: #fbf8f2; color: #264f86; border: 1.5px solid #264f86; display: inline-flex; align-items: center; justify-content: center; font-size: 10px; font-weight: 600; flex: none">MR</span>Maya R.</span><span class="ss-apptabs" style="display: flex"><span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #dbe4ef">OVERVIEW</span><span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; background: #fbf8f2; color: #264f86">REPORTS</span><span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #dbe4ef">PROJECTS</span></span></div>
+<div style="padding: 14px 18px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid #ece4d6"><span style="font-size: 15px; font-weight: 600">Weekly report</span><span style="display: flex; align-items: center; gap: 18px; font-family: 'IBM Plex Mono', monospace; color: #2f6b5a"><span>✓</span><span style="width: 60px; height: 1px; background: #d8cfbf"></span><span style="font-size: 20px">✓</span><span style="width: 60px; height: 1px; background: #d8cfbf"></span><span>✓</span></span></div>
+<div style="margin: 16px 18px; border: 1px solid #e4dccd; border-top: 4px solid #264f86">
+<div style="display: grid; grid-template-columns: 56px minmax(0, 1fr) auto; gap: 12px; align-items: center; padding: 12px 14px; border-bottom: 1px dashed #d8cfbf"><span style="width: 44px; height: 44px; border-radius: 50%; border: 3px solid #c9a46c; display: inline-flex; align-items: center; justify-content: center; font-family: 'IBM Plex Mono', monospace; font-size: 11px">80%</span><span style="text-align: center; font-size: 19px; font-weight: 600; color: #264f86">Wire limits</span><span style="font-size: 11px; font-weight: 600; letter-spacing: 1px; color: #2f6b5a; border: 1.5px solid #2f6b5a; border-radius: 12px; padding: 3px 10px; white-space: nowrap">ON TRACK</span></div>
+<div style="padding: 10px 14px; display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px dashed #d8cfbf"><span style="font-size: 11px; letter-spacing: .5px; background: #f3ebdd; padding: 3px 8px; white-space: nowrap"><span style="color: #2f6b5a">▲</span> New-payee limit</span><span style="font-size: 11px; letter-spacing: .5px; background: #f3ebdd; padding: 3px 8px; white-space: nowrap"><span style="color: #2f6b5a">▲</span> Wire limits FAQ</span><span style="font-size: 11px; letter-spacing: .5px; background: #f3ebdd; padding: 3px 8px; white-space: nowrap"><span style="color: #c8321a">▼</span> Policy v3</span><span style="font-size: 11px; letter-spacing: .5px; background: #f3ebdd; padding: 3px 8px; white-space: nowrap"><span style="color: #c8321a">▼</span> FX cut-off memo</span></div>
+<div style="padding: 10px 14px; display: flex; gap: 18px; border-bottom: 1px dashed #d8cfbf; font-size: 12px; color: #5c5a52"><span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="width: 34px; height: 34px; border-radius: 50%; background: #f3ebdd; color: #264f86; border: 1.5px solid #264f86; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex: none">ST</span>Sam</span><span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="width: 34px; height: 34px; border-radius: 50%; background: #c9a46c; color: #151821; border: 1.5px solid #264f86; display: inline-flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 600; flex: none">PS</span>Priya ★</span><span style="display: flex; flex-direction: column; align-items: center; gap: 4px"><span style="width: 34px; height: 34px; background: #fbf8f2; color: #8a6d33; border: 1.5px solid #c9a46c; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 600; flex: none">PA</span>Payments agent</span></div>
+<div style="background: #f7f2e8; text-align: center; padding: 7px; font-size: 11px; font-weight: 600; letter-spacing: 1.5px; color: #5c5a52">PROJECT UPDATE</div>
+<div style="padding: 0 14px"><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid #ece4d6; font-size: 14px"><span style="color: #2f6b5a; font-size: 12px">●</span><span>Fixed the new-payee line in the wire limits FAQ.</span></div><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid #ece4d6; font-size: 14px"><span style="color: #2f6b5a; font-size: 12px">●</span><span>Everyone, people and AI, now answers from Policy v4.</span></div><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid #ece4d6; font-size: 14px"><span style="color: #2f6b5a; font-size: 12px">●</span><span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: #8a6d33; border: 1px solid #c9a46c; padding: 0 4px; margin-right: 6px">AI</span>Copilot answered 34 wire-limit questions from Policy v4.</span></div><div style="display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 9px 0; border-top: 1px solid #ece4d6; font-size: 14px"><span style="color: #c8321a; font-size: 12px">■</span><span>FX cut-off memo still has two versions in use.</span></div></div>
+<div style="display: flex; justify-content: space-between; align-items: center; padding: 12px 14px; border-top: 1px solid #ece4d6"><span style="font-size: 13px; color: #5c5a52">Skip this week</span><span style="background: #2f6b5a; color: #fbf8f2; font-size: 12px; font-weight: 600; letter-spacing: 1px; padding: 8px 28px">✓ DONE</span></div>
+</div>
+</sc-if>
+<div class="ss-aipanel" style="border-top: 2px solid #c9a46c; background: #faf6ee; padding: 14px 16px 12px; display: flex; flex-direction: column; gap: 12px">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 10px; flex-wrap: wrap"><span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #8a6d33">{{ story.aiTitle }}</span><span style="font-size: 11px; color: #5c5a52">{{ story.aiScope }}</span></div>
+<div class="ss-aistats" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px">
+<sc-for list="{{ story.aiStats }}" as="a" hint-placeholder-count="3">
+<div style="background: #ffffff; border: 1px solid #e9dcc3; padding: 10px 12px; display: flex; flex-direction: column; gap: 4px; min-width: 0"><span style="font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: #5c5a52">{{ a.label }}</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 20px; font-weight: 500; color: {{ a.color }}">{{ a.value }}</span><span style="display: block; height: 4px; background: #efe6d4"><span style="display: block; height: 4px; width: {{ a.bar }}; background: #c9a46c"></span></span><span style="font-size: 12px; line-height: 1.35; color: #5c5a52">{{ a.note }}</span></div>
+</sc-for>
+</div>
+<div style="display: flex; flex-direction: column">
+<span style="font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: #5c5a52; padding-bottom: 4px">WATCH</span>
+<sc-for list="{{ story.aiWatch }}" as="w" hint-placeholder-count="2">
+<div style="display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 10px; align-items: baseline; padding: 7px 0; border-top: 1px solid #ece4d6; font-size: 13px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 10px; font-weight: 500; color: {{ w.color }}; border: 1.5px solid {{ w.color }}; padding: 1px 6px; white-space: nowrap">{{ w.tag }}</span><span>{{ w.text }}</span></div>
+</sc-for>
+</div>
+</div>
+</div>
+</div>
+</figure>
+</section>
+
+<!-- 3 · WHAT EACH VIEW SHOWS -->
+<section class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 24px 40px 96px; display: flex; flex-direction: column; gap: 0">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; border-top: 2px solid #151821">
+<div style="padding: 24px 28px 8px 0; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8a6d33">EXECUTIVE</span><h3 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2; text-wrap: balance">The whole company at a glance</h3><p style="font-size: 16px; line-height: 1.6; color: #5c5a52">Alignment, AI spend and portfolio risk, and where AI is doing more or less across the business.</p></div>
+<div style="padding: 24px 28px 8px 0; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8a6d33">MANAGER</span><h3 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2; text-wrap: balance">Your team’s work, and who carries it</h3><p style="font-size: 16px; line-height: 1.6; color: #5c5a52">What each person carries, what is at risk, and where AI drafts the routine work.</p></div>
+<div style="padding: 24px 0 8px 0; display: flex; flex-direction: column; gap: 10px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #8a6d33">EMPLOYEE</span><h3 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 24px; line-height: 1.2; text-wrap: balance">Your own work, week by week</h3><p style="font-size: 16px; line-height: 1.6; color: #5c5a52">Your weekly report, who helped, and what AI answered for you, flagged when it is unsure.</p></div>
+</div>
+</section>
+
+<!-- 4 · NEXT STEP -->
+<section id="close" style="background: #264f86; color: #fbf8f2; overflow: hidden">
+<svg viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 64px; background: #f3ebdd"><g class="ss-wave" style="animation-duration: 30s"><path d="M0 40 C120 31 240 26 360 26 S600 31 720 40 S960 54 1080 54 S1320 49 1440 40 C1560 31 1680 26 1800 26 S2040 31 2160 40 S2400 54 2520 54 S2760 49 2880 40 L2880 80 L0 80 Z" fill="#264f86"/><path d="M0 40 C120 31 240 26 360 26 S600 31 720 40 S960 54 1080 54 S1320 49 1440 40 C1560 31 1680 26 1800 26 S2040 31 2160 40 S2400 54 2520 54 S2760 49 2880 40 L2880 46 C2760 56 2640 61 2520 60 S2280 50 2160 42 S1920 31 1800 31 S1560 36 1440 46 C1320 56 1200 61 1080 60 S840 50 720 42 S480 31 360 31 S120 36 0 46 Z" fill="#fbf8f2"/></g></svg>
+<div class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 56px 40px 88px; display: flex; flex-wrap: wrap; gap: 28px; align-items: center; justify-content: space-between">
+<h2 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(30px, 3.6vw, 46px); line-height: 1.1; letter-spacing: -1px; max-width: 760px">See SeaScape on your own work.</h2>
+<a href="mailto:info@seasand.ai?subject=SeaScape" style="background: #fbf8f2; color: #264f86; text-decoration: none; font-weight: 600; padding: 14px 24px; font-size: 16px">Talk to us</a>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: #151821; color: #a8a9a3; font-size: 14px">
+<div class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 36px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
+<span style="display: flex; align-items: flex-end; gap: 6px"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" style="display: block"><rect width="40" height="40" fill="#264f86"/><path d="M0 24.4 C6 21.6 14 21.6 20 24.4 S34 27.2 40 24.4 L40 40 L0 40 Z" fill="#c9a46c"/><path d="M0 21.4 C6 19.4 14 21.2 20 23.9 S34 25.8 40 21.4 L40 24.4 C34 27.2 26 27.2 20 24.4 S6 21.6 0 24.4 Z" fill="#fbf8f2"/></svg><span style="font-family: 'Inter Tight', sans-serif; font-weight: 300; font-size: 30px; line-height: 22px; color: #f3ebdd">SeaSand</span></span>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 24px"><a href="/blog/" style="color: #a8a9a3">Ship’s Log</a><a href="/sea-suite/" style="color: #a8a9a3">Sea Suite</a><a href="/hiring/" style="color: #a8a9a3">Hiring</a><a href="/privacy/" style="color: #a8a9a3">Privacy</a></nav>
+<span>© 2026 SeaSand AI, Inc. · Recommended merge v1129_1 · internal</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"motion":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":2470}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tick: 0, pinned: null };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (this.props.motion === false) return;
+      this.setState({ tick: this.state.tick + 1 });
+    }, 2400);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const t = this.state.tick;
+    const v = this.state.pinned !== null && this.state.pinned !== undefined ? this.state.pinned : Math.floor(t / 3) % 3;
+    const ok = '#2f6b5a', bad = '#c8321a';
+    const D = [
+      { tab: 'EXECUTIVE', role: 'EXECUTIVE', init: 'CIO', name: 'The CIO',
+        q1: '“Treasury is aligned. Lending is running on two rate sheets.”',
+        q2: '“AI is doing more in payments, less in pricing, and the bill is down 21%.”',
+        aiTitle: 'AI ACROSS THE COMPANY', aiScope: 'This week, against last',
+        aiStats: [ { label: 'CONTRIBUTION', value: '31% of answers', bar: '31%', color: '#151821', note: 'drafted by AI · ▲ 6 pts' },
+                   { label: 'EXPANDING', value: '▲ Payments', bar: '72%', color: ok, note: 'Treasury ▲ · Lending pricing ▼' },
+                   { label: 'EFFICIENCY', value: '▼ 38%', bar: '62%', color: ok, note: 'time to a trusted answer' } ],
+        aiWatch: [ { tag: 'LOW CONFIDENCE', color: bad, text: 'Lending pricing: two rate sheets, so AI answers are held back' },
+                   { tag: 'DRIFT', color: '#8a6d33', text: 'HR leave answers are drifting from Policy v2' } ] },
+      { tab: 'MANAGER', role: 'MANAGER', init: 'DK', name: 'Dan K., Head of Treasury',
+        q1: '“I can see Maya is carrying wire limits and FX.”',
+        q2: '“Let me move FX cut-off to Sam.”',
+        aiTitle: 'AI IN TREASURY', aiScope: 'This week, against last',
+        aiStats: [ { label: 'CONTRIBUTION', value: '46% of checks', bar: '46%', color: '#151821', note: 'new-payee checks drafted by the payments agent' },
+                   { label: 'EXPANDING', value: '▲ New-payee checks', bar: '60%', color: ok, note: 'new for AI this week' },
+                   { label: 'EFFICIENCY', value: '▼ 30%', bar: '70%', color: ok, note: 'review time per check' } ],
+        aiWatch: [ { tag: 'LOW CONFIDENCE', color: bad, text: 'FX cut-off: two memos in use, AI holds back' },
+                   { tag: 'DRIFT', color: '#8a6d33', text: 'Cash forecast answers are drifting from the current model' } ] },
+      { tab: 'EMPLOYEE', role: 'EMPLOYEE', init: 'MR', name: 'Maya R., Analyst',
+        q1: '“Wire limits are on track. FX cut-off is at risk.”',
+        q2: '“I fixed one line in the FAQ, and now everyone, people and AI, uses it.”',
+        aiTitle: 'AI IN MY WORK', aiScope: 'This week',
+        aiStats: [ { label: 'CONTRIBUTION', value: '34 answers', bar: '55%', color: '#151821', note: 'Copilot answered for you, from Policy v4' },
+                   { label: 'EXPANDING', value: '▲ Drafting checks', bar: '40%', color: ok, note: 'the payments agent took this on' },
+                   { label: 'EFFICIENCY', value: '≈ 3 hours', bar: '45%', color: ok, note: 'saved on wire-limit questions' } ],
+        aiWatch: [ { tag: 'LOW CONFIDENCE', color: bad, text: '2 answers on FX cut-off were flagged for you to check' } ] }
+    ];
+    const s = D[v];
+    const days = D.map((d, i) => ({
+      tab: d.tab, selected: i === v ? 'true' : 'false',
+      bg: i === v ? '#ffffff' : '#fbf8f2', color: i === v ? '#151821' : '#5c5a52', bar: i === v ? '#264f86' : 'transparent',
+      pick: () => this.setState({ pinned: i })
+    }));
+    return { days, view: { exec: v === 0, mgr: v === 1, emp: v === 2 }, story: { role: s.role, init: s.init, name: s.name, q1: s.q1, q2: s.q2, aiTitle: s.aiTitle, aiScope: s.aiScope, aiStats: s.aiStats, aiWatch: s.aiWatch } };
+  }
+}
+</script>
+</body>
+</html>

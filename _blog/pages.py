@@ -1,0 +1,184 @@
+"""Home, SeaScape and Hiring pages, built from the Positioning thread's design boards (29 Nov).
+
+Called from build.py. The boards are kept in _blog/design/ exactly as exported from the canvas
+"SeaSand home page — shared context concept" (2066ed46…): board 7 Home-Merged, board 8 SeaScape.
+Header, nav and footer come from build.py's shared shell, so every page on the site matches.
+"""
+import os, re, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.join(HERE, "tools"))
+from dc_render import board, between, render, find_block  # noqa: E402
+from story_data import ctx  # noqa: E402
+
+# Light shafts, motes and bubbles over a sea band (the initCover function from the post covers), with no sand mask.
+NO_SAND = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
+BAND_GEO = '{"pearl": [0, 0, 0], "shell": [0.86, 1.04, 0.22], "floor": 1.0, "light": [0.8, -0.45]}'
+
+
+def band_fx_call(selector):
+    return f'initCover(document.querySelector("{selector}"), {BAND_GEO}, "{NO_SAND}");\n'
+
+
+# ---------- people, drawn (Ani, 29 Nov: "make the human icon a lot better") ----------
+PEOPLE = {
+    # initials: (skin, hair, hair style, top colour)
+    "CIO": ("#e8c4a0", "#3b2a22", "short", "#264f86"),
+    "DK": ("#c99872", "#1f1a17", "crop", "#3d5f8f"),
+    "MR": ("#a8754f", "#2b1d17", "long", "#8a6d33"),
+}
+
+
+def bust(skin, hair, style, top, uid):
+    """A head-and-shoulders portrait in the brand palette, drawn in a 100×100 box."""
+    hair_back = {
+        "long": f'<path d="M27 46 C24 24 36 14 50 14 C64 14 76 24 73 46 C74 62 72 76 66 84 L34 84 C28 76 26 62 27 46 Z" fill="{hair}"/>',
+    }.get(style, "")
+    hair_front = {
+        "short": f'<path d="M33 41 C32 25 41 18 51 18 C61 18 69 25 68 40 C64 33 57 30 50 30 C43 30 37 34 33 41 Z" fill="{hair}"/>'
+                 f'<path d="M33 41 C33 37 34 34 36 32 L37 44 Z" fill="{hair}"/>',
+        "crop": f'<path d="M34 38 C34 25 42 19 51 19 C60 19 67 25 67 37 C62 31 56 29 50 29 C44 29 38 32 34 38 Z" fill="{hair}"/>',
+        "long": f'<path d="M32 44 C31 26 40 18 51 18 C62 18 70 27 69 44 C63 36 58 30 49 29 C44 33 38 39 32 44 Z" fill="{hair}"/>',
+    }[style]
+    return (f'<svg viewBox="0 0 100 100" aria-hidden="true" style="display:block;width:100%;height:100%">'
+            f'<defs><clipPath id="bust-{uid}"><circle cx="50" cy="50" r="49"/></clipPath>'
+            f'<linearGradient id="bg-{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f1e6"/><stop offset="1" stop-color="#e9dcc3"/></linearGradient></defs>'
+            f'<g clip-path="url(#bust-{uid})">'
+            f'<rect width="100" height="100" fill="url(#bg-{uid})"/>'
+            f'{hair_back}'
+            f'<path d="M16 100 C16 80 30 70 50 70 C70 70 84 80 84 100 Z" fill="{top}"/>'
+            f'<path d="M42 70 L50 82 L58 70 Z" fill="#fbf8f2"/>'
+            f'<rect x="44" y="56" width="12" height="15" rx="5" fill="{skin}"/>'
+            f'<path d="M44 66 C47 69 53 69 56 66 L56 71 L44 71 Z" fill="#000" fill-opacity=".08"/>'
+            f'<ellipse cx="50" cy="43" rx="16" ry="18.5" fill="{skin}"/>'
+            f'<ellipse cx="34.5" cy="45" rx="2.6" ry="4" fill="{skin}"/><ellipse cx="65.5" cy="45" rx="2.6" ry="4" fill="{skin}"/>'
+            f'{hair_front}'
+            f'<circle cx="44" cy="45" r="1.6" fill="#1f1a17"/><circle cx="56" cy="45" r="1.6" fill="#1f1a17"/>'
+            f'<path d="M45 53.5 C48 55.5 52 55.5 55 53.5" fill="none" stroke="#7a4a35" stroke-width="1.4" stroke-linecap="round"/>'
+            f'</g><circle cx="50" cy="50" r="49" fill="none" stroke="#264f86" stroke-width="2"/></svg>')
+
+
+def avatar(init, uid):
+    skin, hair, style, top = PEOPLE.get(init, PEOPLE["CIO"])
+    return (f'<span style="position:relative;width:112px;height:112px;margin-top:12px;display:inline-block">'
+            f'{bust(skin, hair, style, top, uid)}'
+            f'<span style="position:absolute;right:-6px;bottom:2px;background:#264f86;color:#fbf8f2;font-family:\'IBM Plex Mono\',monospace;'
+            f'font-size:11px;font-weight:500;letter-spacing:1px;padding:3px 7px;border:2px solid #f3ebdd">{init}</span></span>')
+
+
+AVATAR_SPAN = re.compile(r'<span style="width: 112px; height: 112px; border-radius: 50%;[^"]*">(CIO|DK|MR)</span>')
+
+# The reader in the close illustration: a person at a desk reading the see-through front page.
+OLD_PERSON = re.compile(r'<g transform="translate\(10 336\) scale\(1\.0\)"[^>]*><circle cx="24" cy="16" r="8"/><path d="M9 41 C9 31 16 26 24 26 C32 26 39 31 39 41"/></g>')
+NEW_PERSON = ('<g transform="translate(2 318)" aria-hidden="true">'
+              '<defs><clipPath id="reader-c"><circle cx="32" cy="34" r="30"/></clipPath></defs>'
+              '<circle cx="32" cy="34" r="31" fill="#3d5f8f" stroke="#fbf8f2" stroke-width="2"/>'
+              '<g clip-path="url(#reader-c)">'
+              '<path d="M8 70 C8 54 18 46 32 46 C46 46 56 54 56 70 Z" fill="#fbf8f2"/>'
+              '<path d="M26 46 L32 55 L38 46 Z" fill="#c9a46c"/>'
+              '<rect x="28" y="38" width="8" height="9" rx="3" fill="#e8c4a0"/>'
+              '</g>'
+              '<ellipse cx="32" cy="28" rx="10" ry="11.5" fill="#e8c4a0"/>'
+              '<path d="M22 27 C21 17 26 13 32.5 13 C39 13 43.5 17.5 42.5 26 C39.5 21.5 35 20 31 20 C27 20 24 22.5 22 27 Z" fill="#3b2a22"/>'
+              '<circle cx="28.5" cy="29" r="1.2" fill="#1f1a17"/><circle cx="35.5" cy="29" r="1.2" fill="#1f1a17"/>'
+              '<path d="M29 34 C31 35.2 33 35.2 35 34" fill="none" stroke="#7a4a35" stroke-width="1.1" stroke-linecap="round"/>'
+              '<path d="M54 40 L66 34" stroke="#c9a46c" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 3"/>'
+              '</g>')
+
+
+def people(html, prefix):
+    n = [0]
+
+    def sub(m):
+        n[0] += 1
+        return avatar(m.group(1), f"{prefix}{n[0]}")
+    html = AVATAR_SPAN.sub(sub, html)
+    return html
+
+
+def body_of(path, v=0):
+    s, css = board(path)
+    body = render(between(s, "<!-- 1 ·", "<!-- FOOTER -->"), ctx(v))
+    for bad in ("{{", "sc-if", "sc-for"):
+        if bad in body:
+            sys.exit(f"{path}: unrendered {bad}")
+    return body, css
+
+
+def hero_band(body, *, hush):
+    """The first section (the sea hero): add the moving water, the shafts and motes, and, on home, the sand grains."""
+    m = re.search(r'<section id="top" style="([^"]*)">', body)
+    canvases = '<canvas class="water" aria-hidden="true"></canvas><canvas class="fx" aria-hidden="true"></canvas>'
+    if hush:
+        canvases += '<canvas class="grains" id="grains" aria-hidden="true"></canvas>'
+    body = body[:m.start()] + f'<section id="top" class="ss-hero" style="{m.group(1)}">\n{canvases}' + body[m.end():]
+    return body
+
+
+def home(design_dir):
+    body, css = body_of(os.path.join(design_dir, "Home-Merged.dc.html"))
+    body = hero_band(body, hush=True)
+    # The question lies on the sea floor and comes clear under the pointer, as "SeaSand is coming soon" did.
+    q = "Do you know what your AI knows about your company’s work?"
+    h1 = re.search(r'(<h1 style="[^"]*")>' + re.escape(q) + r'</h1>', body)
+    body = body.replace(h1.group(0), f'{h1.group(1)} id="stealth" aria-label="{q}"><span class="hush" aria-hidden="true">{q}</span></h1>')
+    # The answer line the board left empty: the canon promise (Positioning, 29 Nov).
+    body = re.sub(r'(<p style="[^"]*min-height: 1\.15em") aria-hidden="true"></p>',
+                  r'\1>One context for your people and your AI.</p>', body, count=1)
+    body = people(body, "h")
+    body, n = OLD_PERSON.subn(NEW_PERSON, body)
+    if n != 1:
+        sys.exit("home: reader icon not found")
+    body = body.replace('href="#how"', 'href="/#how"').replace('href="#top"', 'href="/"')
+    return body, css
+
+
+def seascape(design_dir):
+    path = os.path.join(design_dir, "SeaScape.dc.html")
+    views = []
+    for v in range(3):
+        b, css = body_of(path, v)
+        i = b.index('<div class="ss-scape"')
+        _, end = find_block(b, "div", i)
+        views.append((b, i, end))
+    b0, i0, e0 = views[0]
+    panes = "".join(
+        f'<div class="ss-scape-pane" data-view="{v}" role="tabpanel"{"" if v == 0 else " hidden"}>{b[i:e]}</div>'
+        for v, (b, i, e) in enumerate(views))
+    body = b0[:i0] + f'<div class="ss-viewset">{panes}</div>' + b0[e0:]
+    # Tabs: drop the board's handler, number them for the switcher.
+    k = [0]
+
+    def tab(m):
+        k[0] += 1
+        return f'<button type="button" role="tab" data-v="{k[0] - 1}" aria-selected='
+    body = re.sub(r'<button type="button" role="tab" aria-selected=', tab, body)
+    body = body.replace(' onClick="None"', "")
+    body = hero_band(body, hush=False)
+    body = people(body, "s")
+    return body, css
+
+
+SEASCAPE_JS = """
+/* SeaScape views: the tabs switch the view; it turns by itself every 7 s until someone picks one. */
+(function () {
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('.ss-tabs [role=tab]'));
+  var panes = Array.prototype.slice.call(document.querySelectorAll('.ss-scape-pane'));
+  if (!tabs.length) return;
+  var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var cur = 0, timer = 0;
+  function show(v) {
+    cur = v;
+    tabs.forEach(function (t, i) {
+      var on = i === v;
+      t.setAttribute('aria-selected', on ? 'true' : 'false');
+      t.style.background = on ? '#ffffff' : '#fbf8f2';
+      t.style.color = on ? '#151821' : '#5c5a52';
+      t.style.borderTopColor = on ? '#264f86' : 'transparent';
+    });
+    panes.forEach(function (p, i) { p.hidden = i !== v; });
+  }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { clearInterval(timer); timer = 0; show(i); }); });
+  if (!still) timer = setInterval(function () { show((cur + 1) % tabs.length); }, 7200);
+})();
+"""

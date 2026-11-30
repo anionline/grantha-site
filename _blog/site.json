@@ -4,8 +4,39 @@
   "footer": "&copy; 2026",
   "contact": "info@seasand.ai",
   "nav": [
-    { "label": "Hiring",        "home": "#hiring",     "href": "/#hiring",    "section": "home" },
-    { "label": "Ship’s Log",    "home": "/blog/",      "href": "/blog/",      "section": "blog" },
-    { "label": "Sea Suite",     "home": "/sea-suite/", "href": "/sea-suite/", "section": "sea-suite" }
-  ]
+    {
+      "label": "How it works",
+      "home": "#how",
+      "href": "/#how",
+      "section": "how"
+    },
+    {
+      "label": "SeaScape",
+      "home": "/seascape/",
+      "href": "/seascape/",
+      "section": "seascape"
+    },
+    {
+      "label": "Ship’s Log",
+      "home": "/blog/",
+      "href": "/blog/",
+      "section": "blog"
+    },
+    {
+      "label": "Sea Suite",
+      "home": "/sea-suite/",
+      "href": "/sea-suite/",
+      "section": "sea-suite"
+    },
+    {
+      "label": "Hiring",
+      "home": "/hiring/",
+      "href": "/hiring/",
+      "section": "hiring"
+    }
+  ],
+  "cta": {
+    "label": "Talk to us",
+    "href": "mailto:info@seasand.ai?subject=Talk%20to%20SeaSand"
+  }
 }
