@@ -93,3 +93,21 @@
 @keyframes rk-legs { 0%, 55% { transform: scaleY(.2); } 80%, 100% { transform: scaleY(1); } }
 @keyframes rk-glow { 0%, 45% { opacity: 0; } 80% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes rk-puff { 0%, 82% { opacity: 0; transform: scale(.4); } 90% { opacity: .75; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
+
+/* SeaScape views on wide screens: the person as a strip on top, the AI panel beside the dashboard, so the whole
+   screen fits in the window (Ani, 30 Nov 9:57 am: "the whole dashboard ... viewable in the same screen"). */
+@media (min-width: 1100px) {
+  .ss-viewset .ss-scape { grid-template-columns: minmax(0, 1fr) !important; gap: 16px !important; padding: 14px 20px 16px !important; align-items: stretch !important; }
+  .ss-viewset .ss-scape > div:first-child { display: grid !important; grid-template-columns: auto auto minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 18px !important; row-gap: 2px !important; align-items: center !important; justify-items: start; }
+  .ss-viewset .ss-scape > div:first-child > span:nth-of-type(1) { grid-column: 1; grid-row: 1 / span 2; width: 72px !important; height: 72px !important; margin-top: 0 !important; }
+  .ss-viewset .ss-scape > div:first-child > span:nth-of-type(1) img { width: 72px !important; height: 72px !important; }
+  .ss-viewset .ss-scape > div:first-child > span:nth-of-type(2) { grid-column: 2; grid-row: 2; align-self: start; }
+  .ss-viewset .ss-scape > div:first-child > span:nth-of-type(3) { grid-column: 2; grid-row: 1; align-self: end; font-size: 20px !important; }
+  .ss-viewset .ss-scape > div:first-child > div { grid-column: 3; grid-row: 1 / span 2; font-size: 17px !important; padding: 14px 18px !important; flex-direction: row !important; text-align: left !important; gap: 18px !important; }
+  .ss-viewset .ss-scape > div:first-child > div > span[aria-hidden] { left: -12px !important; top: 50% !important; bottom: auto !important; margin: -12px 0 0 !important; border-top: 12px solid transparent !important; border-bottom: 12px solid transparent !important; border-right: 12px solid #3d5f8f !important; border-left: 0 !important; }
+  .ss-viewset .ss-scape > div:last-child { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); align-items: start; }
+  .ss-viewset .ss-scape > div:last-child > div:first-child { grid-column: 1 / -1; }
+  .ss-viewset .ss-scape > div:last-child > :not(:first-child):not(.ss-aipanel) { grid-column: 1; }
+  .ss-viewset .ss-scape > div:last-child > .ss-aipanel { grid-column: 2; grid-row: 2 / span 2; border-top: 0 !important; border-left: 2px solid #c9a46c; align-self: stretch; }
+  .ss-viewset .ss-aipanel .ss-aistats > div > span:nth-child(2) { font-size: 16px !important; }
+}

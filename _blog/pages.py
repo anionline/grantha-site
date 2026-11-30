@@ -216,9 +216,85 @@ def views_inline(body, css, design_dir):
     ans = body[a0:a1]
     g0 = ans.index("<figure")
     g1 = find_block(ans, "figure", g0)[1]
+    fig = views_upgrade(fig)
     ans = ans[:g0] + fig + ans[g1:]
     body = body[:a0] + ans + body[a1:]
     return body, css + "\n/* SeaScape views (board 8) */\n" + scss
+
+
+# Ani, 30 Nov 9:57 am: "User should be able to pause and play. Employee tab should be 'Project'. It would be great if
+# the whole dashboard was viewable in the same screen (instead of bleeding out). Add more AI insights in all 3 views -
+# relevant to the Report/Overview/Project."  Sample data, like the rest of the figure.
+INSIGHTS = [
+    # Executive · Overview
+    [("Lending answers from two rate sheets. Retire v1 and alignment rises to 97%; AI pricing answers come back.", "Retire v1"),
+     ("Payments: agents draft 41% of answers, up three weeks running. The next team to roll AI out to.", "Plan rollout"),
+     ("The 21% saving comes from reuse: 62% of answers were served again, not rebuilt. Treasury FAQs led.", "See savings")],
+    # Manager · Reports
+    [("Maya carries two of three Treasury projects. Moving FX cut-off to Sam evens the week.", "Reassign"),
+     ("FX cut-off: two memos in use since Tuesday. Merge them and the payments agent answers again.", "Merge memos"),
+     ("Reviewers accept 9 in 10 agent-drafted new-payee checks; review time is down 30%.", "Review sample")],
+    # Employee · Projects
+    [("Your FAQ fix answered 34 questions in Copilot and Gemini; Payments and Compliance reuse it.", "See answers"),
+     ("FX cut-off memo v2 moves the cut-off to 4 pm; v1 still says 3 pm. Confirm which is current.", "Confirm"),
+     ("Cash forecasting: 3 questions had no current source this week. A short note would cover them.", "Draft note")],
+]
+
+
+def _insights(v):
+    rows = "".join(
+        f'<div style="display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 10px; align-items: baseline; '
+        f'padding: 7px 0; border-top: 1px solid #ece4d6; font-size: 13px; line-height: 1.4">'
+        f'<span style="font-family: \'IBM Plex Mono\', monospace; font-size: 10px; font-weight: 500; color: #264f86; '
+        f'border: 1.5px solid #264f86; padding: 1px 6px">AI</span><span>{t}</span>'
+        f'<span style="font-size: 12px; font-weight: 600; color: #264f86; white-space: nowrap">{a} →</span></div>'
+        for t, a in INSIGHTS[v])
+    return ('<div class="ss-insights" style="display: flex; flex-direction: column">'
+            '<span style="font-size: 10px; font-weight: 600; letter-spacing: 1.5px; color: #5c5a52; padding-bottom: 4px">AI INSIGHTS</span>'
+            f'{rows}</div>')
+
+
+PLAY_BTN = ('<button type="button" class="ss-play" aria-pressed="false" aria-label="Pause the views" '
+            'style="font: inherit; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #264f86; background: #ffffff; '
+            'border: 1px solid #264f86; padding: 3px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">'
+            '<span class="ss-play-i" aria-hidden="true">❚❚</span><span class="ss-play-t">PAUSE</span></button>')
+
+
+def views_upgrade(fig):
+    # 1 · pause / play, beside the SAMPLE badge
+    old = '<span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #151821; background: #c9a46c; padding: 3px 10px">SAMPLE</span>'
+    if fig.count(old) != 1:
+        sys.exit("views: SAMPLE badge not found")
+    fig = fig.replace(old, f'<span style="display: inline-flex; align-items: center; gap: 10px">{PLAY_BTN}{old}</span>')
+    # 2 · the employee's screen is on Projects, not Reports
+    p2 = fig.index('data-view="2"')
+    head, tail = fig[:p2], fig[p2:]
+    on = 'background: #fbf8f2; color: #264f86">'
+    off = 'color: #dbe4ef">'
+    tabs_old = (f'<span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; {off}OVERVIEW</span>'
+                f'<span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; {on}REPORTS</span>'
+                f'<span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; {off}PROJECTS</span>')
+    tabs_new = (f'<span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; {off}OVERVIEW</span>'
+                f'<span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; {off}REPORTS</span>'
+                f'<span style="padding: 10px 14px; font-size: 12px; font-weight: 600; letter-spacing: 1px; {on}PROJECTS</span>')
+    if tail.count(tabs_old) != 1:
+        sys.exit("views: employee app tabs not found")
+    tail = tail.replace(tabs_old, tabs_new, 1)
+    wr = '<span style="font-size: 15px; font-weight: 600">Weekly report</span>'
+    if tail.count(wr) != 1:
+        sys.exit("views: employee heading not found")
+    tail = tail.replace(wr, '<span style="font-size: 15px; font-weight: 600">Project · Wire limits</span>', 1)
+    fig = head + tail
+    fig = fig.replace('Employee: Maya R. files her weekly report on wire limits.', 'Employee: Maya R. updates her wire limits project. Each view adds AI insights. Pause and play control the turning.')
+    # 3 · AI insights in each view, after the three AI numbers
+    out, pos = [], 0
+    for v in range(3):
+        pv = fig.index(f'data-view="{v}"', pos)
+        st = fig.index('<div class="ss-aistats"', pv)
+        end = find_block(fig, "div", st)[1]
+        out.append(fig[pos:end] + "\n" + _insights(v))
+        pos = end
+    return "".join(out) + fig[pos:]
 
 
 def seascape(design_dir):
@@ -296,10 +372,12 @@ def rocket_lands(body):
 
 
 SEASCAPE_JS = """
-/* SeaScape views: the tabs switch the view; it turns by itself every 7 s until someone picks one. */
+/* SeaScape views: the tabs switch the view; it turns by itself every 7 s. Pause / play stops and restarts it
+   (Ani, 30 Nov 9:57 am); picking a tab pauses it. On wide screens the dashboard is scaled to fit the window. */
 (function () {
   var tabs = Array.prototype.slice.call(document.querySelectorAll('.ss-tabs [role=tab]'));
   var panes = Array.prototype.slice.call(document.querySelectorAll('.ss-scape-pane'));
+  var btn = document.querySelector('.ss-play');
   if (!tabs.length) return;
   var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var cur = 0, timer = 0;
@@ -314,7 +392,39 @@ SEASCAPE_JS = """
     });
     panes.forEach(function (p, i) { p.hidden = i !== v; });
   }
-  tabs.forEach(function (t, i) { t.addEventListener('click', function () { clearInterval(timer); timer = 0; show(i); }); });
-  if (!still) timer = setInterval(function () { show((cur + 1) % tabs.length); }, 7200);
+  function mark(playing) {
+    if (!btn) return;
+    btn.setAttribute('aria-pressed', playing ? 'false' : 'true');
+    btn.setAttribute('aria-label', playing ? 'Pause the views' : 'Play the views');
+    btn.querySelector('.ss-play-i').textContent = playing ? '❚❚' : '▶';
+    btn.querySelector('.ss-play-t').textContent = playing ? 'PAUSE' : 'PLAY';
+  }
+  function play() { clearInterval(timer); timer = setInterval(function () { show((cur + 1) % tabs.length); }, 7200); mark(true); }
+  function pause() { clearInterval(timer); timer = 0; mark(false); }
+  tabs.forEach(function (t, i) { t.addEventListener('click', function () { pause(); show(i); }); });
+  if (btn) btn.addEventListener('click', function () { if (timer) pause(); else { show((cur + 1) % tabs.length); play(); } });
+  if (still) pause(); else play();
+
+  /* Fit: the whole figure, title to bottom, on one screen (Ani, 30 Nov). Wide screens only; phones stack and scroll. */
+  var set = document.querySelector('.ss-viewset');
+  var fig = set && set.closest('figure');
+  var bar = document.querySelector('.bar');
+  function fit() {
+    if (!fig) return;
+    fig.style.zoom = '';
+    if (window.innerWidth < 1100) return;
+    var tallest = 0;
+    panes.forEach(function (p) {
+      panes.forEach(function (q) { q.hidden = q !== p; });
+      tallest = Math.max(tallest, fig.offsetHeight);
+    });
+    panes.forEach(function (q, i) { q.hidden = i !== cur; });
+    var room = window.innerHeight - (bar ? bar.offsetHeight : 0) - 20;
+    var z = Math.max(0.75, Math.min(1, room / tallest));
+    if (z < 1) fig.style.zoom = String(Math.floor(z * 1000) / 1000);
+  }
+  fit();
+  window.addEventListener('resize', function () { clearTimeout(fit.t); fit.t = setTimeout(fit, 120); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 """
