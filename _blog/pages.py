@@ -21,49 +21,22 @@ def band_fx_call(selector, bubbles=True):
     return f'initCover(document.querySelector("{selector}"), {geo}, "{NO_SAND}");\n'
 
 
-# ---------- people, drawn (Ani, 29 Nov: "make the human icon a lot better") ----------
-PEOPLE = {
-    # initials: (skin, hair, hair style, top colour)
-    "CIO": ("#e8c4a0", "#3b2a22", "short", "#264f86"),
-    "DK": ("#c99872", "#1f1a17", "crop", "#3d5f8f"),
-    "MR": ("#a8754f", "#2b1d17", "long", "#8a6d33"),
-}
+# ---------- people: the Apollo10 faces (Ani, 30 Nov) ----------
+ROLE = {"CIO": "Executive", "DK": "Manager", "MR": "Employee"}
+# Faces from the Apollo10 seed deck (Ani, 30 Nov 8:16 am: "Use the faces from the Apollo10 slides").
+# Stock photos: licence to be confirmed before they go live (CLO guardrail, clo-to-cits-...-portraits-handoff-1130).
+PHOTO = {"CIO": "executive", "DK": "manager", "MR": "employee"}
 
 
-def bust(skin, hair, style, top, uid):
-    """A head-and-shoulders portrait in the brand palette, drawn in a 100×100 box."""
-    hair_back = {
-        "long": f'<path d="M27 46 C24 24 36 14 50 14 C64 14 76 24 73 46 C74 62 72 76 66 84 L34 84 C28 76 26 62 27 46 Z" fill="{hair}"/>',
-    }.get(style, "")
-    hair_front = {
-        "short": f'<path d="M33 41 C32 25 41 18 51 18 C61 18 69 25 68 40 C64 33 57 30 50 30 C43 30 37 34 33 41 Z" fill="{hair}"/>'
-                 f'<path d="M33 41 C33 37 34 34 36 32 L37 44 Z" fill="{hair}"/>',
-        "crop": f'<path d="M34 38 C34 25 42 19 51 19 C60 19 67 25 67 37 C62 31 56 29 50 29 C44 29 38 32 34 38 Z" fill="{hair}"/>',
-        "long": f'<path d="M32 44 C31 26 40 18 51 18 C62 18 70 27 69 44 C63 36 58 30 49 29 C44 33 38 39 32 44 Z" fill="{hair}"/>',
-    }[style]
-    return (f'<svg viewBox="0 0 100 100" aria-hidden="true" style="display:block;width:100%;height:100%">'
-            f'<defs><clipPath id="bust-{uid}"><circle cx="50" cy="50" r="49"/></clipPath>'
-            f'<linearGradient id="bg-{uid}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f1e6"/><stop offset="1" stop-color="#e9dcc3"/></linearGradient></defs>'
-            f'<g clip-path="url(#bust-{uid})">'
-            f'<rect width="100" height="100" fill="url(#bg-{uid})"/>'
-            f'{hair_back}'
-            f'<path d="M16 100 C16 80 30 70 50 70 C70 70 84 80 84 100 Z" fill="{top}"/>'
-            f'<path d="M42 70 L50 82 L58 70 Z" fill="#fbf8f2"/>'
-            f'<rect x="44" y="56" width="12" height="15" rx="5" fill="{skin}"/>'
-            f'<path d="M44 66 C47 69 53 69 56 66 L56 71 L44 71 Z" fill="#000" fill-opacity=".08"/>'
-            f'<ellipse cx="50" cy="43" rx="16" ry="18.5" fill="{skin}"/>'
-            f'<ellipse cx="34.5" cy="45" rx="2.6" ry="4" fill="{skin}"/><ellipse cx="65.5" cy="45" rx="2.6" ry="4" fill="{skin}"/>'
-            f'{hair_front}'
-            f'<circle cx="44" cy="45" r="1.6" fill="#1f1a17"/><circle cx="56" cy="45" r="1.6" fill="#1f1a17"/>'
-            f'<path d="M45 53.5 C48 55.5 52 55.5 55 53.5" fill="none" stroke="#7a4a35" stroke-width="1.4" stroke-linecap="round"/>'
-            f'</g><circle cx="50" cy="50" r="49" fill="none" stroke="#264f86" stroke-width="2"/></svg>')
+def photo(init, px):
+    return (f'<img src="/assets/people/{PHOTO[init]}.jpg" alt="{ROLE[init]}" width="{px}" height="{px}" loading="lazy" '
+            f'style="display:block;width:{px}px;height:{px}px;border-radius:50%;object-fit:cover;border:2px solid #264f86;background:#ece3d2">')
 
 
 def avatar(init, uid):
-    skin, hair, style, top = PEOPLE.get(init, PEOPLE["CIO"])
     return (f'<span style="position:relative;width:112px;height:112px;margin-top:12px;display:inline-block">'
-            f'{bust(skin, hair, style, top, uid)}'
-            f'<span style="position:absolute;right:-6px;bottom:2px;background:#264f86;color:#fbf8f2;font-family:\'IBM Plex Mono\',monospace;'
+            f'{photo(init, 112)}'
+            f'<span aria-hidden="true" style="position:absolute;right:-6px;bottom:2px;background:#264f86;color:#fbf8f2;font-family:\'IBM Plex Mono\',monospace;'
             f'font-size:11px;font-weight:500;letter-spacing:1px;padding:3px 7px;border:2px solid #f3ebdd">{init}</span></span>')
 
 
@@ -72,24 +45,15 @@ AVATAR_44 = re.compile(r'<span style="width: 44px; height: 44px; border-radius: 
 
 
 def avatar44(init, uid):
-    skin, hair, style, top = PEOPLE.get(init, PEOPLE["CIO"])
-    return (f'<span title="{init}" style="width:44px;height:44px;flex:none;display:inline-block">'
-            f'{bust(skin, hair, style, top, uid)}</span>')
+    return (f'<span title="{ROLE[init]}" style="width:44px;height:44px;flex:none;display:inline-block">'
+            f'{photo(init, 44)}</span>')
 
 # The reader in the close illustration: a person at a desk reading the see-through front page.
 OLD_PERSON = re.compile(r'<g transform="translate\(10 336\) scale\(1\.0\)"[^>]*><circle cx="24" cy="16" r="8"/><path d="M9 41 C9 31 16 26 24 26 C32 26 39 31 39 41"/></g>')
 NEW_PERSON = ('<g transform="translate(2 318)" aria-hidden="true">'
               '<defs><clipPath id="reader-c"><circle cx="32" cy="34" r="30"/></clipPath></defs>'
-              '<circle cx="32" cy="34" r="31" fill="#3d5f8f" stroke="#fbf8f2" stroke-width="2"/>'
-              '<g clip-path="url(#reader-c)">'
-              '<path d="M8 70 C8 54 18 46 32 46 C46 46 56 54 56 70 Z" fill="#fbf8f2"/>'
-              '<path d="M26 46 L32 55 L38 46 Z" fill="#c9a46c"/>'
-              '<rect x="28" y="38" width="8" height="9" rx="3" fill="#e8c4a0"/>'
-              '</g>'
-              '<ellipse cx="32" cy="28" rx="10" ry="11.5" fill="#e8c4a0"/>'
-              '<path d="M22 27 C21 17 26 13 32.5 13 C39 13 43.5 17.5 42.5 26 C39.5 21.5 35 20 31 20 C27 20 24 22.5 22 27 Z" fill="#3b2a22"/>'
-              '<circle cx="28.5" cy="29" r="1.2" fill="#1f1a17"/><circle cx="35.5" cy="29" r="1.2" fill="#1f1a17"/>'
-              '<path d="M29 34 C31 35.2 33 35.2 35 34" fill="none" stroke="#7a4a35" stroke-width="1.1" stroke-linecap="round"/>'
+              '<image href="/assets/people/manager.jpg" x="2" y="4" width="60" height="60" clip-path="url(#reader-c)" preserveAspectRatio="xMidYMid slice"/>'
+              '<circle cx="32" cy="34" r="30" fill="none" stroke="#264f86" stroke-width="2"/>'
               '<path d="M54 40 L66 34" stroke="#c9a46c" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="2 3"/>'
               '</g>')
 
@@ -143,7 +107,25 @@ def home(design_dir):
     body = rocket_lands(body)
     body = promise_second(body)
     body, css = views_inline(body, css, design_dir)
+    body = co_context_heads(body)
     return body, css
+
+
+# Ani, 30 Nov 8:47 am: "are there a couple of places where we can convert context to Co-context in headers?"
+# CLO word rule (13 Nov): an adjective before a noun, ™ on the first use on the page. Clean Room reads any public line
+# that names the layer.
+CO_CONTEXT_HEADS = [
+    ("work from one context.</h2>", "work from one <span style=\"white-space:nowrap\">Co-context™</span> layer.</h2>"),
+    (">One layer under every AI.</h2>", ">One <span style=\"white-space:nowrap\">Co-context</span> layer under every AI.</h2>"),
+]
+
+
+def co_context_heads(body):
+    for old, new in CO_CONTEXT_HEADS:
+        if body.count(old) != 1:
+            sys.exit(f"home: heading not found once: {old}")
+        body = body.replace(old, new)
+    return body
 
 
 def section(body, sid):
@@ -268,16 +250,20 @@ def seascape(design_dir):
 # ---------- 01 · the rocket lands (Ani, 30 Nov: "have the rocket land ... animate it") ----------
 OLD_ROCKET = re.compile(r'<svg viewBox="66 34 88 356" aria-hidden="true" style="width: 40px; height: auto; display: block">.*?</svg>', re.S)
 NEW_ROCKET = """<svg class="rk" viewBox="0 0 170 430" aria-hidden="true" style="width: 120px; height: auto; display: block; overflow: hidden">
-<defs><radialGradient id="rk-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6d48f" stop-opacity=".9"/><stop offset="1" stop-color="#f6d48f" stop-opacity="0"/></radialGradient></defs>
+<defs><linearGradient id="rk-fade" gradientUnits="userSpaceOnUse" x1="0" y1="40" x2="0" y2="70"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient>
+<mask id="rk-in" maskUnits="userSpaceOnUse" x="-20" y="-20" width="210" height="470"><rect x="-20" y="-20" width="210" height="470" fill="url(#rk-fade)"/></mask>
+<radialGradient id="rk-glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6d48f" stop-opacity=".9"/><stop offset="1" stop-color="#f6d48f" stop-opacity="0"/></radialGradient></defs>
 <ellipse class="rk-glow" cx="85" cy="404" rx="70" ry="16" fill="url(#rk-glow)"/>
-<g class="rk-ship">
+<g mask="url(#rk-in)"><g transform="translate(85 396) scale(.5) translate(-85 -396)"><g class="rk-ship">
   <g class="rk-burn"><path d="M73 396 C75 428 79 448 85 474 C91 448 95 428 97 396 Z" fill="#c9a46c"/><path class="rk-core" d="M79 396 C81 418 83 432 85 448 C87 432 89 418 91 396 Z" fill="#fbf8f2" opacity=".8"/></g>
   <path d="M85 120 C97 134 103 154 103 176 L103 380 L67 380 L67 176 C67 154 73 134 85 120 Z" fill="#fbf8f2"/>
   <rect x="67" y="276" width="36" height="5" fill="#264f86"/>
   <rect x="67" y="330" width="36" height="3" fill="#c9a46c"/>
   <path d="M79 380 L91 380 L89 394 L81 394 Z" fill="#dbe4ef"/>
   <g class="rk-legs"><path d="M67 332 L47 380 L45 396 L51 396 L67 380 Z" fill="#dbe4ef"/><path d="M103 332 L123 380 L125 396 L119 396 L103 380 Z" fill="#dbe4ef"/></g>
-</g>
+</g></g></g>
+<g class="rk-clouds"><g class="rk-cloud-a" fill="#dbe4ef" opacity=".92"><circle cx="40" cy="48" r="15"/><circle cx="62" cy="36" r="21"/><circle cx="92" cy="28" r="25"/><circle cx="120" cy="40" r="19"/><circle cx="140" cy="52" r="12"/><rect x="28" y="44" width="122" height="22" rx="11"/></g>
+<g class="rk-cloud-b" fill="#fbf8f2"><circle cx="34" cy="62" r="10"/><circle cx="54" cy="56" r="15"/><circle cx="82" cy="52" r="18"/><circle cx="110" cy="56" r="16"/><circle cx="134" cy="63" r="10"/><circle cx="36" cy="66" r="8"/><circle cx="49" cy="68" r="7"/><circle cx="62" cy="66" r="8"/><circle cx="75" cy="68" r="7"/><circle cx="88" cy="66" r="8"/><circle cx="101" cy="68" r="7"/><circle cx="114" cy="66" r="8"/><circle cx="127" cy="68" r="7"/><rect x="34" y="58" width="102" height="8"/></g></g>
 <ellipse class="rk-puff rk-puff-l" cx="52" cy="398" rx="22" ry="9" fill="#dbe4ef"/>
 <ellipse class="rk-puff rk-puff-r" cx="118" cy="398" rx="22" ry="9" fill="#dbe4ef"/>
 <rect x="18" y="396" width="134" height="7" fill="#c9a46c"/>

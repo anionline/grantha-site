@@ -27,7 +27,7 @@
 
 /* Hiring page (moved from the home page, 29 Nov) */
 .hiring .body { min-width: 0; display: flex; flex-direction: column; gap: 40px; }
-.hiring h2 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; max-width: 22ch; }
+.hiring h1, .hiring h2 { margin: 0; font-family: var(--display); font-weight: 500; font-size: clamp(30px, 4.2vw, 52px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance; max-width: 22ch; }
 .hiring .lede { margin: 0; max-width: 60ch; font-size: 18px; color: var(--text-2); }
 .hiring .roles { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--text); }
 .hiring .role { display: grid; grid-template-columns: 1fr; gap: 6px 40px; padding-block: 26px; border-bottom: 1px solid var(--hair); }
@@ -76,14 +76,18 @@
 .rk .rk-burn { transform-origin: 50% 0; }
 .rk .rk-legs { transform-origin: 50% 0; }
 .rk .rk-puff { transform-origin: 50% 50%; }
-.rk.armed:not(.go) .rk-ship { transform: translateY(-420px); }
+.rk.armed:not(.go) .rk-ship { transform: translateY(-760px); }
 .rk.go .rk-ship { animation: rk-descend 3.4s cubic-bezier(.15,.65,.25,1) both; }
 .rk.go .rk-burn { animation: rk-burn 3.4s linear both; }
 .rk.go .rk-burn .rk-core { animation: rk-flicker .09s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
 .rk.go .rk-legs { animation: rk-legs 3.4s ease-out both; }
 .rk.go .rk-glow { animation: rk-glow 3.4s ease-out both; }
 .rk.go .rk-puff { animation: rk-puff 3.4s ease-out both; }
-@keyframes rk-descend { 0% { transform: translateY(-420px); } 72% { transform: translateY(-22px); } 100% { transform: translateY(0); } }
+.rk .rk-cloud-a { animation: rk-drift 14s ease-in-out infinite alternate; }
+.rk .rk-cloud-b { animation: rk-drift 10s ease-in-out infinite alternate-reverse; }
+@keyframes rk-drift { from { transform: translateX(-5px); } to { transform: translateX(5px); } }
+@media (prefers-reduced-motion: reduce) { .rk .rk-cloud-a, .rk .rk-cloud-b { animation: none; } }
+@keyframes rk-descend { 0% { transform: translateY(-760px); } 72% { transform: translateY(-44px); } 100% { transform: translateY(0); } }
 @keyframes rk-burn { 0% { opacity: 1; transform: scaleY(1.25); } 78% { opacity: 1; transform: scaleY(.85); } 92% { opacity: .6; transform: scaleY(.35); } 100% { opacity: 0; transform: scaleY(.1); } }
 @keyframes rk-flicker { from { transform: scaleY(.82); } to { transform: scaleY(1.08); } }
 @keyframes rk-legs { 0%, 55% { transform: scaleY(.2); } 80%, 100% { transform: scaleY(1); } }
