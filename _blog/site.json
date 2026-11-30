@@ -11,12 +11,6 @@
       "section": "how"
     },
     {
-      "label": "SeaScape",
-      "home": "/seascape/",
-      "href": "/seascape/",
-      "section": "seascape"
-    },
-    {
       "label": "Ship’s Log",
       "home": "/blog/",
       "href": "/blog/",

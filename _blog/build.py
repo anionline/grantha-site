@@ -388,6 +388,23 @@ def build_seascape():
     ))
 
 
+def build_seascape_redirect():
+    """SeaScape is parked; its three views are on the home page (Ani, 29 Nov). Old links land there."""
+    write("seascape/index.html", f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SeaScape · SeaSand</title>
+<link rel="canonical" href="{BASE}/#answers">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url=/#answers">
+<script>location.replace('/#answers');</script>
+</head>
+<body><p>SeaScape's three views are now on the <a href="/#answers">home page</a>.</p></body>
+</html>
+""")
+
+
 def build_hiring():
     body = read("pages", "hiring.html")
     write("hiring/index.html", page(
@@ -423,7 +440,7 @@ def build_feed():
 
 
 def build_sitemap():
-    urls = [f"{BASE}/", f"{BASE}/seascape/", f"{BASE}/blog/", f"{BASE}/sea-suite/", f"{BASE}/hiring/"] + [url_of(p) for p in posts]
+    urls = [f"{BASE}/", f"{BASE}/blog/", f"{BASE}/sea-suite/", f"{BASE}/hiring/"] + [url_of(p) for p in posts]
     body = "".join(f"\n  <url><loc>{u}</loc></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}\n</urlset>\n')
 
@@ -474,7 +491,7 @@ def clean_stale():
 
 if __name__ == "__main__":
     build_home()
-    build_seascape()
+    build_seascape_redirect()
     build_hiring()
     build_index()
     for i in range(len(posts)):

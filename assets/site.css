@@ -58,12 +58,8 @@
 .ss-hero > canvas.grains { z-index: 3; }
 .ss-hero > :not(canvas) { position: relative; z-index: 2; }
 .hush .ch { display: inline-block; white-space: pre; }
-@media (prefers-reduced-motion: no-preference) {
-  .hush:not(.split) { opacity: 0.78; filter: blur(0.6px); }
-  .hush .ch.settled { opacity: 0.22; filter: blur(2.5px); }
-  .hush .ch.settled { transition: opacity 2.4s ease .4s, filter 2.4s ease .4s; }
-  .hush .ch.settled.blown { opacity: 0.78; filter: blur(0.6px); transition: opacity .6s ease, filter .6s ease; }
-}
+/* The question is always fully legible (Ani, 29 Nov: "the website hero needs to be a question"):
+   the sand drifts and blows about around the words, never dims them. */
 
 /* SeaScape: the three views switch in place */
 .ss-viewset > [hidden] { display: none !important; }

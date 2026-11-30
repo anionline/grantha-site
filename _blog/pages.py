@@ -68,6 +68,13 @@ def avatar(init, uid):
 
 
 AVATAR_SPAN = re.compile(r'<span style="width: 112px; height: 112px; border-radius: 50%;[^"]*">(CIO|DK|MR)</span>')
+AVATAR_44 = re.compile(r'<span style="width: 44px; height: 44px; border-radius: 50%;[^"]*">(CIO|DK|MR)</span>')
+
+
+def avatar44(init, uid):
+    skin, hair, style, top = PEOPLE.get(init, PEOPLE["CIO"])
+    return (f'<span title="{init}" style="width:44px;height:44px;flex:none;display:inline-block">'
+            f'{bust(skin, hair, style, top, uid)}</span>')
 
 # The reader in the close illustration: a person at a desk reading the see-through front page.
 OLD_PERSON = re.compile(r'<g transform="translate\(10 336\) scale\(1\.0\)"[^>]*><circle cx="24" cy="16" r="8"/><path d="M9 41 C9 31 16 26 24 26 C32 26 39 31 39 41"/></g>')
@@ -94,7 +101,11 @@ def people(html, prefix):
         n[0] += 1
         return avatar(m.group(1), f"{prefix}{n[0]}")
     html = AVATAR_SPAN.sub(sub, html)
-    return html
+
+    def sub44(m):
+        n[0] += 1
+        return avatar44(m.group(1), f"{prefix}{n[0]}")
+    return AVATAR_44.sub(sub44, html)
 
 
 def body_of(path, v=0):
@@ -120,12 +131,10 @@ def home(design_dir):
     body, css = body_of(os.path.join(design_dir, "Home-Merged.dc.html"))
     body = hero_band(body, hush=True)
     # The question lies on the sea floor and comes clear under the pointer, as "SeaSand is coming soon" did.
-    q = "Do you know what your AI knows about your company’s work?"
+    q = "Do your people and your AI know the same things about your company’s work?"  # Ani, 29 Nov 11:44 pm
     h1 = re.search(r'(<h1 style="[^"]*")>' + re.escape(q) + r'</h1>', body)
     body = body.replace(h1.group(0), f'{h1.group(1)} id="stealth" aria-label="{q}"><span class="hush" aria-hidden="true">{q}</span></h1>')
-    # The answer line the board left empty: the canon promise (Positioning, 29 Nov).
-    body = re.sub(r'(<p style="[^"]*min-height: 1\.15em") aria-hidden="true"></p>',
-                  r'\1>One context for your people and your AI.</p>', body, count=1)
+    # The answer line stays empty: Ani, 29 Nov, "remove, leave the space"; the promise lives in the close.
     body = people(body, "h")
     body, n = OLD_PERSON.subn(NEW_PERSON, body)
     if n != 1:
