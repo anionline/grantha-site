@@ -143,7 +143,7 @@
 
 /* How it works: moving marks on the Read and Write lines (Ani, 1 Dec 2:19 pm). Squares are data and work; anything
    that goes up from the Oyster is a Pearl. Each path is measured from the mark's start, on the line's centre. */
-.ss-mv { position: absolute; width: 10px; height: 10px; box-sizing: border-box; animation-duration: 4.8s; animation-timing-function: linear; animation-iteration-count: infinite; animation-fill-mode: backwards; opacity: 0; pointer-events: none; }
+.ss-mv { position: absolute; z-index: 2; width: 10px; height: 10px; box-sizing: border-box; animation-duration: 4.8s; animation-timing-function: linear; animation-iteration-count: infinite; animation-fill-mode: backwards; opacity: 0; pointer-events: none; }
 .ss-mv-read { animation-name: ss-mv-read; background: #6f8fb8; }
 .ss-mv-write { animation-name: ss-mv-write; background: #8a6d33; }
 .ss-mv-copy { animation-name: ss-mv-copy; border: 2px solid #8a6d33; }
@@ -172,3 +172,12 @@
   64%, 100% { transform: translate(-46px, 0); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ss-mv { animation: none; } }
+/* the sand spray as the work passes the Oyster (Ani, 1 Dec 2:20 pm) */
+.ss-mv-sand { position: absolute; z-index: 2; border-radius: 50%; opacity: 0; pointer-events: none; animation: ss-mv-sand 4.8s ease-out infinite backwards; }
+@keyframes ss-mv-sand {
+  0%, 45% { transform: translate(0, 0) scale(1); opacity: 0; }
+  46% { opacity: 1; }
+  58% { opacity: .9; }
+  66%, 100% { transform: translate(var(--dx), var(--dy)) scale(.7); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ss-mv-sand { animation: none; } }

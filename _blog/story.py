@@ -113,14 +113,27 @@ def _mark(cls, cx, cy, delay, extra=""):
             f'animation-delay: {delay}s{extra}"></span>')
 
 
+# Ani, 1 Dec 2:20 pm: "it would be great to see the down data box spray sand as it passes the Oyster architecture box
+# (instead of the hollow square)". As the work comes down past the Oyster, a spray of sand grains goes into it.
+SPRAY = [(-96, -22, 4, "#c9a46c"), (-74, 14, 5, "#e3d4b8"), (-112, 4, 4, "#e3d4b8"), (-58, -26, 3, "#c9a46c"),
+         (-88, 28, 4, "#c9a46c"), (-46, 8, 5, "#e3d4b8"), (-70, -8, 3, "#8a6d33"), (-34, -14, 4, "#e3d4b8"),
+         (-120, -12, 3, "#c9a46c"), (-40, 22, 3, "#8a6d33"), (-104, 20, 3, "#e3d4b8"), (-64, 2, 4, "#c9a46c"),
+         (-82, -18, 5, "#e3d4b8"), (-28, 4, 3, "#c9a46c")]
+
+
+def _sand(cx, cy, delay):
+    return "".join(f'<span class="ss-mv-sand" aria-hidden="true" style="left: {cx - r / 2}px; top: {cy - r / 2}px; width: {r}px; '
+                   f'height: {r}px; background: {c}; --dx: {dx}px; --dy: {dy}px; animation-delay: {delay + i * 0.012:.3f}s"></span>'
+                   for i, (dx, dy, r, c) in enumerate(SPRAY))
+
+
 def _flows(sec):
     marks = "".join([
         # data rises from the sources as a square; at the Oyster it leaves as a Pearl and goes up to the readers
         _mark("ss-mv-read", 196, 424, 0), _mark("ss-mv-read", 196, 424, 2.4),
         # work comes back down from the readers; a copy goes into the Oyster, the rest to your sources
         _mark("ss-mv-write", 764, 36, 1.2), _mark("ss-mv-write", 764, 36, 3.6),
-        _mark("ss-mv-copy", 810, 230, 1.2), _mark("ss-mv-copy", 810, 230, 3.6),
-    ])
+    ] + [_sand(810, 230, d) for d in (1.2, 3.6)])
     tag = sec.index('<div class="ss-oyster-inner"')
     end = sec.index(">", tag) + 1
     return sec[:end] + marks + sec[end:]
