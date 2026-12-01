@@ -140,3 +140,35 @@
   .ss-docrow { grid-template-columns: minmax(0, 1fr) !important; }
   .ss-docrow > span:last-child { justify-content: flex-start !important; }
 }
+
+/* How it works: moving marks on the Read and Write lines (Ani, 1 Dec 2:19 pm). Squares are data and work; anything
+   that goes up from the Oyster is a Pearl. Each path is measured from the mark's start, on the line's centre. */
+.ss-mv { position: absolute; width: 10px; height: 10px; box-sizing: border-box; animation-duration: 4.8s; animation-timing-function: linear; animation-iteration-count: infinite; animation-fill-mode: backwards; opacity: 0; pointer-events: none; }
+.ss-mv-read { animation-name: ss-mv-read; background: #6f8fb8; }
+.ss-mv-write { animation-name: ss-mv-write; background: #8a6d33; }
+.ss-mv-copy { animation-name: ss-mv-copy; border: 2px solid #8a6d33; }
+@keyframes ss-mv-read {
+  0% { transform: translate(0, 0); opacity: 0; border-radius: 0; background: #6f8fb8; box-shadow: none; }
+  4% { opacity: 1; }
+  12% { transform: translate(-46px, 0); }
+  44% { transform: translate(-46px, -194px); border-radius: 0; background: #6f8fb8; box-shadow: none; }
+  47% { transform: translate(-46px, -194px); border-radius: 50%; background: #fbf8f2; box-shadow: 0 0 0 2px #c9a46c; }
+  84% { transform: translate(-46px, -388px); border-radius: 50%; background: #fbf8f2; box-shadow: 0 0 0 2px #c9a46c; }
+  94% { transform: translate(0, -388px); opacity: 1; border-radius: 50%; background: #fbf8f2; box-shadow: 0 0 0 2px #c9a46c; }
+  100% { transform: translate(0, -388px); opacity: 0; border-radius: 50%; background: #fbf8f2; box-shadow: 0 0 0 2px #c9a46c; }
+}
+@keyframes ss-mv-write {
+  0% { transform: translate(0, 0); opacity: 0; }
+  4% { opacity: 1; }
+  12% { transform: translate(46px, 0); }
+  80% { transform: translate(46px, 388px); }
+  94% { transform: translate(0, 388px); opacity: 1; }
+  100% { transform: translate(0, 388px); opacity: 0; }
+}
+@keyframes ss-mv-copy {
+  0%, 45% { transform: translate(0, 0); opacity: 0; }
+  47% { opacity: 1; }
+  60% { transform: translate(-46px, 0); opacity: 1; }
+  64%, 100% { transform: translate(-46px, 0); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .ss-mv { animation: none; } }

@@ -99,7 +99,31 @@ def how_upgrade(body):
                 '<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px">'
                 + "".join(f'<div style="{mbox[:-2]}; padding: 12px 6px; font-size: 14px">{n}</div>' for n in SRC3) + "</div>",
                 "how: phone sources")
+    sec = _flows(sec)
     return body[:s] + sec + body[e:]
+
+
+# Ani, 1 Dec 2:19 pm: "Anything going up from the Oyster architecture should be Pearls. Also ensure the squares/pearls
+# are centered properly on the line of the arrow. Bring back the animation in the 'How it works' section."
+# Lines (the inner box is 960 × 470): Read runs on x = 150 from the sources (y = 424) up to People (y = 36), and the
+# Oyster joins it at y = 230; Write runs on x = 810 from the top (y = 36) down to the sources (y = 424), and goes into
+# the Oyster at y = 230. Every moving mark is 10 px, placed by its centre, so it rides on the line.
+def _mark(cls, cx, cy, delay, extra=""):
+    return (f'<span class="ss-mv {cls}" aria-hidden="true" style="left: {cx - 5}px; top: {cy - 5}px; '
+            f'animation-delay: {delay}s{extra}"></span>')
+
+
+def _flows(sec):
+    marks = "".join([
+        # data rises from the sources as a square; at the Oyster it leaves as a Pearl and goes up to the readers
+        _mark("ss-mv-read", 196, 424, 0), _mark("ss-mv-read", 196, 424, 2.4),
+        # work comes back down from the readers; a copy goes into the Oyster, the rest to your sources
+        _mark("ss-mv-write", 764, 36, 1.2), _mark("ss-mv-write", 764, 36, 3.6),
+        _mark("ss-mv-copy", 810, 230, 1.2), _mark("ss-mv-copy", 810, 230, 3.6),
+    ])
+    tag = sec.index('<div class="ss-oyster-inner"')
+    end = sec.index(">", tag) + 1
+    return sec[:end] + marks + sec[end:]
 
 
 # ---------- 01 · Lower AI cost: the Oyster first, reuse and replay second ----------
@@ -236,6 +260,9 @@ def _v2_people(design_dir):
     diagram = diagram.replace('style="overflow-x: auto; margin: 0 -8px; padding: 8px"', 'class="ss-cc-diagram"', 1)
     # CLO word rule: Co-context only as an adjective before a noun
     diagram = _once(diagram, 'color: #c9a46c">CO-CONTEXT</div>', 'color: #c9a46c">THE CO-CONTEXT LAYER</div>', "v2: layer label")
+    # reads rise from the layer: Pearls, not squares (Ani, 1 Dec 2:19 pm)
+    diagram = re.sub(r'(<span aria-hidden="true" style="position: absolute; left: \d+px; top: 242px; width: 7px; height: 7px;) background: #264f86;',
+                     r'\1 border-radius: 50%; background: #fbf8f2; box-shadow: 0 0 0 2px #c9a46c;', diagram)
     if "{{" in diagram + who:
         sys.exit("story: unrendered template in the v2 board")
     return diagram, who
