@@ -378,6 +378,18 @@ def build_home():
     ))
 
 
+def build_how():
+    """/how-it-works/: the detail that left home (Ani, 1 Dec 2:19 pm; story.split_how_page)."""
+    body = pages.story.HOW_PAGE["body"]
+    write("how-it-works/index.html", shell(
+        title="How it works · SeaSand",
+        canonical=f"{BASE}/how-it-works/",
+        description="How SeaSand reads less, answers the same way, shows its work and keeps what it learns, for your people, your AI and your agents.",
+        current="how", body=body, css=board_css(pages.HOME_CSS[0]),
+        js=COVER_FX_JS + pages.band_fx_call("#top.ss-hero", bubbles=False) + pages.ROCKET_JS,
+    ))
+
+
 def build_seascape():
     body, css = pages.seascape(DESIGN)
     write("seascape/index.html", shell(
@@ -441,7 +453,7 @@ def build_feed():
 
 
 def build_sitemap():
-    urls = [f"{BASE}/", f"{BASE}/blog/", f"{BASE}/sea-suite/", f"{BASE}/hiring/"] + [url_of(p) for p in posts]
+    urls = [f"{BASE}/", f"{BASE}/how-it-works/", f"{BASE}/blog/", f"{BASE}/sea-suite/", f"{BASE}/hiring/"] + [url_of(p) for p in posts]
     body = "".join(f"\n  <url><loc>{u}</loc></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}\n</urlset>\n')
 
@@ -492,6 +504,7 @@ def clean_stale():
 
 if __name__ == "__main__":
     build_home()  # the SeaScape page is removed (Ani, 30 Nov); its three views are on home
+    build_how()  # 1 Dec
     build_hiring()
     build_index()
     for i in range(len(posts)):

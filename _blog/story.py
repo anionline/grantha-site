@@ -109,8 +109,18 @@ def how_upgrade(body):
 # Oyster joins it at y = 230; Write runs on x = 810 from the top (y = 36) down to the sources (y = 424), and goes into
 # the Oyster at y = 230. Every moving mark is 10 px, placed by its centre, so it rides on the line.
 def _mark(cls, cx, cy, delay, extra=""):
-    return (f'<span class="ss-mv {cls}" aria-hidden="true" style="left: {cx - 5}px; top: {cy - 5}px; '
-            f'animation-delay: {delay}s{extra}"></span>')
+    # read = a small document that picks up a Pearl, attached to its corner, as it passes the Oyster;
+    # write = a clump of sand grains (no box), which sprays into the Oyster as it passes (Ani, 1 Dec 2:33 pm)
+    if cls == "ss-mv-read":
+        inner, w, h = '<i class="ss-doc-pearl"></i>', 14, 18
+    else:
+        grains = [(-5, -4, 4, "#c9a46c"), (2, -6, 3, "#e3d4b8"), (6, 0, 4, "#8a6d33"), (-3, 3, 3, "#e3d4b8"),
+                  (3, 6, 4, "#c9a46c"), (-7, 7, 3, "#8a6d33"), (0, 0, 5, "#d8bd8a")]
+        inner = "".join(f'<i style="left: {7 + x - r / 2}px; top: {7 + y - r / 2}px; width: {r}px; height: {r}px; background: {c}"></i>'
+                        for x, y, r, c in grains)
+        w, h = 14, 14
+    return (f'<span class="ss-mv {cls}" aria-hidden="true" style="left: {cx - w // 2}px; top: {cy - h // 2}px; '
+            f'width: {w}px; height: {h}px; animation-delay: {delay}s{extra}">{inner}</span>')
 
 
 # Ani, 1 Dec 2:20 pm: "it would be great to see the down data box spray sand as it passes the Oyster architecture box
@@ -380,4 +390,87 @@ def reshape(body, design_dir, wave_in, wave_out):
     body = body[:s] + answers_state() + "\n\n<!-- 03 · CONTEXT FOR YOUR PEOPLE -->\n" + people_band(fig, design_dir, wave_in, wave_out) + body[e:]
     s, e = _section(body, "knowledge")
     body = body[:s] + knowledge_04(body[s:e]) + "\n\n<!-- WHO IT'S FOR (later the use-cases page) -->\n" + who_band(wave_in) + body[e:]
+    return split_how_page(body, wave_in, wave_out)
+
+
+# ---------- The How it works page (Ani, 1 Dec 2:19 pm: "Evaluate if there's too much on the home page and if we need
+# a new page for some of the elements"; 2:29 pm: "Let's progress on that too") ----------
+# Home keeps one picture per benefit and the animated map; the detail moves to /how-it-works/:
+#   the reuse story (AI's SpaceX moment, the question flow, replay) · people, AI and agents both ways + who knows ·
+#   the gray box vs with SeaSand. Bands on the page: hero sea · map sand · reuse sea · both ways sand · gray box sea.
+HOW_PAGE = {}
+
+LINK = ('<a href="{href}" style="align-self: flex-start; font-size: 16px; font-weight: 600; color: {c}; '
+        'text-decoration: underline; text-underline-offset: 4px">{t} →</a>')
+
+
+def _cut(body, start_marker, tag="div"):
+    i = body.index(start_marker)
+    j = find_block(body, tag, i)[1]
+    return body[:i], body[i:j], body[j:]
+
+
+def split_how_page(body, wave_in, wave_out):
+    # 01: the reuse half (header with the rocket, then the two panels) leaves home
+    a = body.index('<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #c9a46c">AND REUSE ON TOP</span>')
+    head0 = body.rindex('<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">', 0, a)
+    head1 = find_block(body, "div", head0)[1]
+    p0 = body.index('<div role="group"', head1)
+    p1 = find_block(body, "div", p0)[1]
+    reuse = body[head0:head1] + "\n" + body[p0:p1]
+    body = (body[:head0] + LINK.format(href="/how-it-works/#reuse", c=GOLD, t="And reuse cuts it further: AI’s SpaceX moment")
+            + body[p1:])
+    # 03: the two-way diagram and who knows leave home
+    pre, panel, post = _cut(body, '<div class="ss-cc-panel"')
+    body = pre + LINK.format(href="/how-it-works/#both-ways", c=GOLD, t="How people, AI and agents share one context") + post
+    # Why now: the gray box leaves home
+    g = body.index('AI is a gray box. No one can see the picture it built.')
+    g0 = body.rindex('<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 18px">', 0, g)
+    g1 = find_block(body, "div", g0)[1]
+    gray = body[g0:g1]
+    body = body[:g0] + body[g1:]
+    # How it works on home: a way into the full page
+    s, e = _section(body, "how")
+    sec = body[s:e]
+    k = sec.rindex("</section>")
+    sec = sec[:k] + LINK.format(href="/how-it-works/", c=BLUE, t="See how it works, in full") + "\n" + sec[k:]
+    body = body[:s] + sec + body[e:]
+    body = body.replace('href="/#how" style="color: #fbf8f2; font-size: 16px; padding: 14px 4px">See how it works →',
+                        'href="/how-it-works/" style="color: #fbf8f2; font-size: 16px; padding: 14px 4px">See how it works →')
+    s, e = _section(body, "how")
+    HOW_PAGE["body"] = _how_page(body[s:e], reuse, panel, gray, wave_in, wave_out)
     return body
+
+
+def _sea(inner, wave_in, wave_out, sid):
+    return (wave_in + f'\n<div class="ss-sea-band" style="background: #264f86; color: #fbf8f2; overflow: hidden">\n'
+            f'<section id="{sid}" class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 88px 40px 96px; '
+            f'display: flex; flex-direction: column; gap: 40px">\n{inner}\n</section>\n' + (wave_out or "") + "\n</div>")
+
+
+def _how_page(how, reuse, panel, gray, wave_in, wave_out):
+    hero = ('<section id="top" class="ss-hero" style="background: #264f86; color: #fbf8f2; position: relative; overflow: hidden">'
+            '<canvas class="water" aria-hidden="true"></canvas><canvas class="fx" aria-hidden="true"></canvas>'
+            '<div class="ss-pad" style="position: relative; max-width: 1200px; margin: 0 auto; padding: 96px 40px 72px; '
+            'display: flex; flex-direction: column; gap: 20px">'
+            f'<span style="display: block; width: 48px; height: 2px; background: {GOLD}"></span>'
+            f'<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: {GOLD}">HOW IT WORKS</span>'
+            f'<h1 style="{HEAD}; font-size: clamp(40px, 5vw, 66px); line-height: 1.05; letter-spacing: -1px; max-width: 900px">'
+            'One <span style="white-space:nowrap">Co-context™</span> layer under every AI.</h1>'
+            f'<p style="font-size: 20px; line-height: 1.6; color: {SEA_SUB}; max-width: 760px">How SeaSand reads less, answers the same way, '
+            'shows its work and keeps what it learns, for your people, your AI and your agents.</p></div></section>\n' + wave_out)
+    # the map: the home section, without its kicker heading repeated as h2 → h2 stays; without the link back to itself
+    how = how.replace('<section id="how"', '<section id="map"', 1)
+    how = re.sub(r'<a href="/how-it-works/"[^>]*>See how it works, in full →</a>\n', "", how)
+    # the page's h1 already says it; the map gets its own heading
+    how = _once(how, ">HOW IT WORKS</span>", ">THE MAP</span>", "how page: kicker")
+    how = _once(how, '>One <span style="white-space:nowrap">Co-context</span> layer under every AI.</h2>',
+                ">From your sources to every reader, and back.</h2>", "how page: heading")
+    reuse = reuse.replace('AND REUSE ON TOP</span>', 'REUSE · REPLAY</span>', 1)
+    both = ('<section id="both-ways" class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 88px 40px 96px; '
+            'display: flex; flex-direction: column; gap: 32px">\n'
+            + _header("BOTH WAYS", "People, AI and agents work from one context.",
+                      "AI learns from how people decide. People see what AI and agents produce, and can correct it. "
+                      "Agents start from what was already worked out.", sea=False)
+            + "\n" + panel + "\n</section>")
+    return ("\n".join([hero, how, _sea(reuse, wave_in, wave_out, "reuse"), both, _sea(gray, wave_in, "", "gray-box")]))

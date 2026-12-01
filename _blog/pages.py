@@ -92,6 +92,9 @@ def hero_band(body, *, hush):
     return body
 
 
+HOME_CSS = [""]
+
+
 def home(design_dir):
     body, css = body_of(os.path.join(design_dir, "Home-Merged.dc.html"))
     body = hero_band(body, hush=True)
@@ -110,6 +113,7 @@ def home(design_dir):
     body, css = views_inline(body, css, design_dir)
     body = co_context_heads(body)
     body = story.reshape(body, design_dir, _svg_before(body, '<section id="cost"'), _svg_after(body, '<section id="cost"'))
+    HOME_CSS[:] = [css]
     return body, css
 
 
