@@ -22,10 +22,10 @@ def band_fx_call(selector, bubbles=True):
 
 
 # ---------- people: the Apollo10 faces (Ani, 30 Nov) ----------
-ROLE = {"CIO": "Executive", "DK": "Manager", "MR": "Employee"}
+ROLE = {"CIO": "Executive", "DK": "Manager", "LR": "Employee"}
 # Faces from the Apollo10 seed deck (Ani, 30 Nov 8:16 am: "Use the faces from the Apollo10 slides").
 # Stock photos: licence to be confirmed before they go live (CLO guardrail, clo-to-cits-...-portraits-handoff-1130).
-PHOTO = {"CIO": "executive", "DK": "manager", "MR": "employee"}
+PHOTO = {"CIO": "executive", "DK": "manager", "LR": "employee"}
 
 
 def photo(init, px):
@@ -40,8 +40,8 @@ def avatar(init, uid):
             f'font-size:11px;font-weight:500;letter-spacing:1px;padding:3px 7px;border:2px solid #f3ebdd">{init}</span></span>')
 
 
-AVATAR_SPAN = re.compile(r'<span style="width: 112px; height: 112px; border-radius: 50%;[^"]*">(CIO|DK|MR)</span>')
-AVATAR_44 = re.compile(r'<span style="width: 44px; height: 44px; border-radius: 50%;[^"]*">(CIO|DK|MR)</span>')
+AVATAR_SPAN = re.compile(r'<span style="width: 112px; height: 112px; border-radius: 50%;[^"]*">(CIO|DK|LR)</span>')
+AVATAR_44 = re.compile(r'<span style="width: 44px; height: 44px; border-radius: 50%;[^"]*">(CIO|DK|LR)</span>')
 
 
 def avatar44(init, uid):
@@ -229,6 +229,7 @@ def views_inline(body, css, design_dir):
     return body, css + "\n/* SeaScape views (board 8) */\n" + scss
 
 
+# Maya R. renamed Lisa R. (Ani, 1 Dec 1:54 pm: "Actually switch Maya to Lisa").
 # Ani, 30 Nov 9:57 am: "User should be able to pause and play. Employee tab should be 'Project'. It would be great if
 # the whole dashboard was viewable in the same screen (instead of bleeding out). Add more AI insights in all 3 views -
 # relevant to the Report/Overview/Project."  Sample data, like the rest of the figure.
@@ -238,7 +239,7 @@ INSIGHTS = [
      ("Payments: agents draft 41% of answers, up three weeks running. The next team to roll AI out to.", "Plan rollout"),
      ("The 21% saving comes from reuse: 62% of answers were served again, not rebuilt. Treasury FAQs led.", "See savings")],
     # Manager · Reports
-    [("Maya carries two of three Treasury projects. Moving FX cut-off to Sam evens the week.", "Reassign"),
+    [("Lisa carries two of three Treasury projects. Moving FX cut-off to Sam evens the week.", "Reassign"),
      ("FX cut-off: two memos in use since Tuesday. Merge them and the payments agent answers again.", "Merge memos"),
      ("Reviewers accept 9 in 10 agent-drafted new-payee checks; review time is down 30%.", "Review sample")],
     # Employee · Projects
@@ -292,7 +293,7 @@ def views_upgrade(fig):
         sys.exit("views: employee heading not found")
     tail = tail.replace(wr, '<span style="font-size: 15px; font-weight: 600">Project · Wire limits</span>', 1)
     fig = head + tail
-    fig = fig.replace('Employee: Maya R. files her weekly report on wire limits.', 'Employee: Maya R. updates her wire limits project. Each view adds AI insights. Pause and play control the turning.')
+    fig = fig.replace('Employee: Lisa R. files her weekly report on wire limits.', 'Employee: Lisa R. updates her wire limits project. Each view adds AI insights. Pause and play control the turning.')
     # 3 · AI insights in each view, after the three AI numbers
     out, pos = [], 0
     for v in range(3):
