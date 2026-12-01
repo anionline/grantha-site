@@ -264,6 +264,15 @@ CC_PHONE = ('<div class="ss-cc-m" role="group" aria-label="People, AI and agents
               f'<span style="{HEAD}; font-size: 20px; line-height: 1.25">One shared context. Every read and every write makes it better.</span></div></div>')
 
 
+def _with_play(fig):
+    """The pause / play control above the figure, where it can be seen (Ani, 1 Dec 2:16 pm)."""
+    import pages
+    row = (f'<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">'
+           f'<span style="font-size: 14px; color: {SEA_SUB}">The views turn by themselves. Pick a tab, or pause them.</span>'
+           f'{pages.PLAY_BTN}</div>')
+    return f'<div style="display: flex; flex-direction: column; gap: 14px">{row}\n{fig}</div>'
+
+
 def people_band(fig, design_dir, wave_in, wave_out):
     diagram, who = _v2_people(design_dir)
     head = _header("03 · CONTEXT FOR YOUR PEOPLE", "Your people see the context their AI uses.",
@@ -275,7 +284,7 @@ def people_band(fig, design_dir, wave_in, wave_out):
              f'<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: {SAND_GOLD}">ONE CONTEXT, BOTH WAYS</span>\n'
              + diagram + "\n" + CC_PHONE + "\n" + who + "\n</div>")
     sec = ('<section id="people" class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 88px 40px 96px; '
-           'display: flex; flex-direction: column; gap: 40px">\n' + head + "\n" + fig + "\n" + panel + "\n</section>")
+           'display: flex; flex-direction: column; gap: 40px">\n' + head + "\n" + _with_play(fig) + "\n" + panel + "\n</section>")
     return (wave_in + '\n<div class="ss-sea-band" style="background: #264f86; color: #fbf8f2; overflow: hidden">\n'
             + sec + "\n" + wave_out + "\n</div>")
 

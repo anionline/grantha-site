@@ -264,8 +264,8 @@ def _insights(v):
 
 
 PLAY_BTN = ('<button type="button" class="ss-play" aria-pressed="false" aria-label="Pause the views" '
-            'style="font: inherit; font-size: 12px; font-weight: 600; letter-spacing: 1px; color: #264f86; background: #ffffff; '
-            'border: 1px solid #264f86; padding: 3px 10px; cursor: pointer; display: inline-flex; align-items: center; gap: 6px">'
+            'style="font: inherit; font-size: 13px; font-weight: 600; letter-spacing: 1.5px; color: #151821; background: #fbf8f2; '
+            'border: 1px solid #fbf8f2; padding: 8px 16px; cursor: pointer; display: inline-flex; align-items: center; gap: 8px">'
             '<span class="ss-play-i" aria-hidden="true">❚❚</span><span class="ss-play-t">PAUSE</span></button>')
 
 
@@ -274,7 +274,8 @@ def views_upgrade(fig):
     old = '<span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #151821; background: #c9a46c; padding: 3px 10px">SAMPLE</span>'
     if fig.count(old) != 1:
         sys.exit("views: SAMPLE badge not found")
-    fig = fig.replace(old, f'<span style="display: inline-flex; align-items: center; gap: 10px">{PLAY_BTN}{old}</span>')
+    # 1 Dec 2:16 pm (Ani): "Move the Pause/Play button out of the illustration. It's not visible." It now sits above the
+    # figure, on the sea band (story.people_band); the SAMPLE badge stays in the figure.
     # 2 · the employee's screen is on Projects, not Reports
     p2 = fig.index('data-view="2"')
     head, tail = fig[:p2], fig[p2:]
