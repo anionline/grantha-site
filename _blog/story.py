@@ -280,6 +280,13 @@ def _v2_people(design_dir):
     who = _once(who, ">Your AI knows who knows.</h3>",
                 f'>Your AI knows who knows.</h3><span style="align-self: flex-start; font-size: 12px; font-weight: 600; '
                 f'letter-spacing: 2px; color: {INK}; background: {GOLD}; padding: 3px 10px">SAMPLE</span>', "v2: who heading")
+    # Ani, 1 Dec 2:52 pm: soften the inference claim beside the heading
+    who = _once(who, "SeaSand learns who knows what from the work itself: what people write, edit, answer and decide. "
+                     "No tags, no profiles to fill in, and the quiet expert counts as much as the loud one. "
+                     "When the context runs out, the AI knows whom to ask.",
+                "SeaSand shows who has worked on what: the documents people write, edit and own. "
+                "The quiet expert counts as much as the loud one. "
+                "When the context runs out, the AI can point to the right person to ask.", "v2: who paragraph")
     # Ani, 1 Dec 2:50 pm: cut the bottom row of each person card (response time and "inferred, not tagged")
     who, n = re.subn(r'<div style="display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #d8cfbf; '
                      r'padding-top: 12px; font-size: 13px; color: #5c5a52"><span>[^<]*</span><span[^>]*>◐ inferred, not tagged</span></div>\n?', "", who)
