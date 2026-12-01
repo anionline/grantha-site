@@ -1,5 +1,18 @@
 [
   {
+    "slug": "idiot-index",
+    "title": "What would an idiot-index for AI look like?",
+    "date": "2026-12-01",
+    "author": "Ani Chaudhuri",
+    "role": "Founder",
+    "dek": "Every answer your AI gives you has a price. Almost nobody knows what it should cost.",
+    "description": "Every answer your AI gives you has a price. Almost nobody knows what it should cost.",
+    "image": "og.jpg",
+    "cover": "cover.jpg",
+    "published": true,
+    "cover_alt": "A tall stack of forty pages beside one highlighted paragraph. You paid for forty. You needed one."
+  },
+  {
     "slug": "new-ideas-new-names",
     "title": "New ideas, new names, old references",
     "date": "2026-11-25",
