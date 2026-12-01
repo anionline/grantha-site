@@ -9,7 +9,7 @@
     "description": "Every answer your AI gives you has a price. Almost nobody knows what it should cost.",
     "image": "og.jpg",
     "cover": "cover.jpg",
-    "published": true,
+    "published": false,
     "cover_alt": "A tall stack of forty pages beside one highlighted paragraph. AI read forty pages. One was needed."
   },
   {
