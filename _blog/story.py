@@ -201,7 +201,7 @@ def cost_oyster_first(body):
                 "cost: SpaceX heading")
     # the 5×–60× numbers move up beside the Oyster; the reuse panel gets the question-to-answer flow and replay
     a = sec.index('<div style="border-top: 1px solid #c9a46c; padding-top: 16px; display: flex; flex-direction: column; gap: 4px">')
-    b = sec.index("</div>", sec.index("5× to 60× fewer tokens", a)) + 6
+    b = sec.index("</div>", sec.index("6× to 60× fewer tokens", a)) + 6
     n0 = sec.index('<span style="font-size: 12px; color: #a8bcd8">Measured on our own', b)
     n1 = sec.index("</span>", n0) + 7
     stat, note = sec[a:b], sec[n0:n1]
@@ -393,6 +393,15 @@ def who_band(wave_in):
 
 
 def reshape(body, design_dir, wave_in, wave_out):
+    # Review fixes, 1 Dec 2:56 pm: (1) the headline matches the subline, canon and deck: 6× to 60×, not 5×;
+    # (4) the promise line says who corrects what SeaSand learns (the 29 Nov review had dropped "no one has to confirm");
+    # (6) 04: agents are built on the Oyster, not "trained" on it (same fix as the deck).
+    body = _once(body, "5× to 60× fewer tokens", "6× to 60× fewer tokens", "fix 1: headline")
+    body = _once(body, "No one has to confirm what SeaSand learns. The people who own the work can correct it, and every change is recorded, so the human is truly in the loop.",
+                 "The people who own the work correct what SeaSand learns, and every change is recorded.", "fix 4: promise line")
+    body = _once(body, "are built and trained on the Oyster", "are built on the Oyster", "fix 6: 04 line")
+    # (2, eyebrow) "HUMANS & AI" stays together, so "AI" never sits alone on a phone line
+    body = _once(body, "FOR HUMANS &amp; AI</span>", "FOR HUMANS&nbsp;&amp;&nbsp;AI</span>", "fix 2: eyebrow")
     body = how_upgrade(body)
     body = cost_oyster_first(body)
     s, e = _section(body, "answers")

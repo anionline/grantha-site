@@ -80,6 +80,9 @@ def nav(current=None, home=False):
     if SITE.get("cta"):
         c = SITE["cta"]
         items.append(f'<li class="cta"><a href="{e(c["href"])}">{e(c["label"])}</a></li>')
+    # Under 768 px the links collapse into one Menu button (review item 2, 1 Dec): a <details> panel, no script.
+    panel = "".join(items)
+    items.append(f'<li class="menu"><details><summary>Menu</summary><ul>{panel}</ul></details></li>')
     return "\n          ".join(items)
 
 
