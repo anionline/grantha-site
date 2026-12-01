@@ -146,7 +146,7 @@
 .ss-mv { position: absolute; z-index: 2; box-sizing: border-box; animation-duration: 4.8s; animation-timing-function: linear; animation-iteration-count: infinite; animation-fill-mode: backwards; opacity: 0; pointer-events: none; }
 /* up: a document from your sources; at the Oyster a Pearl attaches to it and the two go on up together */
 .ss-mv-read { animation-name: ss-mv-read; background: #fbf8f2 linear-gradient(180deg, transparent 0 4px, #9bb0cc 4px 5px, transparent 5px 8px, #9bb0cc 8px 9px, transparent 9px 12px, #9bb0cc 12px 13px, transparent 13px); border: 1.5px solid #6f8fb8; border-radius: 2px; }
-.ss-doc-pearl { position: absolute; right: -7px; top: -7px; width: 11px; height: 11px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 25%, #f3ead8 55%, #d8c49a); box-shadow: 0 0 0 1.5px #c9a46c; opacity: 0; animation: ss-doc-pearl 4.8s linear infinite backwards; animation-delay: inherit; }
+.ss-doc-pearl { position: absolute; right: -5px; top: -6px; width: 13px; height: 13px; z-index: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 25%, #f3ead8 55%, #d8c49a); box-shadow: 0 0 0 1.5px #c9a46c; opacity: 0; animation: ss-doc-pearl 4.8s linear infinite backwards; animation-delay: inherit; }
 @keyframes ss-doc-pearl { 0%, 45% { opacity: 0; transform: scale(.4); } 49%, 100% { opacity: 1; transform: scale(1); } }
 /* down: sand, not a box; it sprays into the Oyster as it passes (see .ss-mv-sand) */
 .ss-mv-write { animation-name: ss-mv-write; }

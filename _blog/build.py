@@ -114,11 +114,13 @@ def footer_html():
 </footer>"""
 
 
+import hashlib
+CSS_V = hashlib.md5(open(os.path.join(HERE, "..", "assets", "site.css"), "rb").read()).hexdigest()[:8]  # new CSS reaches visitors at once, not after the 10-minute cache
 HEAD_LINKS = f"""<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="alternate" type="application/rss+xml" title="SeaSand Ship’s Log" href="/blog/feed.xml">
 {FONTS}
-<link rel="stylesheet" href="/assets/site.css">"""
+<link rel="stylesheet" href="/assets/site.css?v={CSS_V}">"""
 
 
 def share(p, cls=""):
