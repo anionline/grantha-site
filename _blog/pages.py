@@ -9,6 +9,7 @@ import os, re, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, "tools"))
 from dc_render import board, between, render, find_block  # noqa: E402
+import story  # noqa: E402
 from story_data import ctx  # noqa: E402
 
 # Light shafts, motes and bubbles over a sea band (the initCover function from the post covers), with no sand mask.
@@ -108,6 +109,7 @@ def home(design_dir):
     body = promise_second(body)
     body, css = views_inline(body, css, design_dir)
     body = co_context_heads(body)
+    body = story.reshape(body, design_dir, _svg_before(body, '<section id="cost"'), _svg_after(body, '<section id="cost"'))
     return body, css
 
 
@@ -203,8 +205,7 @@ def promise_second(body):
     ws = body.index("<section", w0)
     we = find_block(body, "section", ws)[1]
     body = body[:ws] + sea_band(body[ws:we], wave_in, wave_out) + body[we:]
-    ks, ke = section(body, "knowledge")
-    body = body[:ks] + sea_band(body[ks:ke], wave_in, "") + body[ke:]
+    # 1 Dec: 03 knowledge is now 04 and on sand; the new 03 (people) and who-it's-for take the sea (story.py).
     hs2, he2 = section(body, "how")
     body = body[:hs2] + body[hs2:he2].replace("border-top: 1px solid #d8cfbf; ", "", 1) + body[he2:]
     return body

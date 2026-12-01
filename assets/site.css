@@ -122,3 +122,21 @@
 @media (min-width: 960px) {
   figure[style*="flex: 1 1 420px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px"] { margin-top: 66px !important; }
 }
+
+/* Home, 1 Dec: four benefit sections (story.py). */
+.ss-states { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+@media (max-width: 900px) { .ss-states { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.ss-cc-diagram { overflow-x: auto; margin: 0 -8px; padding: 8px; }
+.ss-cc-diagram > div[role="group"] { zoom: .9; }
+@media (max-width: 1240px) { .ss-cc-diagram > div[role="group"] { zoom: .8; } }
+@media (max-width: 720px) { .ss-cc-panel { padding: 24px 16px 28px !important; } }
+@keyframes ss-slide { 0% { transform: translateX(0); opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { transform: translateX(var(--d)); opacity: 0 } }
+@keyframes ss-drop { 0% { transform: translateY(0); opacity: 0 } 15% { opacity: 1 } 85% { opacity: 1 } 100% { transform: translateY(var(--d)); opacity: 0 } }
+@media (prefers-reduced-motion: reduce) { .ss-cc-diagram span[aria-hidden] { animation: none !important; opacity: 0; } }
+.ss-cc-m { display: none; }
+@media (max-width: 720px) {
+  .ss-cc-diagram { display: none; }
+  .ss-cc-m { display: flex; }
+  .ss-docrow { grid-template-columns: minmax(0, 1fr) !important; }
+  .ss-docrow > span:last-child { justify-content: flex-start !important; }
+}

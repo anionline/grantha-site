@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>SeaSand home v2 — Co-context</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;family=Noto+Sans+JP:wght@400;500;600&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#f3ebdd}
+a{color:#264f86}a:hover{color:#1b3a63}
+h1,h2,h3,p{margin:0}
+@keyframes ss-wave{from{transform:translateX(0)}to{transform:translateX(-1440px)}}
+@keyframes ss-draw{from{stroke-dashoffset:700}to{stroke-dashoffset:0}}
+@keyframes ss-pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(1.6)}}
+@keyframes ss-up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes ss-glow{0%,100%{background:#232c40}50%{background:#2b3a57}}
+@keyframes ss-slide{0%{transform:translateX(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateX(var(--d));opacity:0}}
+@keyframes ss-drop{0%{transform:translateY(0);opacity:0}15%{opacity:1}85%{opacity:1}100%{transform:translateY(var(--d));opacity:0}}
+.ss-wave{animation:ss-wave 22s linear infinite}
+.ss-draw{stroke-dasharray:700;animation:ss-draw 2.6s ease-out both}
+.ss-pulse{animation:ss-pulse 1.8s ease-in-out infinite;transform-origin:center;transform-box:fill-box}
+.ss-up{animation:ss-up .8s ease-out both}
+.ss-glow{animation:ss-glow 2.6s ease-in-out infinite}
+@keyframes ss-data{0%{transform:translateY(0);opacity:0}6%{opacity:1}45%{transform:translateY(-226px)}94%{opacity:1}100%{transform:translateY(-452px);opacity:0}}
+@keyframes ss-pearl{0%,20%{transform:translate(0,0);opacity:0}24%{opacity:1}45%{transform:translate(-40px,-8px)}94%{opacity:1}100%{transform:translate(-40px,-234px);opacity:0}}
+@keyframes ss-back{0%{transform:translate(0,0);opacity:0}6%{opacity:1}78%{transform:translate(0,228px)}94%{opacity:1}100%{transform:translate(-40px,228px);opacity:0}}
+@keyframes ss-down{0%{transform:translate(0,0);opacity:0}6%{opacity:1}70%{transform:translate(0,470px)}94%{opacity:1}100%{transform:translate(-58px,470px);opacity:0}}
+@keyframes ss-copy{0%,34%{transform:translate(0,232px);opacity:0}36%{opacity:1}56%{transform:translate(-40px,232px);opacity:1}60%,100%{transform:translate(-40px,232px);opacity:0}}
+@keyframes ss-grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.ss-grow{transform-origin:bottom;transform-box:fill-box;animation:ss-grow 1.4s ease-out both}
+@media (prefers-reduced-motion: reduce){*{animation:none!important}}
+</style>
+</helmet>
+<div style="font-family: 'Noto Sans JP', system-ui, sans-serif; color: #151821; background: #f3ebdd; min-height: 100vh">
+
+<!-- NAV -->
+<header style="background: #264f86">
+<div style="max-width: 1240px; margin: 0 auto; padding: 22px 40px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px">
+<a href="#top" aria-label="SeaSand home" style="display: flex; align-items: flex-end; gap: 8px; text-decoration: none; padding: 2px">
+<svg width="30" height="30" viewBox="0 0 40 40" aria-hidden="true" style="display: block; outline: 1.8px solid #fbf8f2"><rect width="40" height="40" fill="#264f86"/><path d="M0 24.4 C6 21.6 14 21.6 20 24.4 S34 27.2 40 24.4 L40 40 L0 40 Z" fill="#c9a46c"/><path d="M0 21.4 C6 19.4 14 21.2 20 23.9 S34 25.8 40 21.4 L40 24.4 C34 27.2 26 27.2 20 24.4 S6 21.6 0 24.4 Z" fill="#fbf8f2"/></svg>
+<span style="font-family: 'Inter Tight', sans-serif; font-weight: 300; font-size: 41px; line-height: 30px; color: #f3ebdd">SeaSand</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 28px; font-size: 15px">
+<a href="#cocontext" style="color: #fbf8f2; text-decoration: none">Co-context</a>
+<a href="#how" style="color: #fbf8f2; text-decoration: none">How it works</a>
+<a href="#" style="color: #fbf8f2; text-decoration: none">Ship’s Log</a>
+<a href="#" style="color: #fbf8f2; text-decoration: none">Sea Suite</a>
+<a href="#close" style="background: #fbf8f2; color: #264f86; text-decoration: none; font-weight: 600; padding: 12px 20px">Talk to us</a>
+</nav>
+</div>
+</header>
+
+<!-- 1 · HERO -->
+<section id="top" style="background: #264f86; color: #fbf8f2; overflow: hidden">
+<div style="max-width: 1240px; margin: 0 auto; padding: 88px 40px 40px; display: flex; flex-direction: column; gap: 28px">
+<sc-if value="{{ questionHero }}" hint-placeholder-val="{{ true }}">
+<span class="ss-up" style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #c9a46c">THE QUESTION WE ASK EVERY CIO</span>
+<h1 class="ss-up" style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(52px, 7vw, 104px); line-height: 1.0; letter-spacing: -2.5px; max-width: 1160px; animation-delay: .1s">Do you know what your AI knows about your company’s work?</h1>
+<p class="ss-up" style="font-family: 'Inter Tight', sans-serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.12; letter-spacing: -1px; max-width: 1000px; animation-delay: .2s"><span style="color: #c9a46c">The Co-context<span style="font-size: 0.5em; vertical-align: super">™</span> platform:</span> {{ headline }}</p>
+</sc-if>
+<sc-if value="{{ promiseHero }}" hint-placeholder-val="{{ false }}">
+<span class="ss-up" style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #c9a46c">A PLATFORM FOR HUMANS &amp; AI</span>
+<h1 class="ss-up" style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(72px, 11vw, 160px); line-height: 0.95; letter-spacing: -4px; animation-delay: .1s">Co-context<span style="font-size: 0.22em; vertical-align: super; letter-spacing: 0">™</span></h1>
+<p class="ss-up" style="font-family: 'Inter Tight', sans-serif; font-weight: 400; font-size: clamp(28px, 3.4vw, 48px); line-height: 1.12; letter-spacing: -1px; max-width: 900px; animation-delay: .2s">{{ headline }}</p>
+</sc-if>
+<p class="ss-up" style="font-size: 19px; line-height: 1.6; max-width: 680px; color: #dbe4ef; animation-delay: .3s">Everything your company knows, from documents to SaaS applications to databases, in a form people, AI and agents can all see, read and change. Every flow runs both ways, and learns as it goes.</p>
+<div class="ss-up" style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center; animation-delay: .4s">
+<a href="#close" style="background: #fbf8f2; color: #264f86; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 26px">Start with one workflow</a>
+<a href="#cocontext" style="color: #fbf8f2; font-size: 16px; padding: 14px 4px">See Co-context at work →</a>
+</div>
+</div>
+
+<!-- the SeaSand view, full width -->
+<div style="max-width: 1240px; margin: 0 auto; padding: 24px 40px 0">
+<figure aria-label="The SeaSand view across one work week in treasury operations, with each person’s own work first and AI’s role second. Monday: an analyst’s team moves to the current policy and her fix reaches everyone. Tuesday: a colleague picks up new work without asking what changed. Wednesday: a manager sees who is carrying what and moves a red flag. Thursday: compliance sees both teams on the same policy. Friday: the CIO sees where the company is aligned, where AI is doing more or less, and the cost." class="ss-up" style="margin: 0; background: #151821; color: #f3ebdd; font-size: 14px; border: 1px solid #2e3344; animation-delay: .5s">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px; border-bottom: 1px solid #2e3344">
+<span style="display: flex; align-items: center; gap: 8px; font-family: 'IBM Plex Mono', monospace; color: #c6a664; letter-spacing: 1px"><svg width="8" height="8" aria-hidden="true"><circle class="ss-pulse" cx="4" cy="4" r="3.5" fill="#4e8b78"/></svg>THE SEASAND VIEW · TREASURY OPERATIONS · ONE WORK WEEK</span>
+<span style="font-family: 'IBM Plex Mono', monospace; color: #a8a9a3">● human  ○ machine  ◐ learned from people</span>
+</div>
+<div role="tablist" aria-label="Days of the week" style="display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-bottom: 1px solid #2e3344">
+<sc-for list="{{ days }}" as="d" hint-placeholder-count="5">
+<button type="button" role="tab" aria-selected="{{ d.selected }}" onClick="{{ d.pick }}" style="font: inherit; text-align: left; cursor: pointer; background: {{ d.bg }}; color: {{ d.color }}; border: none; border-top: 3px solid {{ d.bar }}; border-right: 1px solid #2e3344; padding: 12px 18px; min-height: 64px; display: flex; flex-direction: column; gap: 4px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; letter-spacing: 1px">{{ d.tab }}</span><span style="font-size: 13px">{{ d.role }}</span></button>
+</sc-for>
+</div>
+<div style="display: grid; grid-template-columns: minmax(300px, 1.1fr) minmax(280px, 1.3fr) minmax(200px, 0.75fr); min-height: 300px">
+<div style="padding: 22px 24px; border-right: 1px solid #2e3344; display: flex; flex-direction: column; gap: 16px; background: #1a1e2b">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: {{ story.roleColor }}">{{ story.who }}</span>
+<p style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 23px; line-height: 1.3; letter-spacing: -0.2px">{{ story.quote }}</p>
+<div style="display: flex; flex-direction: column; gap: 6px; border-top: 1px solid #2e3344; padding-top: 14px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #a8a9a3">WHAT SEASAND DID</span><span style="line-height: 1.55">{{ story.did }}</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #a8a9a3">WITHOUT SEASAND</span><span style="line-height: 1.55; color: #a8a9a3">{{ story.without }}</span></div>
+</div>
+<div style="padding: 22px; border-right: 1px solid #2e3344; display: flex; flex-direction: column; gap: 12px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #a8a9a3">MY WORK · TREASURY</span>
+<sc-for list="{{ shared }}" as="r" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 5px; padding: 8px 10px; border-left: 2px solid {{ r.edge }}; background: {{ r.bg }}"><span style="color: {{ r.titleColor }}">{{ r.title }}</span><span style="display: flex; flex-wrap: wrap; gap: 8px; align-items: center"><span style="display: {{ r.tagDisplay }}; font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: {{ r.tagColor }}; border: 1px solid {{ r.tagBorder }}; padding: 1px 6px">{{ r.tag }}</span><span style="color: #a8a9a3">{{ r.meta }}</span></span></div>
+</sc-for>
+</div>
+<div style="padding: 22px 18px; display: flex; flex-direction: column; gap: 10px; background: #12141c; font-size: 13px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #a8a9a3">AI IN MY WORK</span>
+<sc-for list="{{ using }}" as="u" hint-placeholder-count="3">
+<div style="display: flex; flex-direction: column; gap: 4px; padding: 8px 10px; border-left: 2px solid {{ u.edge }}; background: {{ u.bg }}"><span style="font-size: 12px; color: {{ u.labelColor }}">{{ u.label }}</span><span style="color: #dbe4ef">{{ u.text }}</span></div>
+</sc-for>
+</div>
+</div>
+<div style="border-top: 1px solid #2e3344; background: #1d2130; padding: 14px 22px; display: flex; flex-direction: column; gap: 6px" aria-live="off">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #a8a9a3">ACTIVITY · {{ story.tab }}</span>
+<sc-for list="{{ feed }}" as="item" hint-placeholder-count="2">
+<div style="display: flex; gap: 12px; align-items: baseline"><span style="font-family: 'IBM Plex Mono', monospace; color: {{ item.color }}; width: 90px; flex-shrink: 0">{{ item.who }}</span><span>{{ item.text }}</span></div>
+</sc-for>
+</div>
+<div style="border-top: 1px solid #2e3344; padding: 16px 22px 18px; display: flex; flex-direction: column; gap: 12px">
+<span style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #a8a9a3">THE WEEK SO FAR · {{ story.tab }}</span><span style="font-size: 12px; color: #a8a9a3">Illustrative week</span></span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px">
+<sc-for list="{{ metrics }}" as="m" hint-placeholder-count="4">
+<div style="display: flex; flex-direction: column; gap: 4px; border-top: 2px solid {{ m.edge }}; padding-top: 10px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 34px; font-weight: 500; line-height: 1; color: {{ m.color }}">{{ m.value }}</span><span style="font-size: 13px; color: #dbe4ef">{{ m.label }}</span><span style="font-size: 12px; color: #a8a9a3">{{ m.group }}</span></div>
+</sc-for>
+</div>
+</div>
+</figure>
+</div>
+<svg viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 96px"><g class="ss-wave"><path d="M0 60 C120 47 240 40 360 40 S600 47 720 60 S960 80 1080 80 S1320 73 1440 60 C1560 47 1680 40 1800 40 S2040 47 2160 60 S2400 80 2520 80 S2760 73 2880 60 L2880 120 L0 120 Z" fill="#c9a46c"/><path d="M0 50 C120 37 240 31 360 33 S600 45 720 58 S960 75 1080 72 S1320 61 1440 50 C1560 37 1680 31 1800 33 S2040 45 2160 58 S2400 75 2520 72 S2760 61 2880 50 L2880 60 C2760 73 2640 80 2520 80 S2280 73 2160 60 S1920 40 1800 40 S1560 47 1440 60 C1320 73 1200 80 1080 80 S840 73 720 60 S480 40 360 40 S120 47 0 60 Z" fill="#fbf8f2"/></g></svg>
+</section>
+
+<!-- TRUST STRIP (sand) -->
+<section style="background: #c9a46c; color: #151821">
+<div style="max-width: 1240px; margin: 0 auto; padding: 4px 40px 40px; display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px 32px; font-size: 15px; line-height: 1.5">
+<div style="border-top: 2px solid #151821; padding-top: 14px"><b style="font-weight: 600">Your files stay where they are.</b><br>Nothing is moved or copied out.</div>
+<div style="border-top: 2px solid #151821; padding-top: 14px"><b style="font-weight: 600">Permissions stay in the source.</b><br>No one sees more than they could before.</div>
+<div style="border-top: 2px solid #151821; padding-top: 14px"><b style="font-weight: 600">Under your key.</b><br>The context is your company’s asset.</div>
+<div style="border-top: 2px solid #151821; padding-top: 14px"><b style="font-weight: 600">Every inference shows its evidence.</b><br>Anyone can change it; the ledger records who did.</div>
+</div>
+</section>
+
+<!-- 2 · THE BILL -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 128px 40px 112px; display: flex; flex-direction: column; gap: 48px">
+<h2 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(44px, 6vw, 88px); line-height: 1.0; letter-spacing: -2.5px; max-width: 1100px">Your AI bill keeps rising.<br><span style="color: #7a766c">Your answers don’t get better.</span></h2>
+<div style="display: flex; flex-wrap: wrap; gap: 56px; align-items: flex-end">
+<figure aria-label="Two charts. Left: for the same capability, the price per million tokens fell from $60 in 2021 to $0.06 in 2024 (a16z). Right: enterprise spend on generative AI rose from $1.7 billion in 2023 to $11.5 billion in 2024 and $37 billion in 2025 (Menlo Ventures)." style="flex: 1 1 560px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px">
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #151821">Token price, same capability <span style="font-weight: 400; color: #5c5a52">· log scale</span></span>
+<svg viewBox="0 0 300 210" role="img" aria-label="Price per million tokens for GPT-3-class capability, log scale: $60 in 2021, $0.06 in 2024, about 10 times cheaper each year" style="width: 100%; height: auto; display: block">
+<line x1="60" y1="24.0" x2="284" y2="24.0" stroke="#e4dccd" stroke-width="1"/><text x="52" y="28.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5a52">$100</text><line x1="60" y1="62.0" x2="284" y2="62.0" stroke="#e4dccd" stroke-width="1"/><text x="52" y="66.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5a52">$10</text><line x1="60" y1="100.0" x2="284" y2="100.0" stroke="#e4dccd" stroke-width="1"/><text x="52" y="104.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5a52">$1</text><line x1="60" y1="138.0" x2="284" y2="138.0" stroke="#e4dccd" stroke-width="1"/><text x="52" y="142.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5a52">$0.10</text><line x1="60" y1="176.0" x2="284" y2="176.0" stroke="#bfb4a2" stroke-width="1"/><text x="52" y="180.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5a52">$0.01</text>
+<path class="ss-draw" d="M80 32.4 L276 146.4" fill="none" stroke="#264f86" stroke-width="3" stroke-linecap="round"/>
+<circle cx="80" cy="32.4" r="5" fill="#264f86"/><circle cx="276" cy="146.4" r="5" fill="#264f86"/>
+<text x="92" y="27" font-family="IBM Plex Mono, monospace" font-size="14" fill="#151821">$60</text>
+<text x="264" y="168" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="14" fill="#151821">$0.06</text>
+<rect x="178" y="29.9" width="102" height="22" fill="#e9eef5"/><text x="229" y="44.9" text-anchor="middle" font-family="Noto Sans JP, sans-serif" font-size="11.5" fill="#264f86">≈10× cheaper/year</text>
+<text x="80" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5c5a52">2021</text><text x="147" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5c5a52">2022</text><text x="214" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5c5a52">2023</text><text x="276" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5c5a52">2024</text>
+</svg></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 13px; font-weight: 600; color: #151821">Enterprise spend on generative AI <span style="font-weight: 400; color: #5c5a52">· per year</span></span>
+<svg viewBox="0 0 300 210" role="img" aria-label="Enterprise generative AI spend: $1.7 billion in 2023, $11.5 billion in 2024, $37 billion in 2025" style="width: 100%; height: auto; display: block">
+<line x1="60" y1="176.0" x2="284" y2="176.0" stroke="#bfb4a2" stroke-width="1"/><text x="52" y="180.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5a52">$0B</text><line x1="60" y1="138.0" x2="284" y2="138.0" stroke="#e4dccd" stroke-width="1"/><text x="52" y="142.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5a52">$10B</text><line x1="60" y1="100.0" x2="284" y2="100.0" stroke="#e4dccd" stroke-width="1"/><text x="52" y="104.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5a52">$20B</text><line x1="60" y1="62.0" x2="284" y2="62.0" stroke="#e4dccd" stroke-width="1"/><text x="52" y="66.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5a52">$30B</text><line x1="60" y1="24.0" x2="284" y2="24.0" stroke="#e4dccd" stroke-width="1"/><text x="52" y="28.0" text-anchor="end" font-family="IBM Plex Mono, monospace" font-size="11" fill="#5c5a52">$40B</text>
+<rect class="ss-grow" x="80" y="169.5" width="44" height="6.5" fill="#c8321a"/><text x="102" y="162.5" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#151821">$1.7B</text><text x="102" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5c5a52">2023</text><rect class="ss-grow" x="150" y="132.3" width="44" height="43.7" fill="#c8321a" style="animation-delay: 0.25s"/><text x="172" y="125.3" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#151821">$11.5B</text><text x="172" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5c5a52">2024</text><rect class="ss-grow" x="220" y="35.4" width="44" height="140.6" fill="#c8321a" style="animation-delay: 0.50s"/><text x="242" y="28.4" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="13" fill="#151821">$37B</text><text x="242" y="198" text-anchor="middle" font-family="IBM Plex Mono, monospace" font-size="12" fill="#5c5a52">2025</text>
+</svg></div>
+</div>
+<figcaption style="font-size: 12px; line-height: 1.5; color: #7a766c">Sources: a16z, “Welcome to LLMflation” (Nov 2024), GPT-3-class price per million tokens. Menlo Ventures, “2025: The State of Generative AI in the Enterprise” (Dec 2025), US enterprise spend excluding inference.</figcaption>
+</figure>
+<div style="flex: 1 1 360px; min-width: 0; display: flex; flex-direction: column; gap: 18px; padding-bottom: 20px">
+<p style="font-size: 20px; line-height: 1.55">Tokens get about ten times cheaper every year. Enterprise spend on generative AI still grew more than twentyfold in two years, because every assistant and agent rebuilds its picture of your company on every question.</p>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 24px; font-size: 15px; line-height: 1.5; color: #5c5a52">
+<span><b style="color: #151821">01</b> AI reads far more than it needs</span>
+<span><b style="color: #151821">02</b> The same question, different answers</span>
+<span><b style="color: #151821">03</b> No one can replay an answer</span>
+<span><b style="color: #151821">04</b> What AI works out is thrown away</span>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 3 · THE SPACEX MOMENT (ink) -->
+<section style="background: #151821; color: #f3ebdd">
+<div style="max-width: 1240px; margin: 0 auto; padding: 128px 40px; display: flex; flex-direction: column; gap: 28px">
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 15px; letter-spacing: 1px; color: #c6a664">ORBITAL COST DROP FROM $28,000/LB TO $640/LB</span>
+<p style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(40px, 5.4vw, 80px); line-height: 1.02; letter-spacing: -2px; max-width: 1120px">Space got cheap the day a rocket came home and flew again.</p>
+<p style="font-family: 'Inter Tight', sans-serif; font-weight: 400; font-size: clamp(26px, 3vw, 40px); line-height: 1.15; letter-spacing: -0.5px; color: #a8a9a3; max-width: 1000px">AI answers still fly once. <span style="color: #f3ebdd">Co-context brings the work home</span>, so the next answer, from any person, AI or agent, starts where the last one ended.</p>
+<div style="margin-top: 24px; max-width: 900px">
+<div role="img" aria-label="Rockets: used once means 4 rockets for 4 flights; used again means 1 rocket for 4 flights. Cost to orbit: $28,000 per pound used once, $640 per pound used again, about 44 times cheaper. AI answers: today the same answer is worked out 4 times; with SeaSand it is worked out once and reused 3 times." style="display: flex; flex-direction: column; gap: 0">
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #a8a9a3"><span></span><span>USED ONCE</span><span style="color: #6fa894">USED AGAIN</span></div>
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; border-top: 1px solid #2e3344; padding: 14px 0">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #a8a9a3">ROCKETS</span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; gap: 5px; align-items: center"><span style="width: 18px; height: 18px; background: #6e7079; display: inline-block"></span><span style="width: 18px; height: 18px; background: #6e7079; display: inline-block"></span><span style="width: 18px; height: 18px; background: #6e7079; display: inline-block"></span><span style="width: 18px; height: 18px; background: #6e7079; display: inline-block"></span></span><span style="font-size: 13px; color: #f3ebdd">4 rockets for 4 flights</span></span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; gap: 5px; align-items: center"><span style="width: 18px; height: 18px; background: #4e8b78; display: inline-block"></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: #4e8b78">↻</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: #4e8b78">↻</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: #4e8b78">↻</span></span><span style="font-size: 13px; color: #6fa894">1 rocket, 4 flights</span></span>
+</div>
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; border-top: 1px solid #2e3344; padding: 14px 0">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #a8a9a3">COST TO ORBIT</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: #f3ebdd">$28,000/lb</span>
+<span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: #6fa894">$640/lb · about 44× cheaper</span>
+</div>
+<div style="display: grid; grid-template-columns: 110px minmax(0, 1fr) minmax(0, 1fr); gap: 16px; align-items: center; border-top: 1px solid #2e3344; padding: 14px 0">
+<span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #a8a9a3">AI ANSWERS</span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; gap: 5px; align-items: center"><span style="width: 18px; height: 18px; background: #6e7079; display: inline-block"></span><span style="width: 18px; height: 18px; background: #6e7079; display: inline-block"></span><span style="width: 18px; height: 18px; background: #6e7079; display: inline-block"></span><span style="width: 18px; height: 18px; background: #6e7079; display: inline-block"></span></span><span style="font-size: 13px; color: #f3ebdd">Today: the same answer worked out 4 times</span></span>
+<span style="display: flex; flex-direction: column; gap: 6px"><span style="display: flex; gap: 5px; align-items: center"><span style="width: 18px; height: 18px; background: #4e8b78; display: inline-block"></span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: #4e8b78">↻</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: #4e8b78">↻</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 16px; color: #4e8b78">↻</span></span><span style="font-size: 13px; color: #6fa894">With SeaSand: worked out once, reused 3 times</span></span>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- 4 · WHAT CO-CONTEXT MEANS -->
+<section id="cocontext" style="max-width: 1240px; margin: 0 auto; padding: 128px 40px 112px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 980px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #6e5729">WHAT CO-CONTEXT MEANS</span>
+<h2 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(44px, 6vw, 88px); line-height: 1.0; letter-spacing: -2.5px">People, AI and agents, <span style="color: #264f86">working from one context.</span></h2>
+<p style="font-size: 20px; line-height: 1.55; color: #5c5a52; max-width: 760px">Every flow runs both ways. AI learns from how people decide. People see what AI and agents produce. Agents start from what was already worked out. Nobody has to approve anything; anyone can change anything.</p>
+</div>
+<div style="overflow-x: auto; margin: 0 -8px; padding: 8px">
+<div role="group" aria-label="People, AI and agents each read from and write to one shared context, and pass work to each other in both directions" style="position: relative; width: 1120px; height: 420px; margin: 0">
+<div style="position: absolute; left: 40px; top: 250px; width: 1040px; height: 120px; background: #264f86"></div>
+<svg role="img" aria-label="From People to AI: AI learns from how people decide" width="129" height="8" viewBox="0 0 129 8" preserveAspectRatio="none" style="position: absolute; left: 300px; top: 76px; width: 129px; height: 8px; overflow: visible; fill: none; stroke: #264f86; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-7" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#264f86" stroke="none" style="stroke: none; fill: #264f86; fill: context-stroke"/></marker></defs><path d="M 0 4 L 123 4" marker-end="url(#dc-arrow-head-filled-7)"></path></svg>
+<svg role="img" aria-label="From AI to People: people see what AI produces" width="129" height="8" viewBox="0 0 129 8" preserveAspectRatio="none" style="position: absolute; left: 301px; top: 116px; width: 129px; height: 8px; overflow: visible; fill: none; stroke: #6e5729; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-8" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#6e5729" stroke="none" style="stroke: none; fill: #6e5729; fill: context-stroke"/></marker></defs><path d="M 129 4 L 6 4" marker-end="url(#dc-arrow-head-filled-8)"></path></svg>
+<svg role="img" aria-label="From AI to Agents: agents reuse what AI worked out" width="129" height="8" viewBox="0 0 129 8" preserveAspectRatio="none" style="position: absolute; left: 690px; top: 76px; width: 129px; height: 8px; overflow: visible; fill: none; stroke: #264f86; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-9" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#264f86" stroke="none" style="stroke: none; fill: #264f86; fill: context-stroke"/></marker></defs><path d="M 0 4 L 123 4" marker-end="url(#dc-arrow-head-filled-9)"></path></svg>
+<svg role="img" aria-label="From Agents to AI: what agents do flows back" width="129" height="8" viewBox="0 0 129 8" preserveAspectRatio="none" style="position: absolute; left: 691px; top: 116px; width: 129px; height: 8px; overflow: visible; fill: none; stroke: #6e5729; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-10" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#6e5729" stroke="none" style="stroke: none; fill: #6e5729; fill: context-stroke"/></marker></defs><path d="M 129 4 L 6 4" marker-end="url(#dc-arrow-head-filled-10)"></path></svg>
+<svg role="img" aria-label="From People down to the shared context: writes flow back" width="8" height="89" viewBox="0 0 8 89" preserveAspectRatio="none" style="position: absolute; left: 123px; top: 160px; width: 8px; height: 89px; overflow: visible; fill: none; stroke: #6e5729; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-11" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#6e5729" stroke="none" style="stroke: none; fill: #6e5729; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 83" marker-end="url(#dc-arrow-head-filled-11)"></path></svg>
+<svg role="img" aria-label="From the shared context up to People: reads" width="8" height="89" viewBox="0 0 8 89" preserveAspectRatio="none" style="position: absolute; left: 209px; top: 161px; width: 8px; height: 89px; overflow: visible; fill: none; stroke: #264f86; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-12" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#264f86" stroke="none" style="stroke: none; fill: #264f86; fill: context-stroke"/></marker></defs><path d="M 4 89 L 4 6" marker-end="url(#dc-arrow-head-filled-12)"></path></svg>
+<svg role="img" aria-label="From AI down to the shared context: writes flow back" width="8" height="89" viewBox="0 0 8 89" preserveAspectRatio="none" style="position: absolute; left: 513px; top: 160px; width: 8px; height: 89px; overflow: visible; fill: none; stroke: #6e5729; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-13" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#6e5729" stroke="none" style="stroke: none; fill: #6e5729; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 83" marker-end="url(#dc-arrow-head-filled-13)"></path></svg>
+<svg role="img" aria-label="From the shared context up to AI: reads" width="8" height="89" viewBox="0 0 8 89" preserveAspectRatio="none" style="position: absolute; left: 599px; top: 161px; width: 8px; height: 89px; overflow: visible; fill: none; stroke: #264f86; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-14" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#264f86" stroke="none" style="stroke: none; fill: #264f86; fill: context-stroke"/></marker></defs><path d="M 4 89 L 4 6" marker-end="url(#dc-arrow-head-filled-14)"></path></svg>
+<svg role="img" aria-label="From Agents down to the shared context: writes flow back" width="8" height="89" viewBox="0 0 8 89" preserveAspectRatio="none" style="position: absolute; left: 903px; top: 160px; width: 8px; height: 89px; overflow: visible; fill: none; stroke: #6e5729; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-15" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#6e5729" stroke="none" style="stroke: none; fill: #6e5729; fill: context-stroke"/></marker></defs><path d="M 4 0 L 4 83" marker-end="url(#dc-arrow-head-filled-15)"></path></svg>
+<svg role="img" aria-label="From the shared context up to Agents: reads" width="8" height="89" viewBox="0 0 8 89" preserveAspectRatio="none" style="position: absolute; left: 989px; top: 161px; width: 8px; height: 89px; overflow: visible; fill: none; stroke: #264f86; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-16" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#264f86" stroke="none" style="stroke: none; fill: #264f86; fill: context-stroke"/></marker></defs><path d="M 4 89 L 4 6" marker-end="url(#dc-arrow-head-filled-16)"></path></svg>
+<span aria-hidden="true" style="position: absolute; left: 300px; top: 76px; width: 7px; height: 7px; background: #264f86; animation: ss-slide 2.4s linear infinite; animation-delay: 0s; --d: 122px"></span>
+<span aria-hidden="true" style="position: absolute; left: 423px; top: 116px; width: 7px; height: 7px; background: #6e5729; animation: ss-slide 2.4s linear infinite; animation-delay: 1.2s; --d: -122px"></span>
+<span aria-hidden="true" style="position: absolute; left: 690px; top: 76px; width: 7px; height: 7px; background: #264f86; animation: ss-slide 2.4s linear infinite; animation-delay: 0.6s; --d: 122px"></span>
+<span aria-hidden="true" style="position: absolute; left: 813px; top: 116px; width: 7px; height: 7px; background: #6e5729; animation: ss-slide 2.4s linear infinite; animation-delay: 1.8s; --d: -122px"></span>
+<span aria-hidden="true" style="position: absolute; left: 124px; top: 160px; width: 7px; height: 7px; background: #6e5729; animation: ss-drop 2.6s linear infinite; animation-delay: 0.0s; --d: 82px"></span>
+<span aria-hidden="true" style="position: absolute; left: 210px; top: 242px; width: 7px; height: 7px; background: #264f86; animation: ss-drop 2.6s linear infinite; animation-delay: 1.3s; --d: -82px"></span>
+<span aria-hidden="true" style="position: absolute; left: 514px; top: 160px; width: 7px; height: 7px; background: #6e5729; animation: ss-drop 2.6s linear infinite; animation-delay: 0.5s; --d: 82px"></span>
+<span aria-hidden="true" style="position: absolute; left: 600px; top: 242px; width: 7px; height: 7px; background: #264f86; animation: ss-drop 2.6s linear infinite; animation-delay: 1.8s; --d: -82px"></span>
+<span aria-hidden="true" style="position: absolute; left: 904px; top: 160px; width: 7px; height: 7px; background: #6e5729; animation: ss-drop 2.6s linear infinite; animation-delay: 1.0s; --d: 82px"></span>
+<span aria-hidden="true" style="position: absolute; left: 990px; top: 242px; width: 7px; height: 7px; background: #264f86; animation: ss-drop 2.6s linear infinite; animation-delay: 2.3s; --d: -82px"></span>
+<div style="position: absolute; left: 40px; top: 40px; width: 260px; height: 120px; box-sizing: border-box; padding: 18px; display: flex; align-items: center; background: #fbf7ef; border: 1px solid #d8cfbf"><span><b style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 26px">People</b><br><span style="color: #5c5a52; font-size: 14px">Employees, owners, experts</span></span></div>
+<div style="position: absolute; left: 430px; top: 40px; width: 260px; height: 120px; box-sizing: border-box; padding: 18px; display: flex; align-items: center; background: #fbf7ef; border: 1px solid #d8cfbf"><span><b style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 26px">AI</b><br><span style="color: #5c5a52; font-size: 14px">Frontier, open-weight and AI applications</span></span></div>
+<div style="position: absolute; left: 820px; top: 40px; width: 260px; height: 120px; box-sizing: border-box; padding: 18px; display: flex; align-items: center; background: #fbf7ef; border: 1px solid #d8cfbf"><span><b style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 26px">Agents</b><br><span style="color: #5c5a52; font-size: 14px">Your own and your vendors’</span></span></div>
+<div style="position: absolute; left: 315px; top: 52px; width: 100px; text-align: center; font-size: 12px; line-height: 16px; color: #264f86">AI learns</div>
+<div style="position: absolute; left: 315px; top: 132px; width: 100px; text-align: center; font-size: 12px; line-height: 16px; color: #6e5729">people see</div>
+<div style="position: absolute; left: 705px; top: 52px; width: 100px; text-align: center; font-size: 12px; line-height: 16px; color: #264f86">agents reuse</div>
+<div style="position: absolute; left: 705px; top: 132px; width: 100px; text-align: center; font-size: 12px; line-height: 16px; color: #6e5729">work flows back</div>
+<div style="position: absolute; left: 72px; top: 272px; font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #c9a46c">CO-CONTEXT</div>
+<div style="position: absolute; left: 72px; top: 298px; width: 980px; font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 500; color: #fbf8f2">One shared context. Every read and every write makes it better.</div>
+<div style="position: absolute; left: 40px; top: 388px; width: 1040px; font-size: 13px; color: #5c5a52"><span style="color: #264f86; font-weight: 600">Blue</span> = read from the context · <span style="color: #6e5729; font-weight: 600">Gold</span> = write back to it</div>
+</div>
+</div>
+<!-- PEOPLE ARE CONTEXT TOO (from Whodini's people directory) -->
+<div style="display: flex; flex-wrap: wrap; gap: 32px 56px; align-items: flex-end; border-top: 1px solid #d8cfbf; padding-top: 56px">
+<div style="flex: 1 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #6e5729">PEOPLE ARE CONTEXT TOO</span>
+<h3 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(32px, 3.8vw, 54px); line-height: 1.05; letter-spacing: -1.5px">Your AI knows who knows.</h3>
+</div>
+<p style="flex: 1 1 420px; min-width: 0; font-size: 18px; line-height: 1.6; color: #5c5a52">SeaSand learns who knows what from the work itself: what people write, edit, answer and decide. No tags, no profiles to fill in, and the quiet expert counts as much as the loud one. When the context runs out, the AI knows whom to ask.</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div class="ss-up" style="background: #fbf7ef; border: 1px solid #d8cfbf; padding: 24px; display: flex; flex-direction: column; gap: 14px; animation-delay: 0.10s">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 500">Priya S.</span><span style="font-size: 13px; color: #5c5a52">Treasury operations</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #6e5729">KNOWS</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 13px; padding: 3px 10px; border: 1px solid #c9b896; background: #f3ebdd">wire limits</span><span style="font-size: 13px; padding: 3px 10px; border: 1px solid #c9b896; background: #f3ebdd">new-payee checks</span><span style="font-size: 13px; padding: 3px 10px; border: 1px solid #c9b896; background: #f3ebdd">sanctions screening</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 14px; line-height: 1.45"><span><span style="display: block; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #6e5729">WORKING ON</span>Wire Transfer Policy v4</span><span><span style="display: block; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #6e5729">WORKS WITH</span>Compliance, Payments ops</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #d8cfbf; padding-top: 12px; font-size: 13px; color: #5c5a52"><span>Usually answers the same day</span><span style="font-family: 'IBM Plex Mono', monospace; color: #264f86">◐ inferred, not tagged</span></div>
+</div>
+<div class="ss-up" style="background: #fbf7ef; border: 1px solid #d8cfbf; padding: 24px; display: flex; flex-direction: column; gap: 14px; animation-delay: 0.22s">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 500">Marcus L.</span><span style="font-size: 13px; color: #5c5a52">Compliance</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #6e5729">KNOWS</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 13px; padding: 3px 10px; border: 1px solid #c9b896; background: #f3ebdd">KYC refresh</span><span style="font-size: 13px; padding: 3px 10px; border: 1px solid #c9b896; background: #f3ebdd">examiner requests</span><span style="font-size: 13px; padding: 3px 10px; border: 1px solid #c9b896; background: #f3ebdd">policy exceptions</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 14px; line-height: 1.45"><span><span style="display: block; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #6e5729">WORKING ON</span>Q4 exam readiness</span><span><span style="display: block; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #6e5729">WORKS WITH</span>Treasury, Legal</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #d8cfbf; padding-top: 12px; font-size: 13px; color: #5c5a52"><span>Answers within a few hours</span><span style="font-family: 'IBM Plex Mono', monospace; color: #264f86">◐ inferred, not tagged</span></div>
+</div>
+<div class="ss-up" style="background: #fbf7ef; border: 1px solid #d8cfbf; padding: 24px; display: flex; flex-direction: column; gap: 14px; animation-delay: 0.34s">
+<div style="display: flex; justify-content: space-between; align-items: baseline; gap: 8px"><span style="font-family: 'Inter Tight', sans-serif; font-size: 24px; font-weight: 500">Dana K.</span><span style="font-size: 13px; color: #5c5a52">Payments operations</span></div>
+<div style="display: flex; flex-direction: column; gap: 6px"><span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #6e5729">KNOWS</span><div style="display: flex; flex-wrap: wrap; gap: 6px"><span style="font-size: 13px; padding: 3px 10px; border: 1px solid #c9b896; background: #f3ebdd">payee onboarding</span><span style="font-size: 13px; padding: 3px 10px; border: 1px solid #c9b896; background: #f3ebdd">fraud holds</span><span style="font-size: 13px; padding: 3px 10px; border: 1px solid #c9b896; background: #f3ebdd">vendor files</span></div></div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; font-size: 14px; line-height: 1.45"><span><span style="display: block; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #6e5729">WORKING ON</span>New-payee checklist</span><span><span style="display: block; font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #6e5729">WORKS WITH</span>Treasury, Vendor management</span></div>
+<div style="display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #d8cfbf; padding-top: 12px; font-size: 13px; color: #5c5a52"><span>Usually answers the same day</span><span style="font-family: 'IBM Plex Mono', monospace; color: #264f86">◐ inferred, not tagged</span></div>
+</div>
+</div>
+</section>
+
+<!-- 5 · HOW IT WORKS (ink) -->
+<svg viewBox="0 0 1440 80" preserveAspectRatio="none" aria-hidden="true" style="display: block; width: 100%; height: 64px; background: #f3ebdd"><g class="ss-wave" style="animation-duration: 34s"><path d="M0 40 C120 31 240 26 360 26 S600 31 720 40 S960 54 1080 54 S1320 49 1440 40 C1560 31 1680 26 1800 26 S2040 31 2160 40 S2400 54 2520 54 S2760 49 2880 40 L2880 80 L0 80 Z" fill="#151821"/><path d="M0 40 C120 31 240 26 360 26 S600 31 720 40 S960 54 1080 54 S1320 49 1440 40 C1560 31 1680 26 1800 26 S2040 31 2160 40 S2400 54 2520 54 S2760 49 2880 40 L2880 46 C2760 56 2640 61 2520 60 S2280 50 2160 42 S1920 31 1800 31 S1560 36 1440 46 C1320 56 1200 61 1080 60 S840 50 720 42 S480 31 360 31 S120 36 0 46 Z" fill="#c9a46c"/></g></svg>
+<section id="how" style="background: #151821; color: #f3ebdd">
+<div style="max-width: 1240px; margin: 0 auto; padding: 128px 40px 112px; display: flex; flex-direction: column; gap: 56px">
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 980px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #c6a664">HOW IT WORKS</span>
+<h2 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(44px, 6vw, 88px); line-height: 1.0; letter-spacing: -2.5px">One layer under every AI.</h2>
+<p style="font-size: 20px; line-height: 1.55; color: #a8a9a3; max-width: 760px">Your data rises straight from the source, a Pearl travels with it, and every success flows back in.</p>
+</div>
+<!-- ARCHITECTURE (cleaned-up version of Ani’s sketch) -->
+<div style="overflow-x: auto; margin: 0 -8px; padding: 8px">
+<div aria-label="SeaSand architecture: your data rises from your sources, the SeaSand layer attaches a Pearl, and both are delivered to people, general AI, agents and developers; the layer holds a header, ledger and abstract for every source; documents, SaaS applications and databases feed it; what AI and agents write flows back to the layer and to your systems." role="group" style="position: relative; width: 1120px; height: 600px; margin: 0 auto; font-size: 14px">
+<div style="position: absolute; left: 190px; top: 150px; width: 740px; height: 240px; background: #264f86"></div>
+<svg role="img" aria-label="From documents up into the SeaSand layer" width="8" height="79" viewBox="0 0 8 79" preserveAspectRatio="none" style="position: absolute; left: 320px; top: 391px; width: 8px; height: 79px; overflow: visible; fill: none; stroke: #a8a9a3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-1" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#a8a9a3" stroke="none" style="stroke: none; fill: #a8a9a3; fill: context-stroke"/></marker></defs><path d="M 4 79 L 4 4" marker-end="url(#dc-arrow-head-filled-1)"></path></svg>
+<svg role="img" aria-label="From SaaS applications up into the SeaSand layer" width="8" height="79" viewBox="0 0 8 79" preserveAspectRatio="none" style="position: absolute; left: 556px; top: 391px; width: 8px; height: 79px; overflow: visible; fill: none; stroke: #a8a9a3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-2" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#a8a9a3" stroke="none" style="stroke: none; fill: #a8a9a3; fill: context-stroke"/></marker></defs><path d="M 4 79 L 4 4" marker-end="url(#dc-arrow-head-filled-2)"></path></svg>
+<svg role="img" aria-label="From databases up into the SeaSand layer" width="8" height="79" viewBox="0 0 8 79" preserveAspectRatio="none" style="position: absolute; left: 792px; top: 391px; width: 8px; height: 79px; overflow: visible; fill: none; stroke: #a8a9a3; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-3" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#a8a9a3" stroke="none" style="stroke: none; fill: #a8a9a3; fill: context-stroke"/></marker></defs><path d="M 4 79 L 4 4" marker-end="url(#dc-arrow-head-filled-3)"></path></svg>
+<svg aria-hidden="true" width="64" height="8" viewBox="0 0 64 8" preserveAspectRatio="none" style="position: absolute; left: 150px; top: 504px; width: 64px; height: 8px; overflow: visible; fill: none; stroke: #7fa3d6; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M 64 4 L 0 4"></path></svg>
+<svg aria-hidden="true" width="40" height="8" viewBox="0 0 40 8" preserveAspectRatio="none" style="position: absolute; left: 150px; top: 266px; width: 40px; height: 8px; overflow: visible; fill: none; stroke: #7fa3d6; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M 40 4 L 0 4"></path></svg>
+<svg aria-hidden="true" width="8" height="470" viewBox="0 0 8 470" preserveAspectRatio="none" style="position: absolute; left: 146px; top: 38px; width: 8px; height: 470px; overflow: visible; fill: none; stroke: #7fa3d6; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 470 L 4 0"></path></svg>
+<svg role="img" aria-label="Read: documents, blurbs and records rise straight from your sources; the SeaSand layer attaches a Pearl; both are delivered together to people, general AI, agents and developers" width="39" height="8" viewBox="0 0 39 8" preserveAspectRatio="none" style="position: absolute; left: 150px; top: 34px; width: 39px; height: 8px; overflow: visible; fill: none; stroke: #7fa3d6; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-4" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#7fa3d6" stroke="none" style="stroke: none; fill: #7fa3d6; fill: context-stroke"/></marker></defs><path d="M 0 4 L 33 4" marker-end="url(#dc-arrow-head-filled-4)"></path></svg>
+<svg aria-hidden="true" width="40" height="8" viewBox="0 0 40 8" preserveAspectRatio="none" style="position: absolute; left: 930px; top: 34px; width: 40px; height: 8px; overflow: visible; fill: none; stroke: #c9a46c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M 0 4 L 40 4"></path></svg>
+<svg aria-hidden="true" width="8" height="470" viewBox="0 0 8 470" preserveAspectRatio="none" style="position: absolute; left: 966px; top: 38px; width: 8px; height: 470px; overflow: visible; fill: none; stroke: #c9a46c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><path d="M 4 0 L 4 470"></path></svg>
+<svg role="img" aria-label="Write: successes and query-response pairs flow back to your systems, and a copy goes into the Oyster Architecture" width="39" height="8" viewBox="0 0 39 8" preserveAspectRatio="none" style="position: absolute; left: 931px; top: 266px; width: 39px; height: 8px; overflow: visible; fill: none; stroke: #c9a46c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-5" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#c9a46c" stroke="none" style="stroke: none; fill: #c9a46c; fill: context-stroke"/></marker></defs><path d="M 39 4 L 6 4" marker-end="url(#dc-arrow-head-filled-5)"></path></svg>
+<svg role="img" aria-label="Write: updates also flow back to your source systems" width="63" height="8" viewBox="0 0 63 8" preserveAspectRatio="none" style="position: absolute; left: 907px; top: 504px; width: 63px; height: 8px; overflow: visible; fill: none; stroke: #c9a46c; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round"><defs><marker id="dc-arrow-head-filled-6" orient="auto" markerWidth="5" markerHeight="5" refX="2" refY="2" overflow="visible"><path d="M0 0 L4 2 L0 4 Z" fill="#c9a46c" stroke="none" style="stroke: none; fill: #c9a46c; fill: context-stroke"/></marker></defs><path d="M 63 4 L 6 4" marker-end="url(#dc-arrow-head-filled-6)"></path></svg>
+<div style="position: absolute; top: 0px; width: 170px; height: 76px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1d2130; border: 1px solid #2e3344; color: #f3ebdd; line-height: 20px; left: 190px"><span><b style="font-weight: 600; font-size: 16px">People</b><br><span style="color: #a8a9a3; font-size: 13px">SeaSand view</span></span></div>
+<div style="position: absolute; top: 0px; width: 170px; height: 76px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1d2130; border: 1px solid #2e3344; color: #f3ebdd; line-height: 20px; left: 380px"><span><b style="font-weight: 600; font-size: 16px">General AI</b><br><span style="color: #a8a9a3; font-size: 13px">MCP server</span></span></div>
+<div style="position: absolute; top: 0px; width: 170px; height: 76px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1d2130; border: 1px solid #2e3344; color: #f3ebdd; line-height: 20px; left: 570px"><span><b style="font-weight: 600; font-size: 16px">Agents</b><br><span style="color: #a8a9a3; font-size: 13px">MCP server · APIs</span></span></div>
+<div style="position: absolute; top: 0px; width: 170px; height: 76px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1d2130; border: 1px solid #2e3344; color: #f3ebdd; line-height: 20px; left: 760px"><span><b style="font-weight: 600; font-size: 16px">Developers</b><br><span style="color: #a8a9a3; font-size: 13px">APIs</span></span></div>
+<div style="position: absolute; top: 214px; width: 220px; height: 150px; box-sizing: border-box; padding: 16px; display: flex; align-items: flex-start; border: 1px solid #dbe4ef; color: #fbf8f2; line-height: 20px; left: 214px"><span><b style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 20px; line-height: 30px">Header</b><br>The source’s key concepts, tagged, and its state: canonical, superseded or draft.</span></div>
+<div style="position: absolute; top: 214px; width: 220px; height: 150px; box-sizing: border-box; padding: 16px; display: flex; align-items: flex-start; border: 1px solid #dbe4ef; color: #fbf8f2; line-height: 20px; left: 450px"><span><b style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 20px; line-height: 30px">Ledger</b><br>Its lineage: every contribution and correction, and what replaced what.</span></div>
+<div style="position: absolute; top: 214px; width: 220px; height: 150px; box-sizing: border-box; padding: 16px; display: flex; align-items: flex-start; border: 1px solid #dbe4ef; color: #fbf8f2; line-height: 20px; left: 686px"><span><b style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: 20px; line-height: 30px">Abstract</b><br>Its knowledge graph, and where it meets other sources.</span></div>
+<div style="position: absolute; top: 470px; width: 220px; height: 76px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1d2130; border: 1px solid #2e3344; color: #f3ebdd; line-height: 20px; left: 214px"><span><b style="font-weight: 600; font-size: 16px">Documents</b></span></div>
+<div style="position: absolute; top: 470px; width: 220px; height: 76px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1d2130; border: 1px solid #2e3344; color: #f3ebdd; line-height: 20px; left: 450px"><span><b style="font-weight: 600; font-size: 16px">SaaS applications</b></span></div>
+<div style="position: absolute; top: 470px; width: 220px; height: 76px; box-sizing: border-box; padding: 10px; display: flex; align-items: center; justify-content: center; text-align: center; background: #1d2130; border: 1px solid #2e3344; color: #f3ebdd; line-height: 20px; left: 686px"><span><b style="font-weight: 600; font-size: 16px">Databases</b></span></div>
+<div style="position: absolute; left: 214px; top: 170px; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #c9a46c">OYSTER ARCHITECTURE</div>
+<div style="position: absolute; left: 0px; top: 150px; width: 136px; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #7fa3d6">READ</div>
+<div style="position: absolute; left: 0px; top: 172px; width: 136px; font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 500; color: #f3ebdd">Pearls</div>
+<div style="position: absolute; left: 0px; top: 206px; width: 132px; font-size: 13px; line-height: 18px; color: #a8a9a3">What we pass to the AI, why, and how best to use it.</div>
+<div style="position: absolute; left: 984px; top: 150px; width: 136px; font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #c9a46c">WRITE</div>
+<div style="position: absolute; left: 984px; top: 172px; width: 136px; font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 500; color: #f3ebdd">Learning</div>
+<div style="position: absolute; left: 984px; top: 206px; width: 136px; font-size: 13px; line-height: 18px; color: #a8a9a3">Successes and query-response pairs flow all the way back to your systems.</div>
+<div style="position: absolute; left: 984px; top: 300px; width: 136px; font-size: 12px; line-height: 16px; color: #c9a46c">□ A copy goes into the Oyster Architecture, so the next answer starts better</div>
+<span aria-hidden="true" style="position: absolute; left: 965px; top: 33px; width: 10px; height: 10px; background: #c9a46c; animation: ss-down 4s linear 1s infinite backwards"></span>
+<span aria-hidden="true" style="position: absolute; left: 965px; top: 33px; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid #c9a46c; transform: translate(0px, 232px); animation: ss-copy 4s linear 1s infinite backwards"></span>
+<span aria-hidden="true" style="position: absolute; left: 965px; top: 33px; width: 10px; height: 10px; background: #c9a46c; animation: ss-down 4s linear 3s infinite backwards"></span>
+<span aria-hidden="true" style="position: absolute; left: 965px; top: 33px; width: 10px; height: 10px; box-sizing: border-box; border: 2px solid #c9a46c; transform: translate(0px, 232px); animation: ss-copy 4s linear 3s infinite backwards"></span>
+<span aria-hidden="true" style="position: absolute; left: 178px; top: 254px; width: 24px; height: 24px; border-radius: 50%; background: #fbf8f2; border: 2px solid #c9a46c; box-sizing: border-box"></span>
+<span aria-hidden="true" style="position: absolute; left: 145px; top: 490px; width: 10px; height: 10px; background: #dbe4ef; animation: ss-data 4s linear infinite backwards"></span>
+<span aria-hidden="true" style="position: absolute; left: 185px; top: 261px; width: 10px; height: 10px; border-radius: 50%; background: #fbf8f2; box-shadow: 0 0 0 2px #c9a46c; animation: ss-pearl 4s linear infinite backwards"></span>
+<span aria-hidden="true" style="position: absolute; left: 145px; top: 490px; width: 10px; height: 10px; background: #dbe4ef; animation: ss-data 4s linear 2s infinite backwards"></span>
+<span aria-hidden="true" style="position: absolute; left: 185px; top: 261px; width: 10px; height: 10px; border-radius: 50%; background: #fbf8f2; box-shadow: 0 0 0 2px #c9a46c; animation: ss-pearl 4s linear 2s infinite backwards"></span>
+<div style="position: absolute; left: 0px; top: 56px; width: 132px; font-size: 12px; line-height: 16px; color: #dbe4ef">Delivered together to people, AI, agents and developers</div>
+<div style="position: absolute; left: 0px; top: 290px; width: 132px; font-size: 12px; line-height: 16px; color: #c9a46c">● The layer attaches a Pearl</div>
+<div style="position: absolute; left: 0px; top: 400px; width: 132px; font-size: 12px; line-height: 16px; color: #dbe4ef">▪ Your data rises straight from the source: documents, blurbs, records</div>
+<div style="position: absolute; left: 214px; top: 566px; width: 692px; text-align: center; font-size: 13px; color: #a8a9a3">Your data goes straight from your sources to people and AI. SeaSand adds the context. Permissions stay in the source.</div>
+</div>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 0; border-top: 1px solid #2e3344">
+<sc-for list="{{ journey }}" as="j" hint-placeholder-count="5">
+<div style="padding: 20px 20px 4px 0; display: flex; flex-direction: column; gap: 8px; border-top: 3px solid {{ j.bar }}; margin-top: -2px"><span style="font-family: 'IBM Plex Mono', monospace; font-size: 13px; color: {{ j.num }}">{{ j.n }}</span><span style="font-size: 16px; line-height: 1.45; color: {{ j.text }}">{{ j.label }}</span></div>
+</sc-for>
+</div>
+</div>
+</section>
+
+<!-- 6 · CO-CONTEXT EVERYWHERE -->
+<section style="max-width: 1240px; margin: 0 auto; padding: 128px 40px 112px; display: flex; flex-direction: column; gap: 48px">
+<div style="display: flex; flex-direction: column; gap: 20px; max-width: 980px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #6e5729">CO-CONTEXT EVERYWHERE</span>
+<h2 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(44px, 6vw, 88px); line-height: 1.0; letter-spacing: -2.5px">Wherever people and AI work together.</h2>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px">
+<div class="ss-up" style="background: #264f86; color: #fbf8f2; padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 180px"><span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #c9a46c">EVERY READER</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 500; line-height: 1.15">Employees, AI assistants, agents and developers</span><span style="color: #dbe4ef; font-size: 15px">Through the SeaSand view, an MCP server and APIs.</span></div>
+<div class="ss-up" style="background: #264f86; color: #fbf8f2; padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 180px; animation-delay: .1s"><span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #c9a46c">EVERY AI</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 500; line-height: 1.15">Frontier models, open-weight models, AI applications</span><span style="color: #dbe4ef; font-size: 15px">All read the same context. Change vendors; keep the context.</span></div>
+<div class="ss-up" style="background: #264f86; color: #fbf8f2; padding: 28px; display: flex; flex-direction: column; gap: 10px; min-height: 180px; animation-delay: .2s"><span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #c9a46c">EVERY SOURCE</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 28px; font-weight: 500; line-height: 1.15">Documents, SaaS applications, databases</span><span style="color: #dbe4ef; font-size: 15px">From documents to SaaS applications to databases.</span></div>
+<div class="ss-up" style="background: #fbf7ef; border: 1px solid #d8cfbf; padding: 28px; display: flex; flex-direction: column; gap: 12px; min-height: 180px; animation-delay: 0.30s"><span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #6e5729">BANKING</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 500; line-height: 1.3">The wire-limit answer is the same in the app, the branch and the agent, and an examiner can replay it.</span></div>
+<div class="ss-up" style="background: #fbf7ef; border: 1px solid #d8cfbf; padding: 28px; display: flex; flex-direction: column; gap: 12px; min-height: 180px; animation-delay: 0.38s"><span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #6e5729">INSURANCE</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 500; line-height: 1.3">Claims staff, assistants and claims agents read the same version of the guideline.</span></div>
+<div class="ss-up" style="background: #fbf7ef; border: 1px solid #d8cfbf; padding: 28px; display: flex; flex-direction: column; gap: 12px; min-height: 180px; animation-delay: 0.46s"><span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #6e5729">LIFE SCIENCES</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 500; line-height: 1.3">Every AI reads the approved protocol amendment, not the draft in someone’s inbox.</span></div>
+<div class="ss-up" style="background: #fbf7ef; border: 1px solid #d8cfbf; padding: 28px; display: flex; flex-direction: column; gap: 12px; min-height: 180px; animation-delay: 0.54s"><span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #6e5729">LEGAL</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 500; line-height: 1.3">Playbooks learn from how partners actually edit, and every associate’s AI follows.</span></div>
+<div class="ss-up" style="background: #fbf7ef; border: 1px solid #d8cfbf; padding: 28px; display: flex; flex-direction: column; gap: 12px; min-height: 180px; animation-delay: 0.62s"><span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #6e5729">CONSULTING</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 500; line-height: 1.3">What one engagement team works out is there for the next team, with its sources.</span></div>
+<div class="ss-up" style="background: #fbf7ef; border: 1px solid #d8cfbf; padding: 28px; display: flex; flex-direction: column; gap: 12px; min-height: 180px; animation-delay: 0.70s"><span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: #6e5729">MEDIA &amp; PUBLISHING</span><span style="font-family: 'Inter Tight', sans-serif; font-size: 22px; font-weight: 500; line-height: 1.3">Style, rights and corrections decided once, followed by every writer and every AI.</span></div>
+</div>
+<p style="font-size: 15px; color: #5c5a52">Also: education, creative and advertising. Illustrative scenarios; SeaSand is pre-product and building with design partners.</p>
+</section>
+
+<!-- 7 · WHAT CHANGES (sand) -->
+<section style="background: #c9a46c; color: #151821">
+<div style="max-width: 1240px; margin: 0 auto; padding: 112px 40px; display: flex; flex-direction: column; gap: 40px">
+<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px">WHAT CHANGES FOR THE BUSINESS</span>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; border-top: 2px solid #151821">
+<div class="ss-up" style="padding: 28px 32px 8px 0; display: flex; flex-direction: column; gap: 12px"><h2 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(36px, 4vw, 56px); line-height: 1.0; letter-spacing: -1.5px">Lower AI cost</h2><p style="font-size: 17px; line-height: 1.55">AI reads only what it needs, and work done once is never paid for again.</p></div>
+<div class="ss-up" style="padding: 28px 32px 8px 0; display: flex; flex-direction: column; gap: 12px; animation-delay: .15s"><h2 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(36px, 4vw, 56px); line-height: 1.0; letter-spacing: -1.5px">Better answers</h2><p style="font-size: 17px; line-height: 1.55">The same sourced answer, from every AI, every time, and one you can replay.</p></div>
+<div class="ss-up" style="padding: 28px 0 8px; display: flex; flex-direction: column; gap: 12px; animation-delay: .3s"><h2 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(36px, 4vw, 56px); line-height: 1.0; letter-spacing: -1.5px">Derived knowledge to build on</h2><p style="font-size: 17px; line-height: 1.55">What people and AI work out together becomes your company’s asset, whichever AI you use.</p></div>
+</div>
+<span style="font-size: 15px">Never one without the others. Also: faster responses and security.</span>
+</div>
+</section>
+
+<!-- 8 · CLOSE (sea) -->
+<section id="close" style="background: #264f86; color: #fbf8f2">
+<div style="max-width: 1240px; margin: 0 auto; padding: 128px 40px; display: flex; flex-direction: column; gap: 32px">
+<h2 style="font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(44px, 6vw, 88px); line-height: 1.0; letter-spacing: -2.5px; max-width: 1100px">{{ closeLine }}</h2>
+<p style="font-size: 20px; line-height: 1.55; max-width: 720px; color: #dbe4ef">Start with one workflow. Bring us one answer your AI got wrong, and we’ll show you the context behind it, and what changes when your people and your AI share it.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">
+<a href="mailto:info@seasand.ai" style="background: #fbf8f2; color: #264f86; text-decoration: none; font-weight: 600; font-size: 16px; padding: 16px 26px">Start with one workflow</a>
+<a href="#" style="color: #fbf8f2; font-size: 16px; padding: 14px 4px">CIOs: join Sea Suite →</a>
+</div>
+<figure aria-label="Side by side: your AI today is a black box; with SeaSand you can see what it read, which version, what it reused and who knows" style="margin: 0; display: flex; flex-wrap: wrap; gap: 16px">
+<div style="flex: 1 1 260px; min-width: 0; background: #151821; border: 1px solid #2e3344; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #a8a9a3; margin-bottom: 8px">YOUR AI TODAY</span>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #2e3344"><span style="height: 10px; width: 70%; background: #2e3344"></span><span style="font-family: 'IBM Plex Mono', monospace; color: #6e7079">?</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #2e3344"><span style="height: 10px; width: 52%; background: #2e3344"></span><span style="font-family: 'IBM Plex Mono', monospace; color: #6e7079">?</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #2e3344"><span style="height: 10px; width: 64%; background: #2e3344"></span><span style="font-family: 'IBM Plex Mono', monospace; color: #6e7079">?</span></div>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #2e3344"><span style="height: 10px; width: 44%; background: #2e3344"></span><span style="font-family: 'IBM Plex Mono', monospace; color: #6e7079">?</span></div>
+<span style="font-size: 13px; color: #a8a9a3; margin-top: 10px">What did it read? Which version? Who knows better? You can’t see.</span>
+</div>
+<div style="flex: 1 1 260px; min-width: 0; background: #151821; border: 1px solid #4e8b78; padding: 20px; display: flex; flex-direction: column; gap: 4px">
+<span style="font-size: 11px; font-weight: 600; letter-spacing: 2px; color: #6fa894; margin-bottom: 8px">WITH SEASAND</span>
+<div class="ss-up" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #2e3344; font-size: 14px; color: #f3ebdd; animation-delay: 0.30s"><span>Wire Transfer Policy v4</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #6fa894; border: 1px solid #4e8b78; padding: 1px 6px">CANONICAL</span></div><div class="ss-up" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #2e3344; font-size: 14px; color: #f3ebdd; animation-delay: 0.55s"><span>Policy v3 and its copies</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #e0644c; border: 1px solid #c8321a; padding: 1px 6px">SKIPPED</span></div><div class="ss-up" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #2e3344; font-size: 14px; color: #f3ebdd; animation-delay: 0.80s"><span>Kept answer · sources v4, §3</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #a8a9a3">○ REUSED</span></div><div class="ss-up" style="display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 0; border-top: 1px solid #2e3344; font-size: 14px; color: #f3ebdd; animation-delay: 1.05s"><span>Who knows: Priya S.</span><span style="font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: #7fa3d6">◐ INFERRED</span></div>
+<span style="font-size: 13px; color: #a8a9a3; margin-top: 10px">Everything your AI relies on, in plain view, and yours to change.</span>
+</div>
+</figure>
+<p style="font-size: 15px; color: #dbe4ef; border-top: 1px solid #4a6c9c; padding-top: 24px; max-width: 900px">Built by Ani Chaudhuri: four companies built, four acquired, and 20 years in documents, from backup to search to data security.</p>
+</div>
+</section>
+
+<!-- FOOTER -->
+<footer style="background: #151821; color: #a8a9a3; font-size: 14px">
+<div style="max-width: 1240px; margin: 0 auto; padding: 36px 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px">
+<span style="display: flex; align-items: flex-end; gap: 6px"><svg width="22" height="22" viewBox="0 0 40 40" aria-hidden="true" style="display: block"><rect width="40" height="40" fill="#264f86"/><path d="M0 24.4 C6 21.6 14 21.6 20 24.4 S34 27.2 40 24.4 L40 40 L0 40 Z" fill="#c9a46c"/><path d="M0 21.4 C6 19.4 14 21.2 20 23.9 S34 25.8 40 21.4 L40 24.4 C34 27.2 26 27.2 20 24.4 S6 21.6 0 24.4 Z" fill="#fbf8f2"/></svg><span style="font-family: 'Inter Tight', sans-serif; font-weight: 300; font-size: 30px; line-height: 22px; color: #f3ebdd">SeaSand</span></span>
+<nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 24px"><a href="#" style="color: #a8a9a3">Ship’s Log</a><a href="#" style="color: #a8a9a3">Sea Suite</a><a href="#" style="color: #a8a9a3">Hiring</a><a href="#" style="color: #a8a9a3">Privacy</a></nav>
+<span>© 2026 SeaSand AI, Inc. · Concept v2 · v1127_1 · internal</span>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"hero":{"editor":"enum","options":["Question","Promise"],"default":"Question","section":"Positioning"},"promise":{"editor":"enum","options":["A","B","C"],"default":"A","section":"Positioning"},"motion":{"editor":"boolean","default":true,"section":"Motion"},"$preview":{"width":1440,"height":9020}}'>
+class Component extends DCLogic {
+  constructor(props) {
+    super(props);
+    this.state = { tick: 0, changed: false, pinned: null };
+  }
+  componentDidMount() {
+    this.timer = setInterval(() => {
+      if (this.props.motion === false) return;
+      this.setState({ tick: this.state.tick + 1 });
+    }, 2400);
+  }
+  componentWillUnmount() { clearInterval(this.timer); }
+  renderVals() {
+    const lines = {
+      A: 'One context for your people and your AI.',
+      B: 'Your company’s shared context. For your people and your AI.',
+      C: 'Everything your company knows, in one context your people and your AI share.'
+    };
+    const t = this.state.tick;
+    const day = this.state.pinned !== null && this.state.pinned !== undefined ? this.state.pinned : Math.floor(t / 3) % 5;
+    const D = [
+      { tab: 'MON', role: 'Analyst', who: 'MONDAY · MAYA R., TREASURY ANALYST', roleColor: '#f3ebdd',
+        quote: '“Our new-payee limit changed, and half the team was still quoting the old policy.”',
+        did: 'Saw the team moving to Policy v4 and marked v3 superseded, from how it is used. Maya fixed one line in the FAQ, and everyone, people and AI, now works from it.',
+        without: 'People and AI quote different numbers, and nobody knows which is current.',
+        feed: [ { who: 'MAYA R.', color: '#f3ebdd', text: 'Changed the FAQ: the new-payee limit is $25,000' }, { who: 'SEASAND', color: '#6fa894', text: 'Marked Policy v3 superseded · from how the team uses v4' } ] },
+      { tab: 'TUE', role: 'Payments ops', who: 'TUESDAY · SAM T., PAYMENTS OPERATIONS', roleColor: '#c6a664',
+        quote: '“I picked up the new-payee checks without asking anyone what had changed.”',
+        did: 'Showed Sam what changed in his work: Policy v4 is current, Maya’s fix, and Priya as the person who knows. The payments agent now drafts the checks for him.',
+        without: 'Sam spends the morning asking around, and the agent works from last month’s policy.',
+        feed: [ { who: 'SAM T.', color: '#c6a664', text: 'Opened his work · saw v4, Maya’s fix and who knows' }, { who: 'AGENT', color: '#7fa3d6', text: 'Now drafts new-payee checks from Policy v4' } ] },
+      { tab: 'WED', role: 'Manager', who: 'WEDNESDAY · DAN K., HEAD OF TREASURY', roleColor: '#7fa3d6',
+        quote: '“I can see Priya is carrying wire limits and FX. Let me move FX cut-off to Sam.”',
+        did: 'Showed who is working on what, where the team is aligned, and the one red flag: two FX memos in use, no owner.',
+        without: 'Dan finds out at Friday’s meeting, after Lending used the wrong memo.',
+        feed: [ { who: 'DAN K.', color: '#7fa3d6', text: 'Moved FX cut-off to Sam' }, { who: 'SEASAND', color: '#6fa894', text: 'AI holds back on FX cut-off until one memo is current' } ] },
+      { tab: 'THU', role: 'Compliance', who: 'THURSDAY · LEE T., COMPLIANCE', roleColor: '#dbe4ef',
+        quote: '“Finance and Treasury now work from the same policy, and I can see why every answer said what it said.”',
+        did: 'Kept people and every AI on the same current version, with a record of what each answer read and why.',
+        without: 'Two teams, two tools, two answers, and no way to replay either.',
+        feed: [ { who: 'LEE T.', color: '#dbe4ef', text: 'Checked payment #4471 · Policy v4 §3' }, { who: 'GEMINI', color: '#7fa3d6', text: 'Same policy and same answer as Copilot' } ] },
+      { tab: 'FRI', role: 'CIO', who: 'FRIDAY · THE CIO', roleColor: '#6fa894',
+        quote: '“Treasury is aligned. Lending is running on two rate sheets. AI is taking on more in payments and less in pricing, and the bill is down 21%.”',
+        did: 'Rolled up the week by area: where people and AI are aligned, the red flags, and where AI is expanding or pulling back.',
+        without: 'The CIO sees an AI bill, not the work behind it.',
+        feed: [ { who: 'SEASAND', color: '#6fa894', text: 'Week closed · 1 red flag carried: Lending rate sheets' }, { who: 'CIO', color: '#6fa894', text: 'Asked Lending to name an owner' } ] }
+    ];
+    const sharedRows = [
+      { from: 0, title: 'Wire Transfer Policy v4', tag: 'CURRENT', tagColor: '#6fa894', tagBorder: '#4e8b78', meta: '● the team moved to it' },
+      { from: 0, title: 'Wire Transfer Policy v3', tag: 'SUPERSEDED', tagColor: '#e0644c', tagBorder: '#c8321a', meta: 'and 4 copies', dim: true },
+      { from: 0, title: 'Wire limits FAQ', tag: '', meta: '● changed by Maya R.' },
+      { from: 1, title: 'New-payee checks', tag: 'ON TRACK', tagColor: '#6fa894', tagBorder: '#4e8b78', meta: '● Sam T. picked them up' },
+      { from: 2, title: 'FX cut-off memo', tag: 'AT RISK', tagColor: '#e0644c', tagBorder: '#c8321a', meta: '● moving to Sam T. · two versions in use' },
+      { from: 3, title: 'Payment #4471', tag: '', meta: '○ which policy, which version, why' },
+      { from: 4, title: 'Lending rate sheets', tag: 'RED FLAG', tagColor: '#e0644c', tagBorder: '#c8321a', meta: 'two in use · no owner' }
+    ];
+    const shown = sharedRows.filter((r) => r.from <= day);
+    const shared = shown.slice(Math.max(0, shown.length - 5)).map((r) => ({
+      title: r.title, meta: r.meta, tag: r.tag,
+      tagDisplay: r.tag ? 'inline-block' : 'none', tagColor: r.tagColor || '#a8a9a3', tagBorder: r.tagBorder || '#6e7079',
+      titleColor: r.dim ? '#a8a9a3' : '#f3ebdd',
+      edge: r.from === day ? '#7fa3d6' : '#2e3344', bg: r.from === day ? '#232c40' : 'transparent'
+    }));
+    const U = [
+      [ { up: true, text: 'Wire-limit answers, now from v4' }, { up: false, text: 'Answers from v3: stopped' } ],
+      [ { up: true, text: 'New-payee checks: the agent drafts them' }, { up: true, text: 'Wire-limit answers' } ],
+      [ { up: false, text: 'FX cut-off: holds back until one memo is current' }, { up: true, text: 'New-payee checks' } ],
+      [ { up: true, text: 'Finance questions: same policy as Treasury' }, { up: false, text: 'FX cut-off: still on hold' } ],
+      [ { up: true, text: 'Payments, Treasury, Compliance' }, { up: false, text: 'Lending pricing: people keep overriding it' } ]
+    ];
+    const using = U[day].map((u) => ({ label: u.up ? '▲ Taking on more' : '▼ Doing less', text: u.text, labelColor: u.up ? '#6fa894' : '#e0644c', edge: '#2e3344', bg: 'transparent' }));
+    const M = [ ['58%', '2', '▲1 ▼1', '−4%'], ['81%', '2', '▲2 ▼1', '−12%'], ['88%', '1', '▲2 ▼1', '−16%'], ['94%', '1', '▲3 ▼1', '−19%'], ['96%', '1', '▲3 ▼1', '−21%'] ][day];
+    const metrics = [
+      { value: M[0], label: 'of the team, people and AI, on the current version', group: 'Your work', color: '#f3ebdd', edge: '#7fa3d6' },
+      { value: M[1], label: 'red flags open', group: 'Your work', color: M[1] === '0' ? '#6fa894' : '#e0644c', edge: M[1] === '0' ? '#4e8b78' : '#c8321a' },
+      { value: M[2], label: 'areas where AI is doing more / less', group: 'AI in your work', color: '#c9a46c', edge: '#c9a46c' },
+      { value: M[3], label: 'AI cost vs. last week', group: 'AI in your work', color: '#6fa894', edge: '#4e8b78' }
+    ];
+    const days = D.map((d, i) => ({
+      tab: d.tab, role: d.role, selected: i === day ? 'true' : 'false',
+      bg: i === day ? '#1a1e2b' : '#151821', color: i === day ? '#f3ebdd' : '#a8a9a3', bar: i === day ? '#7fa3d6' : 'transparent',
+      pick: () => this.setState({ pinned: i })
+    }));
+    const story = D[day];
+    const feed = story.feed;
+    const steps = [
+      'A person or an agent asks a question',
+      'SeaSand hands the AI Pearls: what to read, and why',
+      'The AI reads header, abstract and ledger first',
+      'The answer is kept, with its sources',
+      'The next person, AI or agent starts from it'
+    ];
+    const cur = t % steps.length;
+    const journey = steps.map((label, i) => ({
+      n: '0' + (i + 1), label,
+      bar: i === cur ? '#7fa3d6' : '#2e3344',
+      num: i === cur ? '#7fa3d6' : '#6e7079',
+      text: i === cur ? '#f3ebdd' : '#a8a9a3'
+    }));
+    return {
+      headline: lines[this.props.promise ?? 'A'] || lines.A,
+      questionHero: (this.props.hero ?? 'Question') === 'Question',
+      promiseHero: (this.props.hero ?? 'Question') !== 'Question',
+      closeLine: (this.props.hero ?? 'Question') === 'Question' ? 'Lower AI cost. Better answers. Derived knowledge to build on.' : 'Do you know what your AI knows about your company’s work?',
+      feed, journey, days, story, shared, using, metrics,
+      noteOpen: !this.state.changed,
+      noteDone: this.state.changed,
+      changeNote: () => this.setState({ changed: true }),
+      resetNote: () => this.setState({ changed: false })
+    };
+  }
+}
+</script>
+</body>
+</html>
