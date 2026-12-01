@@ -9,7 +9,7 @@
 .bar .top nav li.menu summary { list-style: none; cursor: pointer; border: 1px solid rgba(251, 248, 242, .55); padding: 9px 16px; font-size: 15px; font-weight: 600; color: #fbf8f2; }
 .bar .top nav li.menu summary::-webkit-details-marker { display: none; }
 .bar .top nav li.menu details[open] summary { background: #fbf8f2; color: #264f86; }
-@media (max-width: 767px) {
+@media (max-width: 799px) {
   .bar .top { gap: 10px; flex-wrap: nowrap; }
   .bar .top nav ul > li:not(.menu) { display: none; }
   .bar .top nav li.menu { display: block; }
@@ -156,9 +156,8 @@
 .ss-mv-read { animation-name: ss-mv-read; background: #fbf8f2 linear-gradient(180deg, transparent 0 4px, #9bb0cc 4px 5px, transparent 5px 8px, #9bb0cc 8px 9px, transparent 9px 12px, #9bb0cc 12px 13px, transparent 13px); border: 1.5px solid #6f8fb8; border-radius: 2px; }
 .ss-doc-pearl { position: absolute; right: -5px; top: -6px; width: 13px; height: 13px; z-index: 1; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 25%, #f3ead8 55%, #d8c49a); box-shadow: 0 0 0 1.5px #c9a46c; opacity: 0; animation: ss-doc-pearl 4.8s linear infinite backwards; animation-delay: inherit; }
 @keyframes ss-doc-pearl { 0%, 45% { opacity: 0; transform: scale(.4); } 49%, 100% { opacity: 1; transform: scale(1); } }
-/* down: sand, not a box; it sprays into the Oyster as it passes (see .ss-mv-sand) */
-.ss-mv-write { animation-name: ss-mv-write; }
-.ss-mv-write i { position: absolute; border-radius: 50%; }
+/* down: a document, in gold; as it passes the Oyster it sprays sand into it (see .ss-mv-sand) */
+.ss-mv-write { animation-name: ss-mv-write; background: #fbf8f2 linear-gradient(180deg, transparent 0 4px, #c9a46c 4px 5px, transparent 5px 8px, #c9a46c 8px 9px, transparent 9px 12px, #c9a46c 12px 13px, transparent 13px); border: 1.5px solid #8a6d33; border-radius: 2px; }
 @keyframes ss-mv-read {
   0% { transform: translate(0, 0); opacity: 0; }
   4% { opacity: 1; }
@@ -185,3 +184,14 @@
   66%, 100% { transform: translate(var(--dx), var(--dy)) scale(.7); opacity: 0; }
 }
 @media (prefers-reduced-motion: reduce) { .ss-mv-sand { animation: none; } }
+
+/* 03: the two-way diagram and who knows share one panel; the visitor clicks between them (Ani, 1 Dec 3:10 pm) */
+.ss-cc-r { position: absolute; opacity: 0; pointer-events: none; }
+.ss-cc-bar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+.ss-cc-tl { display: flex; border: 1px solid #c9b896; }
+.ss-cc-tl label { cursor: pointer; padding: 9px 18px; font-size: 14px; font-weight: 600; color: #5c5a52; }
+#cc-t1:checked ~ .ss-cc-bar label[for="cc-t1"], #cc-t2:checked ~ .ss-cc-bar label[for="cc-t2"] { background: #264f86; color: #fbf8f2; }
+#cc-t1:focus-visible ~ .ss-cc-bar label[for="cc-t1"], #cc-t2:focus-visible ~ .ss-cc-bar label[for="cc-t2"] { outline: 2px solid #c9a46c; outline-offset: 2px; }
+.ss-cc-p2 { display: none; }
+#cc-t2:checked ~ .ss-cc-p1 { display: none; }
+#cc-t2:checked ~ .ss-cc-p2 { display: block; }

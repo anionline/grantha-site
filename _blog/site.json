@@ -6,8 +6,8 @@
   "nav": [
     {
       "label": "How it works",
-      "home": "/how-it-works/",
-      "href": "/how-it-works/",
+      "home": "#how",
+      "href": "/#how",
       "section": "how"
     },
     {

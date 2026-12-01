@@ -458,7 +458,7 @@ def build_feed():
 
 
 def build_sitemap():
-    urls = [f"{BASE}/", f"{BASE}/how-it-works/", f"{BASE}/blog/", f"{BASE}/sea-suite/", f"{BASE}/hiring/"] + [url_of(p) for p in posts]
+    urls = [f"{BASE}/"] + ([f"{BASE}/how-it-works/"] if pages.story.HOW_PAGE.get("body") else []) + [f"{BASE}/blog/", f"{BASE}/sea-suite/", f"{BASE}/hiring/"] + [url_of(p) for p in posts]
     body = "".join(f"\n  <url><loc>{u}</loc></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}\n</urlset>\n')
 
@@ -509,7 +509,8 @@ def clean_stale():
 
 if __name__ == "__main__":
     build_home()  # the SeaScape page is removed (Ani, 30 Nov); its three views are on home
-    build_how()  # 1 Dec
+    if pages.story.HOW_PAGE.get("body"):
+        build_how()  # 1 Dec
     build_hiring()
     build_index()
     for i in range(len(posts)):

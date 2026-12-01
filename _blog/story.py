@@ -110,15 +110,11 @@ def how_upgrade(body):
 # the Oyster at y = 230. Every moving mark is 10 px, placed by its centre, so it rides on the line.
 def _mark(cls, cx, cy, delay, extra=""):
     # read = a small document that picks up a Pearl, attached to its corner, as it passes the Oyster;
-    # write = a clump of sand grains (no box), which sprays into the Oyster as it passes (Ani, 1 Dec 2:33 pm)
+    # write = a document coming down, which sprays sand into the Oyster as it passes (Ani, 1 Dec 3:06 pm)
     if cls == "ss-mv-read":
         inner, w, h = '<i class="ss-doc-pearl"></i>', 14, 18
     else:
-        grains = [(-5, -4, 4, "#c9a46c"), (2, -6, 3, "#e3d4b8"), (6, 0, 4, "#8a6d33"), (-3, 3, 3, "#e3d4b8"),
-                  (3, 6, 4, "#c9a46c"), (-7, 7, 3, "#8a6d33"), (0, 0, 5, "#d8bd8a")]
-        inner = "".join(f'<i style="left: {7 + x - r / 2}px; top: {7 + y - r / 2}px; width: {r}px; height: {r}px; background: {c}"></i>'
-                        for x, y, r, c in grains)
-        w, h = 14, 14
+        inner, w, h = "", 14, 18  # write = a gold document coming down; the sand is what sprays into the Oyster (Ani, 1 Dec 3:06 pm)
     return (f'<span class="ss-mv {cls}" aria-hidden="true" style="left: {cx - w // 2}px; top: {cy - h // 2}px; '
             f'width: {w}px; height: {h}px; animation-delay: {delay}s{extra}">{inner}</span>')
 
@@ -287,6 +283,8 @@ def _v2_people(design_dir):
                 "SeaSand shows who has worked on what: the documents people write, edit and own. "
                 "The quiet expert counts as much as the loud one. "
                 "When the context runs out, the AI can point to the right person to ask.", "v2: who paragraph")
+    # narrow phones (320): the cards may shrink below 300 px instead of running past the panel
+    who = who.replace("minmax(300px, 1fr)", "minmax(min(300px, 100%), 1fr)")
     # Ani, 1 Dec 2:50 pm: cut the bottom row of each person card (response time and "inferred, not tagged")
     who, n = re.subn(r'<div style="display: flex; justify-content: space-between; gap: 8px; border-top: 1px solid #d8cfbf; '
                      r'padding-top: 12px; font-size: 13px; color: #5c5a52"><span>[^<]*</span><span[^>]*>◐ inferred, not tagged</span></div>\n?', "", who)
@@ -341,10 +339,13 @@ def people_band(fig, design_dir, wave_in, wave_out):
                    "People, AI and agents work from one context, and every flow runs both ways. AI learns from how people "
                    "decide. People see what AI and agents produce, and can correct it. Agents start from what was "
                    "already worked out.", sea=True)
-    panel = (f'<div class="ss-cc-panel" style="background: #f3ebdd; color: {INK}; padding: 36px 32px 40px; display: flex; '
-             f'flex-direction: column; gap: 32px">\n'
-             f'<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: {SAND_GOLD}">ONE CONTEXT, BOTH WAYS</span>\n'
-             + diagram + "\n" + CC_PHONE + "\n" + who + "\n</div>")
+    # Ani, 1 Dec 3:10 pm: everything stays on home; the two-way diagram and who knows share one panel, one at a time (click).
+    panel = (f'<div class="ss-cc-panel ss-cc-tabs" style="background: #f3ebdd; color: {INK}; padding: 36px 32px 40px; display: flex; '
+             f'flex-direction: column; gap: 28px">\n'
+             '<input type="radio" name="cc" id="cc-t1" class="ss-cc-r" checked><input type="radio" name="cc" id="cc-t2" class="ss-cc-r">\n'
+             f'<div class="ss-cc-bar"><span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: {SAND_GOLD}">ONE CONTEXT, BOTH WAYS</span>'
+             '<div class="ss-cc-tl" role="group" aria-label="Show"><label for="cc-t1">Both ways</label><label for="cc-t2">Who knows</label></div></div>\n'
+             f'<div class="ss-cc-p1">{diagram}\n{CC_PHONE}</div>\n<div class="ss-cc-p2">{who}</div>\n</div>')
     sec = ('<section id="people" class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 88px 40px 96px; '
            'display: flex; flex-direction: column; gap: 40px">\n' + head + "\n" + _with_play(fig) + "\n" + panel + "\n</section>")
     return (wave_in + '\n<div class="ss-sea-band" style="background: #264f86; color: #fbf8f2; overflow: hidden">\n'
@@ -365,7 +366,7 @@ def knowledge_04(sec):
 AUDIENCES = [
     ("CIOs and chief data officers",
      "Your AI rereads your company on every question, and you pay for it every time. Give your people and your AI one "
-     "context they share, kept under your key, with answers you can replay for an auditor."),
+     "context they share, kept under your key, with answers an auditor can trace to their sources."),
     ("AI platform teams",
      "Stop rebuilding context for every agent and every source. One shared context through MCP and APIs: the same read "
      "every time, far fewer tokens."),
@@ -411,7 +412,7 @@ def reshape(body, design_dir, wave_in, wave_out):
     body = body[:s] + answers_state() + "\n\n<!-- 03 · CONTEXT FOR YOUR PEOPLE -->\n" + people_band(fig, design_dir, wave_in, wave_out) + body[e:]
     s, e = _section(body, "knowledge")
     body = body[:s] + knowledge_04(body[s:e]) + "\n\n<!-- WHO IT'S FOR (later the use-cases page) -->\n" + who_band(wave_in) + body[e:]
-    return split_how_page(body, wave_in, wave_out)
+    return drop_replay(body)
 
 
 # ---------- The How it works page (Ani, 1 Dec 2:19 pm: "Evaluate if there's too much on the home page and if we need
@@ -419,7 +420,19 @@ def reshape(body, design_dir, wave_in, wave_out):
 # Home keeps one picture per benefit and the animated map; the detail moves to /how-it-works/:
 #   the reuse story (AI's SpaceX moment, the question flow, replay) · people, AI and agents both ways + who knows ·
 #   the gray box vs with SeaSand. Bands on the page: hero sea · map sand · reuse sea · both ways sand · gray box sea.
-HOW_PAGE = {}
+HOW_PAGE = {}   # empty: no /how-it-works/ page for now (Ani, 1 Dec 3:10 pm: "maybe we are being too premature")
+
+
+def drop_replay(body):
+    """Home keeps everything except the replay description: 01's reuse half (the rocket, the reuse panels, the question flow)
+    comes out (Ani, 1 Dec 3:10 pm: "just remove the replayability description and keep everything else in the home page")."""
+    a = body.index('<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #c9a46c">AND REUSE ON TOP</span>')
+    head0 = body.rindex('<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: center">', 0, a)
+    head1 = find_block(body, "div", head0)[1]
+    p0 = body.index('<div role="group"', head1)
+    p1 = find_block(body, "div", p0)[1]
+    return body[:head0] + body[p1:]
+
 
 LINK = ('<a href="{href}" style="align-self: flex-start; font-size: 16px; font-weight: 600; color: {c}; '
         'text-decoration: underline; text-underline-offset: 4px">{t} →</a>')
