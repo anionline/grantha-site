@@ -116,3 +116,9 @@
 @media (max-width: 720px) {
   #top p[style*="flex-wrap"] > span[aria-hidden="true"] { display: none; }
 }
+
+/* Why now: the two charts start level with the heading, not with the kicker above it (Ani, 1 Dec 1:49 pm:
+   "it's too high - needs to be top justified"). Only when text and charts sit side by side. */
+@media (min-width: 960px) {
+  figure[style*="flex: 1 1 420px; min-width: 0; margin: 0; display: flex; flex-direction: column; gap: 12px"] { margin-top: 66px !important; }
+}
