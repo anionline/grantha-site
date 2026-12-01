@@ -332,7 +332,7 @@ def people_band(fig, design_dir, wave_in, wave_out):
     panel = (f'<div class="ss-cc-panel" style="background: #f3ebdd; color: {INK}; padding: 36px 32px 40px; display: flex; '
              f'flex-direction: column; gap: 32px">\n'
              f'<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: {SAND_GOLD}">ONE CONTEXT, BOTH WAYS</span>\n'
-             + diagram + "\n" + CC_PHONE + "\n</div>")  # Ani, 1 Dec 2:48 pm: the who-knows block at the bottom of the panel is removed
+             + diagram + "\n" + CC_PHONE + "\n" + who + "\n</div>")
     sec = ('<section id="people" class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 88px 40px 96px; '
            'display: flex; flex-direction: column; gap: 40px">\n' + head + "\n" + _with_play(fig) + "\n" + panel + "\n</section>")
     return (wave_in + '\n<div class="ss-sea-band" style="background: #264f86; color: #fbf8f2; overflow: hidden">\n'
