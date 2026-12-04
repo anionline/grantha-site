@@ -1087,7 +1087,7 @@ initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": 
         var key = i + ':' + c;
         if (now < (rest.get(key) || 0)) continue;
         rest.set(key, now + 2000 + Math.random() * 3500);   /* rests for a random while */
-        if (sandAbove[i]) { if (Math.random() < 0.18) bubble(c * CELL + CELL / 2, r.bottom + 4); continue; }  /* far fewer bubbles */
+        if (sandAbove[i]) { if (Math.random() < 0.36) bubble(c * CELL + CELL / 2, r.bottom + 4); continue; }  /* far fewer bubbles */
         if (Math.random() < 0.55) continue;                  /* and only some patches stir, at random */
         blow(c * CELL + CELL * (0.2 + Math.random() * 0.6), py + (Math.random() - 0.5) * 14);
       }
