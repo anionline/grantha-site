@@ -1038,7 +1038,7 @@ initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": 
     for (var k = 0; k < n; k++) {
       var up = 2.2 + Math.random() * 3.2;
       grains.push({ x: px + (Math.random() - 0.5) * 26, y: y0 + (Math.random() - 0.3) * 8,
-        vx: (Math.random() - 0.5) * 3.2 + push * 1.2, vy: -up, life: 0, max: 220 + Math.random() * 200,
+        vx: (Math.random() - 0.5) * 3.2 + push * 1.2, vy: -up / 2, life: 0, max: 220 + Math.random() * 200,
         dr: (Math.random() - 0.5) * 0.12,
         s: 0.9 + Math.random() * 1.8, c: colors[(Math.random() * colors.length) | 0] });
     }
@@ -1053,7 +1053,8 @@ initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": 
       var g = grains[i];
       g.life++;
       g.vx = g.vx * 0.95 + (current * 0.03 + g.dr) * 0.05; /* water drag, then a slight steady drift with the current */
-      g.vy = g.vy * 0.93 + 0.018;                         /* a quick puff, then a slow sink */
+      if (g.vy < 0) g.vy = g.vy * 0.965 + 0.0045;          /* rise at half speed, to the same height */
+      else g.vy = g.vy * 0.93 + 0.018;                    /* then a slow sink */
       if (g.vy > 0.32) g.vy = 0.32;
       g.x += g.vx;
       g.y += g.vy;
