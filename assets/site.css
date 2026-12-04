@@ -195,3 +195,7 @@
 .ss-cc-p2 { display: none; }
 #cc-t2:checked ~ .ss-cc-p1 { display: none; }
 #cc-t2:checked ~ .ss-cc-p2 { display: block; }
+/* the Pearl leaves the Oyster and rides the arrow to the document (Ani, 5 Dec 12:45 am) */
+.ss-mv-pearl { position: absolute; z-index: 3; width: 13px; height: 13px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #fff 0 25%, #f3ead8 55%, #d8c49a); box-shadow: 0 0 0 1.5px #c9a46c; opacity: 0; pointer-events: none; animation: ss-mv-pearl 4.8s linear infinite backwards; }
+@keyframes ss-mv-pearl { 0%, 35% { opacity: 0; transform: translate(0, 0); } 37% { opacity: 1; transform: translate(0, 0); } 47% { opacity: 1; transform: translate(-41px, -6px); } 49%, 100% { opacity: 0; transform: translate(-41px, -6px); } }
+@media (prefers-reduced-motion: reduce) { .ss-mv-pearl { animation: none; } }
