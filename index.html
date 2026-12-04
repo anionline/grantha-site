@@ -1028,7 +1028,7 @@ initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": 
   function size() { cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); }
   size(); addEventListener('resize', size);
   function blow(cx, cy) {                      /* one patch of shore, like one letter in the hero */
-    var w = CELL, h = 40, n = Math.round(w * h / 70), sy = scrollY;
+    var w = CELL, h = 40, n = Math.round(w * h / 160 * (0.4 + Math.random() * 0.6)), sy = scrollY;  /* fewer grains, and a different amount each time */
     for (var k = 0; k < n; k++) {
       var x = cx - w / 2 + w * (0.15 + Math.random() * 0.7);
       var y = cy - h / 2 + h * (0.25 + Math.random() * 0.6);
@@ -1067,8 +1067,9 @@ initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": 
       for (var c = c0; c <= c1; c++) {
         var key = i + ':' + c;
         if (now < (rest.get(key) || 0)) continue;
-        rest.set(key, now + 3200);
-        blow(c * CELL + CELL / 2, py);
+        rest.set(key, now + 2000 + Math.random() * 3500);   /* rests for a random while */
+        if (Math.random() < 0.55) continue;                  /* and only some patches stir, at random */
+        blow(c * CELL + CELL * (0.2 + Math.random() * 0.6), py + (Math.random() - 0.5) * 14);
       }
     }
   }
