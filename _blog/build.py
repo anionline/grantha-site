@@ -198,6 +198,7 @@ document.addEventListener('click', function (ev) {{
 }});
 </script>
 {extra_js or band_fx_js(".sea-sub")}
+<script src="/assets/shore.js" defer></script>
 </body>
 </html>
 """
@@ -352,6 +353,7 @@ def shell(*, title, canonical, description, current, body, css, js, og=None):
 <script>
 {js}
 </script>
+<script src="/assets/shore.js" defer></script>
 </body>
 </html>
 """
