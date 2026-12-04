@@ -1005,7 +1005,8 @@ initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": 
 
 </script>
 <script>
-/* Sand stirs where the cursor touches a sea-sand shoreline, on move or while the page scrolls under a still cursor (Ani, 5 Dec 1:06 am) */
+/* Sand stirs where the cursor meets a sea-sand shoreline, on move or while the page scrolls under a still cursor.
+   A quick puff up, then a slow, swaying settle, with a soft ripple in the water (Ani, 5 Dec 1:06 and 1:14 am) */
 (function () {
   var mq = window.matchMedia;
   if (!mq || mq('(prefers-reduced-motion: reduce)').matches || !mq('(pointer: fine)').matches) return;
@@ -1016,47 +1017,80 @@ initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": 
   cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30';
   document.body.appendChild(cv);
   var ctx = cv.getContext('2d'), dpr = Math.min(window.devicePixelRatio || 1, 2);
-  var colors = ['#c9a46c', '#e3d4b8', '#d8c49a', '#8a6d33', '#f3ebdd'];
-  var grains = [], raf = 0, px = -1, py = -1, last = 0;
+  var colors = ['#c9a46c', '#e3d4b8', '#d8c49a', '#f3ebdd', '#b8955c', '#efe3cc'];
+  var grains = [], rings = [], raf = 0, px = -1, py = -1, last = 0, lastRing = 0, current = 0;
   function size() { cv.width = Math.round(innerWidth * dpr); cv.height = Math.round(innerHeight * dpr); }
   size(); addEventListener('resize', size);
   function onShore() {
     for (var i = 0; i < shores.length; i++) {
       var r = shores[i].getBoundingClientRect();
-      if (px >= r.left && px <= r.right && py >= r.top + r.height * 0.2 && py <= r.bottom - r.height * 0.15) return true;
+      if (px >= r.left && px <= r.right && py >= r.top + r.height * 0.1 && py <= r.bottom - r.height * 0.1) return true;
     }
     return false;
   }
-  function stir(n) {
+  function stir(n, push) {
     var now = performance.now();
-    if (px < 0 || now - last < 45 || !onShore()) return;
+    if (px < 0 || now - last < 40 || !onShore()) return;
     last = now;
+    current = Math.max(-1, Math.min(1, current + push * 0.4));
+    var y0 = py + scrollY;
     for (var k = 0; k < n; k++) {
-      grains.push({ x: px + (Math.random() - 0.5) * 14, y: py + scrollY + (Math.random() - 0.5) * 6,
-        vx: (Math.random() - 0.5) * 1.6, vy: -0.5 - Math.random() * 1.2, life: 0, max: 45 + Math.random() * 45,
-        s: 0.8 + Math.random() * 1.5, c: colors[(Math.random() * colors.length) | 0] });
+      var up = 2.2 + Math.random() * 3.2;
+      grains.push({ x: px + (Math.random() - 0.5) * 26, y: y0 + (Math.random() - 0.3) * 8,
+        vx: (Math.random() - 0.5) * 3.2 + push * 1.2, vy: -up, life: 0, max: 220 + Math.random() * 200,
+        ph: Math.random() * 6.28, f: 0.025 + Math.random() * 0.03, sw: 0.25 + Math.random() * 0.35,
+        s: 0.9 + Math.random() * 1.8, c: colors[(Math.random() * colors.length) | 0] });
     }
-    if (grains.length > 260) grains.splice(0, grains.length - 260);
+    if (grains.length > 700) grains.splice(0, grains.length - 700);
+    if (now - lastRing > 260) {
+      lastRing = now;
+      rings.push({ x: px, y: y0 - 6, life: 0, max: 110, rx: 10 + Math.random() * 6 });
+      if (rings.length > 8) rings.shift();
+    }
     if (!raf) raf = requestAnimationFrame(tick);
   }
   function tick() {
     ctx.clearRect(0, 0, cv.width, cv.height);
     var sy = scrollY;
+    current *= 0.985;
+    for (var j = rings.length - 1; j >= 0; j--) {          /* a soft ripple spreading through the water */
+      var o = rings[j]; o.life++;
+      var q = o.life / o.max;
+      if (q >= 1) { rings.splice(j, 1); continue; }
+      var rx = o.rx + q * 70, ry = rx * 0.32, a0 = (1 - q) * 0.22;
+      ctx.lineWidth = 1.2 * dpr;
+      for (var w = 0; w < 2; w++) {
+        var rr = rx - w * 14; if (rr <= 2) continue;
+        ctx.globalAlpha = a0 * (w ? 0.6 : 1);
+        ctx.strokeStyle = '#eef2f8';
+        ctx.beginPath();
+        ctx.ellipse(o.x * dpr, (o.y - sy - q * 10) * dpr, rr * dpr, rr * 0.32 * dpr, 0, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+    }
     for (var i = grains.length - 1; i >= 0; i--) {
       var g = grains[i];
-      g.life++; g.vx *= 0.97; g.vy = g.vy * 0.97 + 0.035;   /* kicked up, then settles back */
-      g.x += g.vx; g.y += g.vy;
-      var p = g.life / g.max, a = (p < 0.15 ? p / 0.15 : 1 - (p - 0.15) / 0.85) * 0.8;
+      g.life++;
+      g.vx = g.vx * 0.95 + current * 0.02;                 /* water drag, and a gentle current */
+      g.vy = g.vy * 0.93 + 0.018;                         /* a quick puff, then a slow sink */
+      if (g.vy > 0.32) g.vy = 0.32;
+      g.x += g.vx + Math.sin(g.life * g.f + g.ph) * g.sw;  /* side-to-side sway as it falls */
+      g.y += g.vy;
+      var p = g.life / g.max, a = (p < 0.06 ? p / 0.06 : p > 0.7 ? 1 - (p - 0.7) / 0.3 : 1) * 0.85;
       if (a <= 0) { grains.splice(i, 1); continue; }
       ctx.globalAlpha = a; ctx.fillStyle = g.c;
       ctx.fillRect(g.x * dpr, (g.y - sy) * dpr, g.s * dpr, g.s * dpr);
     }
     ctx.globalAlpha = 1;
-    raf = grains.length ? requestAnimationFrame(tick) : 0;
+    raf = grains.length || rings.length ? requestAnimationFrame(tick) : 0;
   }
-  addEventListener('pointermove', function (e) { px = e.clientX; py = e.clientY; stir(4); }, { passive: true });
-  document.addEventListener('pointerleave', function () { px = py = -1; });
-  addEventListener('scroll', function () { stir(6); }, { passive: true });
+  var lx = -1;
+  addEventListener('pointermove', function (e) {
+    var dx = lx < 0 ? 0 : e.clientX - lx; lx = e.clientX;
+    px = e.clientX; py = e.clientY; stir(9, Math.max(-1, Math.min(1, dx / 20)));
+  }, { passive: true });
+  document.addEventListener('pointerleave', function () { px = py = lx = -1; });
+  addEventListener('scroll', function () { stir(12, 0); }, { passive: true });
 })();
 </script>
 </body>
