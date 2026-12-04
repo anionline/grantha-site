@@ -1018,6 +1018,8 @@ initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": 
   if (!mq || mq('(prefers-reduced-motion: reduce)').matches || !mq('(pointer: fine)').matches) return;
   var shores = Array.prototype.slice.call(document.querySelectorAll('svg[preserveAspectRatio="none"]')).filter(function (s) { return s.querySelector('.ss-wave'); });
   if (!shores.length) return;
+  /* where sand lies above the water, the water gives up a few tiny bubbles instead of sand (Ani, 5 Dec 1:29 am) */
+  var sandAbove = shores.map(function (s) { return /linear-gradient\(\s*#f3ebdd/i.test(s.getAttribute('style') || ''); });
   var cv = document.createElement('canvas');
   cv.setAttribute('aria-hidden', 'true');
   cv.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:30';
@@ -1040,11 +1042,28 @@ initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": 
     }
     if (!raf) raf = requestAnimationFrame(tick);
   }
+  function bubble(cx, cy) {                    /* one or two very small bubbles rising through the water */
+    var n = Math.random() < 0.7 ? 1 : 2, sy = scrollY;
+    for (var k = 0; k < n; k++) {
+      grains.push({ b: 1, x: cx + (Math.random() - 0.5) * 16, y: cy + Math.random() * 30 + sy, vx: 0,
+        vy: -0.18 - Math.random() * 0.17, life: 0, max: 60 + Math.random() * 50,
+        ph: Math.random() * 6.28, f: 0.05 + Math.random() * 0.05, s: 0.7 + Math.random() * 0.9 });
+    }
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
   function tick() {
     ctx.clearRect(0, 0, cv.width, cv.height);
     var sy = scrollY;
     for (var i = grains.length - 1; i >= 0; i--) {
       var g = grains[i];
+      if (g.b) {                                                     /* a bubble: rises, wobbles a hair, fades */
+        g.life++; g.x += Math.sin(g.life * g.f + g.ph) * 0.12; g.y += g.vy;
+        var q = g.life / g.max, ab = (q < 0.2 ? q / 0.2 : 1 - (q - 0.2) / 0.8) * 0.45;
+        if (ab <= 0) { grains.splice(i, 1); continue; }
+        ctx.globalAlpha = ab; ctx.strokeStyle = '#eef2f8'; ctx.lineWidth = 0.7 * dpr;
+        ctx.beginPath(); ctx.arc(g.x * dpr, (g.y - sy) * dpr, g.s * dpr, 0, 6.2832); ctx.stroke();
+        continue;
+      }
       g.life++; g.vx *= 0.995; g.vy = g.vy * 0.995 - 0.002;            /* water drag, a slow rise */
       g.x += g.vx + Math.sin(g.life * g.f + g.ph) * 0.35;              /* sway in the current */
       g.y += g.vy + Math.cos(g.life * g.f * 0.8 + g.ph) * 0.2;
@@ -1068,6 +1087,7 @@ initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": 
         var key = i + ':' + c;
         if (now < (rest.get(key) || 0)) continue;
         rest.set(key, now + 2000 + Math.random() * 3500);   /* rests for a random while */
+        if (sandAbove[i]) { if (Math.random() < 0.18) bubble(c * CELL + CELL / 2, r.bottom + 4); continue; }  /* far fewer bubbles */
         if (Math.random() < 0.55) continue;                  /* and only some patches stir, at random */
         blow(c * CELL + CELL * (0.2 + Math.random() * 0.6), py + (Math.random() - 0.5) * 14);
       }
