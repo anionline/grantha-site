@@ -13,7 +13,8 @@
     "cover_alt": "The title, The idiot-index, from rockets to AI answers, written in wet sand beside a graph drawn with a finger. The rockets line falls from high cost to low over time. The AI line stays flat at the top. Between them, scribbled in the sand: Why?",
     "hero": "hero-v1.jpg",
     "hero_w": 2400,
-    "hero_h": 945
+    "hero_h": 945,
+    "hero_html": "idiot-index.html"
   },
   {
     "slug": "new-ideas-new-names",
@@ -39,7 +40,8 @@
     "image": "og-v1.jpg",
     "published": true,
     "cover": "cover-v1.jpg",
-    "cover_alt": "Seen from under the sea: a booster descends on its flame, touches down on a floating pad and stays there."
+    "cover_alt": "Seen from under the sea: a booster descends on its flame, touches down on a floating pad and stays there.",
+    "hero_html": "ais-spacex-moment.html"
   },
   {
     "slug": "why-seasand",

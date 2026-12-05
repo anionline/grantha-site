@@ -1,0 +1,50 @@
+<figure class="hero-full-img hero-svg" aria-label="AI's SpaceX moment: a booster comes down on its flame, puts its legs out and lands on a floating pad.">
+<svg class="rk rk-hero" viewBox="0 0 2400 945" role="img" aria-label="A booster comes down on its flame, puts its legs out and lands on a floating pad." style="display:block;width:100%;height:auto">
+<style>
+.rk-hero .rk-ship, .rk-hero .rk-burn, .rk-hero .rk-legs, .rk-hero .rk-puff, .rk-hero .rk-glow { transform-box: fill-box; }
+.rk-hero .rk-burn, .rk-hero .rk-glow, .rk-hero .rk-puff { opacity: 0; }
+.rk-hero .rk-burn, .rk-hero .rk-legs { transform-origin: 50% 0; }
+.rk-hero .rk-puff { transform-origin: 50% 50%; }
+.rk-hero.armed:not(.go) .rk-ship { transform: translateY(-420px); }
+.rk-hero.go .rk-ship { animation: rkh-descend 3.4s cubic-bezier(.15,.65,.25,1) both; }
+.rk-hero.go .rk-burn { animation: rkh-burn 3.4s linear both; }
+.rk-hero.go .rk-burn .rk-core { animation: rkh-flicker .09s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 0; }
+.rk-hero.go .rk-legs { animation: rkh-legs 3.4s ease-out both; }
+.rk-hero.go .rk-glow { animation: rkh-glow 3.4s ease-out both; }
+.rk-hero.go .rk-puff { animation: rkh-puff 3.4s ease-out both; }
+@keyframes rkh-descend { 0% { transform: translateY(-420px); } 72% { transform: translateY(-22px); } 100% { transform: translateY(0); } }
+@keyframes rkh-burn { 0% { opacity: 1; transform: scaleY(1.25); } 78% { opacity: 1; transform: scaleY(.85); } 92% { opacity: .6; transform: scaleY(.35); } 100% { opacity: 0; transform: scaleY(.1); } }
+@keyframes rkh-flicker { from { transform: scaleY(.82); } to { transform: scaleY(1.08); } }
+@keyframes rkh-legs { 0%, 55% { transform: scaleY(.2); } 80%, 100% { transform: scaleY(1); } }
+@keyframes rkh-glow { 0%, 45% { opacity: 0; } 80% { opacity: 1; } 100% { opacity: .35; } }
+@keyframes rkh-puff { 0%, 82% { opacity: 0; transform: scale(.4); } 90% { opacity: .75; transform: scale(1); } 100% { opacity: 0; transform: scale(1.8); } }
+@media (prefers-reduced-motion: reduce) { .rk-hero .rk-ship { animation: none !important; transform: none !important; } }
+</style>
+<defs>
+<linearGradient id="rkh-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3f6e"/><stop offset=".75" stop-color="#3d5f8f"/><stop offset="1" stop-color="#6f8db5"/></linearGradient>
+<radialGradient id="rkh-glowg" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#f6d48f" stop-opacity=".9"/><stop offset="1" stop-color="#f6d48f" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="2400" height="945" fill="url(#rkh-sky)"/>
+<rect y="840" width="2400" height="105" fill="#264f86"/>
+<rect y="840" width="2400" height="3" fill="#9fb3cf" opacity=".5"/>
+<g font-family="Inter Tight, Inter, sans-serif" fill="#fbf8f2">
+<text x="150" y="430" font-size="150" font-weight="300" letter-spacing="-3">AI&#8217;s SpaceX</text>
+<text x="150" y="600" font-size="150" font-weight="300" letter-spacing="-3">moment</text>
+</g>
+<g transform="translate(1720 0) scale(1.75) translate(-85 0) translate(0 76)">
+<ellipse class="rk-glow" cx="85" cy="404" rx="70" ry="16" fill="url(#rkh-glowg)"/>
+<g class="rk-ship">
+  <g class="rk-burn"><path d="M73 396 C75 428 79 448 85 474 C91 448 95 428 97 396 Z" fill="#c9a46c"/><path class="rk-core" d="M79 396 C81 418 83 432 85 448 C87 432 89 418 91 396 Z" fill="#fbf8f2" opacity=".8"/></g>
+  <path d="M85 120 C97 134 103 154 103 176 L103 380 L67 380 L67 176 C67 154 73 134 85 120 Z" fill="#fbf8f2"/>
+  <rect x="67" y="276" width="36" height="5" fill="#264f86"/>
+  <rect x="67" y="330" width="36" height="3" fill="#c9a46c"/>
+  <path d="M79 380 L91 380 L89 394 L81 394 Z" fill="#dbe4ef"/>
+  <g class="rk-legs"><path d="M67 332 L47 380 L45 396 L51 396 L67 380 Z" fill="#dbe4ef"/><path d="M103 332 L123 380 L125 396 L119 396 L103 380 Z" fill="#dbe4ef"/></g>
+</g>
+<ellipse class="rk-puff" cx="52" cy="398" rx="22" ry="9" fill="#dbe4ef"/>
+<ellipse class="rk-puff" cx="118" cy="398" rx="22" ry="9" fill="#dbe4ef"/>
+<rect x="18" y="396" width="134" height="7" fill="#c9a46c"/>
+<rect x="30" y="403" width="110" height="14" fill="#3d5f8f"/>
+</g>
+</svg>
+</figure>

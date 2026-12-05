@@ -48,6 +48,15 @@ LOCKUP_SEA = read("partials", "lockup-sea.svg")
 LOCKUP_FOOT = read("partials", "lockup-foot.svg")
 SHORE = read("partials", "shore.svg")  # no longer used on blog pages (16 Nov)
 WATER_JS = read("partials", "water.js")
+HERO_JS = """<script>
+(function () {
+  var rk = document.querySelector('svg.rk-hero'); if (!rk) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  rk.classList.add('armed');
+  function go() { rk.classList.remove('go'); void rk.getBoundingClientRect(); rk.classList.add('go'); }
+  setTimeout(go, 300); rk.addEventListener('click', go); rk.style.cursor = 'pointer';
+})();
+</script>"""
 COVER_FX_JS = read("partials", "cover-fx.js")  # moving light on a post cover (Designer, 25 Nov)
 HUSH_JS = read("partials", "hush.js")  # the home headline under sand (from "SeaSand is coming soon")
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600'
@@ -234,7 +243,10 @@ def post_parts(i):
                 f'<img src="/blog/{p["slug"]}/{p["cover"]}" alt="{e(p.get("cover_alt", ""))}" width="1600" height="840">'
                 '<canvas class="fx" aria-hidden="true"></canvas><canvas class="water cover-water" aria-hidden="true"></canvas></figure>')
         band, extra_js = " sea-cover", f"<script>\n{COVER_FX_JS}{read('fx', p['slug'] + '.js')}</script>"
-    if p.get("hero"):
+    if p.get("hero_html"):
+        # Full-width hero written by hand in _blog/heroes/ (Ani, 5 Dec 2026): surf on the sand, the rocket landing.
+        hero, band, extra_js = read("heroes", p["hero_html"]), " hero-full", "<!-- hero script below -->" + HERO_JS
+    elif p.get("hero"):
         # Full-width sand hero, title written in the sand (Ani, 5 Dec 2026): no sea band, no feathering.
         hero = (f'<figure class="hero-full-img"><img src="/blog/{p["slug"]}/{p["hero"]}" alt="{e(p.get("cover_alt", ""))}" '
                 f'width="{p.get("hero_w", 2400)}" height="{p.get("hero_h", 945)}"></figure>')
