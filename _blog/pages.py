@@ -17,8 +17,10 @@ NO_SAND = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAA
 BAND_GEO = '{"pearl": [0, 0, 0], "shell": [0.86, 1.04, 0.22], "floor": 1.0, "light": [0.8, -0.45]}'
 
 
-def band_fx_call(selector, bubbles=True):
+def band_fx_call(selector, bubbles=True, shafts=True):
     geo = BAND_GEO if bubbles else BAND_GEO[:-1] + ', "bubbles": false}'
+    if not shafts:
+        geo = geo[:-1] + ', "shafts": false}'
     return f'initCover(document.querySelector("{selector}"), {geo}, "{NO_SAND}");\n'
 
 

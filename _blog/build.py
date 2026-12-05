@@ -380,7 +380,7 @@ def build_home():
         description="Do your people and your AI know the same things about your company’s work? SeaSand gives your people and your AI one context: lower AI cost, better answers, and derived knowledge to build on.",
         current="home", body=body, css=board_css(css),
         js=("if (location.hash === '#hiring') location.replace('/hiring/');  /* old links to the Hiring section */\n"
-            + COVER_FX_JS + pages.band_fx_call("#top.ss-hero", bubbles=False) + HUSH_JS  # no bubbles on home (Ani, 30 Nov)
+            + COVER_FX_JS + pages.band_fx_call("#top.ss-hero", bubbles=False, shafts=False) + HUSH_JS  # no bubbles on home (Ani, 30 Nov)
             + pages.SEASCAPE_JS + pages.ROCKET_JS),  # the three views' tabs; the rocket lands (Ani, 30 Nov)
     ))
 

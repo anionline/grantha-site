@@ -618,6 +618,7 @@ function initCover(fig, GEO, SANDMASK) {
   var shafts = [];
   for (var i = 0; i < 9; i++) shafts.push({ a: -0.62 + i * 0.15 + (Math.random() - 0.5) * 0.06, w: 0.018 + Math.random() * 0.03, sp: 0.12 + Math.random() * 0.2, ph: Math.random() * 6.28, k: 0.5 + Math.random() * 0.5 });
   function drawShafts(t) {
+    if (G.shafts === false) return;  /* no rays on the home hero (Ani, 5 Dec) */
     var lt = G.light || [0.46, -0.55], sx = lt[0] * Wc, sy = lt[1] * Hc, L = Hc * 1.9;
     ctx.save(); ctx.globalCompositeOperation = 'screen';
     try { ctx.filter = 'blur(' + Math.round(10 * dpr) + 'px)'; } catch (e) {}
@@ -859,7 +860,7 @@ function initCover(fig, GEO, SANDMASK) {
   } else { mask.addEventListener('load', function () { frame(t0 + 3000); }); if (rImg) rImg.addEventListener('load', function () { frame(performance.now()); }); }
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (still && !raf) frame(performance.now()); }, 150); });
 }
-initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": [0.86, 1.04, 0.22], "floor": 1.0, "light": [0.8, -0.45], "bubbles": false}, "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=");
+initCover(document.querySelector("#top.ss-hero"), {"pearl": [0, 0, 0], "shell": [0.86, 1.04, 0.22], "floor": 1.0, "light": [0.8, -0.45], "bubbles": false, "shafts": false}, "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=");
 /* Hero headline on the sea floor: sand settles over it and the pointer blows it off (from the "SeaSand is coming soon" home, 12 Nov). Verbatim. */
 (function () {
   var h = document.querySelector('#stealth .hush');
