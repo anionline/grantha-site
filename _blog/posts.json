@@ -39,7 +39,8 @@
     "image": "og-v1.jpg",
     "published": true,
     "cover": "cover-v1.jpg",
-    "cover_alt": "Seen from under the sea: a booster descends on its flame, touches down on a floating pad and stays there."
+    "cover_alt": "Seen from under the sea: a booster descends on its flame, touches down on a floating pad and stays there.",
+    "cover_full": true
   },
   {
     "slug": "why-seasand",

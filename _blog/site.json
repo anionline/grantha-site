@@ -5,10 +5,10 @@
   "contact": "info@seasand.ai",
   "nav": [
     {
-      "label": "How it works",
-      "home": "#how",
-      "href": "/#how",
-      "section": "how"
+      "label": "Use Cases",
+      "home": "/use-cases/",
+      "href": "/use-cases/",
+      "section": "use-cases"
     },
     {
       "label": "Ship’s Log",

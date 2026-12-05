@@ -97,6 +97,7 @@ function initCover(fig, GEO, SANDMASK) {
       var x = (b.x + Math.sin(t * 2.2 + b.ph) * b.wob) * Wc, y = b.y * Hc, r = b.r * Wc;
       var fade = Math.min(1, b.age * 2) * Math.min(1, b.y / 0.15);
       if (b.y < -0.05) return false;
+      if (G.rocket && G.rocket.surface && b.y < G.rocket.surface) return false;  /* no bubbles in the air above the sea (Ani, 5 Dec) */
       var g = ctx.createRadialGradient(x, y, r * 0.2, x, y, r);
       g.addColorStop(0, 'rgba(255,255,255,0.02)'); g.addColorStop(0.75, 'rgba(225,238,255,' + (0.16 * fade) + ')'); g.addColorStop(1, 'rgba(255,255,255,' + (0.55 * fade) + ')');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fill();
@@ -113,6 +114,7 @@ function initCover(fig, GEO, SANDMASK) {
     ctx.save(); ctx.globalCompositeOperation = 'screen';
     motes.forEach(function (m) {
       var x = ((m.x + t * 0.004 * m.sp) % 1) * Wc, y = (m.y + Math.sin(t * m.sp + m.ph) * 0.01) * Hc;
+      if (G.rocket && G.rocket.surface && y < G.rocket.surface * Hc) return;  /* nothing floating in the air (Ani, 5 Dec) */
       var a = 0.25 + 0.35 * (0.5 + 0.5 * Math.sin(t * 1.7 * m.sp + m.ph));
       ctx.fillStyle = 'rgba(255,244,220,' + a.toFixed(3) + ')'; ctx.beginPath(); ctx.arc(x, y, m.r * dpr, 0, 6.2832); ctx.fill();
     });

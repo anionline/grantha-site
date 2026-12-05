@@ -243,6 +243,10 @@ def post_parts(i):
                 f'<img src="/blog/{p["slug"]}/{p["cover"]}" alt="{e(p.get("cover_alt", ""))}" width="1600" height="840">'
                 '<canvas class="fx" aria-hidden="true"></canvas><canvas class="water cover-water" aria-hidden="true"></canvas></figure>')
         band, extra_js = " sea-cover", f"<script>\n{COVER_FX_JS}{read('fx', p['slug'] + '.js')}</script>"
+    if p.get("cover") and p.get("cover_full"):
+        # Original cover, full width, no shimmering sea around it (Ani, 5 Dec 2026); eyebrow over it at the standard spot.
+        hero = hero.replace('<p class="where">', '<p class="where hero-over-where">', 1).replace('<figure class="cover"', '<figure class="cover cover-full"', 1)
+        band = " hero-full"
     if p.get("hero_html"):
         # Full-width hero written by hand in _blog/heroes/ (Ani, 5 Dec 2026): surf on the sand, the rocket landing.
         hero, band, extra_js = '<p class="where hero-full-where">Ship’s Log</p>\n      ' + read("heroes", p["hero_html"]), " hero-full", "<!-- hero script below -->" + HERO_JS
@@ -477,7 +481,7 @@ def build_feed():
 
 
 def build_sitemap():
-    urls = [f"{BASE}/"] + ([f"{BASE}/how-it-works/"] if pages.story.HOW_PAGE.get("body") else []) + [f"{BASE}/blog/", f"{BASE}/sea-suite/", f"{BASE}/hiring/"] + [url_of(p) for p in posts]
+    urls = [f"{BASE}/"] + ([f"{BASE}/how-it-works/"] if pages.story.HOW_PAGE.get("body") else []) + [f"{BASE}/use-cases/", f"{BASE}/blog/", f"{BASE}/sea-suite/", f"{BASE}/hiring/"] + [url_of(p) for p in posts]
     body = "".join(f"\n  <url><loc>{u}</loc></url>" for u in urls)
     write("sitemap.xml", f'<?xml version="1.0" encoding="utf-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{body}\n</urlset>\n')
 
