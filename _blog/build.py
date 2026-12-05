@@ -245,7 +245,7 @@ def post_parts(i):
         band, extra_js = " sea-cover", f"<script>\n{COVER_FX_JS}{read('fx', p['slug'] + '.js')}</script>"
     if p.get("hero_html"):
         # Full-width hero written by hand in _blog/heroes/ (Ani, 5 Dec 2026): surf on the sand, the rocket landing.
-        hero, band, extra_js = read("heroes", p["hero_html"]), " hero-full", "<!-- hero script below -->" + HERO_JS
+        hero, band, extra_js = '<p class="where hero-full-where">Ship’s Log</p>\n      ' + read("heroes", p["hero_html"]), " hero-full", "<!-- hero script below -->" + HERO_JS
     elif p.get("hero"):
         # Full-width sand hero, title written in the sand (Ani, 5 Dec 2026): no sea band, no feathering.
         hero = (f'<figure class="hero-full-img"><img src="/blog/{p["slug"]}/{p["hero"]}" alt="{e(p.get("cover_alt", ""))}" '

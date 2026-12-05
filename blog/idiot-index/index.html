@@ -235,12 +235,15 @@ html { scroll-padding-top: 136px; }
   background: linear-gradient(to bottom, rgba(138,112,76,0) 0%, rgba(138,112,76,.85) 55%, #9a7d52 100%); }
 
 /* ---------- Full-width sand hero (idiot-index, Ani 5 Dec 2026) ---------- */
-.sea.hero-full { padding: 0; background: #a88b62; }
+.sea.hero-full { padding: 0; background: #264f86; }
 .sea.hero-full > .water { display: none; }
 .sea.hero-full > .wrap { max-width: none; padding: 0; }
 .sea.hero-full .hero.hero-sub { padding: 0; gap: 0; }
 .hero .hero-full-img, .hero-full-img { margin: 0; width: 100%; max-width: none; }
 .hero-full-img img { display: block; width: 100%; height: auto; }
+.hero-full .hero-full-where { padding: 28px max(16px, env(safe-area-inset-left, 0px)) 18px; margin: 0; }
+@media (min-width: 760px) { .hero-full .hero-full-where { padding: 40px 48px 22px; } }
+@media (min-width: 1296px) { .hero-full .hero-full-where { padding-left: calc((100vw - 1200px) / 2 + 48px); } }
 </style>
 </head>
 <body>
@@ -268,6 +271,7 @@ html { scroll-padding-top: 136px; }
   <canvas class="water" aria-hidden="true"></canvas>
   <div class="wrap">
     <div class="hero hero-sub">
+      <p class="where hero-full-where">Ship’s Log</p>
       <figure class="hero-full-img hero-surf" style="position:relative">
 <img src="/blog/idiot-index/hero-v1.jpg" alt="The title, The idiot-index, from rockets to AI answers, written in wet sand beside a graph drawn with a finger. The rockets line falls from high cost to low over time. The AI line stays flat at the top. Between them, scribbled in the sand: Why?" width="2400" height="945" style="display:block;width:100%;height:auto">
 <svg class="surf" viewBox="0 0 2400 140" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;left:0;top:0;width:100%;height:14.8%;pointer-events:none">
