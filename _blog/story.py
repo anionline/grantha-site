@@ -364,7 +364,7 @@ def knowledge_04(sec):
 
 
 AUDIENCES = [
-    ("CIOs and chief data officers",
+    ("CIOs, CTOs, VPs of Engineering and CAIOs",
      "Your AI rereads your company on every question, and you pay for it every time. Give your people and your AI one "
      "context they share, kept under your key, with answers an auditor can trace to their sources."),
     ("AI platform teams",

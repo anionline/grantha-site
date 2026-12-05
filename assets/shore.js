@@ -14,7 +14,7 @@
   /* the band around each shoreline where the cursor stirs it */
   function band(i, r) {
     if (shores[i].tagName.toLowerCase() === 'svg') return [r.top + r.height * 0.1, r.bottom - r.height * 0.1];
-    return [r.bottom - 26, r.bottom + 14];
+    return shores[i].querySelector(".shore-wave") ? [r.bottom - 58, r.bottom - 4] : [r.bottom - 26, r.bottom + 14];  /* curved shore at the band foot (Ani, 5 Dec) */
   }
   var cv = document.createElement('canvas');
   cv.setAttribute('aria-hidden', 'true');

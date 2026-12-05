@@ -189,6 +189,7 @@ def page(*, title, canonical, description, hero, main, og=None, current="blog", 
       {hero}
     </div>
   </div>
+  <div class="shore-wave" aria-hidden="true"></div>
 </div>
 
 <main class="part">

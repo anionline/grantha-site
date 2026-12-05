@@ -224,3 +224,15 @@ html { scroll-padding-top: 136px; }
 /* Original cover at full width, no feathering, no water over or around it (Ani, 5 Dec 2026) */
 .hero-full .cover.cover-full { width: 100%; max-width: none; -webkit-mask-image: none; mask-image: none; border-radius: 0; }
 .hero-full .cover.cover-full .cover-water { display: none; }
+
+/* ---------- Curved sea/sand shorelines on every page, like the home page (Ani, 5 Dec 2026) ---------- */
+.shore-wave { position: absolute; left: 0; right: 0; bottom: -1px; height: 64px; z-index: 3; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C120 31 240 26 360 26 S600 31 720 40 S960 54 1080 54 S1320 49 1440 40 L1440 80 L0 80 Z' fill='%23f3ebdd'/%3E%3Cpath d='M0 40 C120 31 240 26 360 26 S600 31 720 40 S960 54 1080 54 S1320 49 1440 40' fill='none' stroke='%23fff7e0' stroke-opacity='.6' stroke-width='2.5'/%3E%3C/svg%3E") repeat-x 0 0 / 1440px 64px; animation: shore-wave 30s linear infinite; }
+@keyframes shore-wave { to { background-position: -1440px 0; } }
+.sea.sea-sub:not(.hero-full):not(.sea-cover) { padding-bottom: 48px; }
+.statement { position: relative; padding-bottom: calc(clamp(48px, 7vw, 96px) + 40px); }
+.statement::before, .statement::after { content: ""; position: absolute; left: 0; right: 0; height: 64px; pointer-events: none;
+  background-repeat: repeat-x; background-size: 1440px 64px; animation: shore-wave 34s linear infinite; }
+.statement::before { top: -63px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C120 31 240 26 360 26 S600 31 720 40 S960 54 1080 54 S1320 49 1440 40 L1440 80 L0 80 Z' fill='%23c9a46c'/%3E%3Cpath d='M0 40 C120 31 240 26 360 26 S600 31 720 40 S960 54 1080 54 S1320 49 1440 40' fill='none' stroke='%23fff7e0' stroke-opacity='.6' stroke-width='2.5'/%3E%3C/svg%3E"); }
+.statement::after { bottom: -1px; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 40 C120 31 240 26 360 26 S600 31 720 40 S960 54 1080 54 S1320 49 1440 40 L1440 80 L0 80 Z' fill='%23f3ebdd'/%3E%3Cpath d='M0 40 C120 31 240 26 360 26 S600 31 720 40 S960 54 1080 54 S1320 49 1440 40' fill='none' stroke='%23fff7e0' stroke-opacity='.6' stroke-width='2.5'/%3E%3C/svg%3E"); animation-direction: reverse; }
+@media (prefers-reduced-motion: reduce) { .shore-wave, .statement::before, .statement::after { animation: none; } }
