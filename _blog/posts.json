@@ -10,7 +10,10 @@
     "image": "og-v2.jpg",
     "cover": "cover-v3.jpg",
     "published": true,
-    "cover_alt": "A graph drawn with a finger in wet sand. The rockets line falls from high cost to low over time. The AI line stays flat at the top. Between them, scribbled in the sand: Why?"
+    "cover_alt": "The title, The idiot-index, from rockets to AI answers, written in wet sand beside a graph drawn with a finger. The rockets line falls from high cost to low over time. The AI line stays flat at the top. Between them, scribbled in the sand: Why?",
+    "hero": "hero-v1.jpg",
+    "hero_w": 2400,
+    "hero_h": 945
   },
   {
     "slug": "new-ideas-new-names",

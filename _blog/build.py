@@ -234,6 +234,11 @@ def post_parts(i):
                 f'<img src="/blog/{p["slug"]}/{p["cover"]}" alt="{e(p.get("cover_alt", ""))}" width="1600" height="840">'
                 '<canvas class="fx" aria-hidden="true"></canvas><canvas class="water cover-water" aria-hidden="true"></canvas></figure>')
         band, extra_js = " sea-cover", f"<script>\n{COVER_FX_JS}{read('fx', p['slug'] + '.js')}</script>"
+    if p.get("hero"):
+        # Full-width sand hero, title written in the sand (Ani, 5 Dec 2026): no sea band, no feathering.
+        hero = (f'<figure class="hero-full-img"><img src="/blog/{p["slug"]}/{p["hero"]}" alt="{e(p.get("cover_alt", ""))}" '
+                f'width="{p.get("hero_w", 2400)}" height="{p.get("hero_h", 945)}"></figure>')
+        band, extra_js = " hero-full", "<!-- no cover fx on a full sand hero -->"
     head = (f'<header class="post-head">\n        <p class="date"><time datetime="{p["date"]}">{fmt(p["date"])}</time></p>\n'
             f'        <h1>{e(p["title"])}</h1>\n        <p class="dek"><strong>{e(p["dek"])}</strong>'
             + (f' {e(p["dek1b"])}' if p.get("dek1b") else '') + '</p>')
