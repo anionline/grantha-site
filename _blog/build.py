@@ -241,7 +241,7 @@ def post_parts(i):
     if p.get("cover"):
         # Post with a cover: the painting sits in the top band, feathered into the moving water (Designer v1126_1).
         hero = (f'<p class="where">Ship’s Log</p>\n      <figure class="cover" data-dir="a">'
-                f'<img src="/blog/{p["slug"]}/{p["cover"]}" alt="{e(p.get("cover_alt", ""))}" width="1600" height="840">'
+                f'<img src="/blog/{p["slug"]}/{p["cover"]}" alt="{e(p.get("cover_alt", ""))}" width="1600" height="840" fetchpriority="high" decoding="async">'
                 '<canvas class="fx" aria-hidden="true"></canvas><canvas class="water cover-water" aria-hidden="true"></canvas></figure>')
         band, extra_js = " sea-cover", f"<script>\n{COVER_FX_JS}{read('fx', p['slug'] + '.js')}</script>"
     if p.get("cover") and p.get("cover_full"):
@@ -253,8 +253,13 @@ def post_parts(i):
         hero, band, extra_js = '<p class="where hero-full-where">Ship’s Log</p>\n      ' + read("heroes", p["hero_html"]), " hero-full", "<!-- hero script below -->" + HERO_JS
     elif p.get("hero"):
         # Full-width sand hero, title written in the sand (Ani, 5 Dec 2026): no sea band, no feathering.
-        hero = (f'<p class="where hero-over-where">Ship’s Log</p>\n      <figure class="hero-full-img"><img src="/blog/{p["slug"]}/{p["hero"]}" alt="{e(p.get("cover_alt", ""))}" '
-                f'width="{p.get("hero_w", 2400)}" height="{p.get("hero_h", 945)}"></figure>')
+        stem = p["hero"].rsplit(".", 1)[0]
+        widths = [w for w in (1200, 1800, 2400) if os.path.exists(os.path.join(ROOT, "blog", p["slug"], f"{stem}-{w}.webp"))]
+        # Lighter, sized-to-screen copies so the hero paints fast (Ani, 5 Dec: "blog hero is loading slowly")
+        srcset = (f' srcset="' + ", ".join(f'/blog/{p["slug"]}/{stem}-{w}.webp {w}w' for w in widths) + '" sizes="100vw"') if widths else ""
+        img_src = f'/blog/{p["slug"]}/{stem}-{widths[0]}.webp' if widths else f'/blog/{p["slug"]}/{p["hero"]}'
+        hero = (f'<p class="where hero-over-where">Ship’s Log</p>\n      <figure class="hero-full-img"><img src="{img_src}"{srcset} alt="{e(p.get("cover_alt", ""))}" '
+                f'width="{p.get("hero_w", 2400)}" height="{p.get("hero_h", 945)}" fetchpriority="high" decoding="async"></figure>')
         band, extra_js = " hero-full", "<!-- no cover fx on a full sand hero -->"
     head = (f'<header class="post-head">\n        <p class="date"><time datetime="{p["date"]}">{fmt(p["date"])}</time></p>\n'
             f'        <h1>{e(p["title"])}</h1>\n        <p class="dek"><strong>{e(p["dek"])}</strong>'
