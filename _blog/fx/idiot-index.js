@@ -1,1 +1,1 @@
-/* idiot-index: static cover, no moving light yet (Designer to add) */
+/* idiot-index: static cover (graph drawn in wet sand), no moving light */

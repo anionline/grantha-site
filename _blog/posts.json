@@ -1,16 +1,16 @@
 [
   {
     "slug": "idiot-index",
-    "title": "What would an idiot-index for AI look like?",
-    "date": "2026-12-01",
+    "title": "The idiot-index, from rockets to AI answers",
+    "date": "2026-12-05",
     "author": "Ani Chaudhuri",
     "role": "Founder",
     "dek": "Every answer your AI gives you has a price. Almost nobody knows what it should cost.",
     "description": "Every answer your AI gives you has a price. Almost nobody knows what it should cost.",
-    "image": "og.jpg",
-    "cover": "cover.jpg",
-    "published": false,
-    "cover_alt": "A tall stack of forty pages beside one highlighted paragraph. AI read forty pages. One was needed."
+    "image": "og-v2.jpg",
+    "cover": "cover-v2.jpg",
+    "published": true,
+    "cover_alt": "A graph drawn with a finger in wet sand at the water's edge. The rockets line falls from high cost to low over time. The AI line stays flat at the top. Between them, scribbled in the sand: Why?"
   },
   {
     "slug": "new-ideas-new-names",

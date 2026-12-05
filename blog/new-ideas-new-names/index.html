@@ -272,6 +272,7 @@ html { scroll-padding-top: 136px; }
       <nav class="postnav" aria-label="Ship’s Log posts">
         <p class="kicker">Posts</p>
         <ul>
+          <li><a href="/blog/idiot-index/"><span class="date"><time datetime="2026-12-05">Dec 5, 2026</time></span><span class="t">The idiot-index, from rockets to AI answers</span></a></li>
           <li><a href="/blog/new-ideas-new-names/" aria-current="page"><span class="date"><time datetime="2026-11-25">Nov 25, 2026</time></span><span class="t">New ideas, new names, old references</span></a></li>
           <li><a href="/blog/ais-spacex-moment/"><span class="date"><time datetime="2026-11-15">Nov 15, 2026</time></span><span class="t">AI&#x27;s SpaceX moment</span></a></li>
           <li><a href="/blog/why-seasand/"><span class="date"><time datetime="2026-11-12">Nov 12, 2026</time></span><span class="t">Why SeaSand Exists</span></a></li>
@@ -337,7 +338,7 @@ html { scroll-padding-top: 136px; }
         </div>
         <nav class="pn" aria-label="Older and newer posts">
           <a href="/blog/ais-spacex-moment/"><span class="k">&#8592; Older</span><span class="t">AI&#x27;s SpaceX moment</span></a>
-          <span class="none newer">This is the newest post.</span>
+          <a class="newer" href="/blog/idiot-index/"><span class="k">Newer &#8594;</span><span class="t">The idiot-index, from rockets to AI answers</span></a>
         </nav>
       </div>
     </div>
@@ -439,6 +440,7 @@ function initCover(fig, GEO, SANDMASK) {
   var shafts = [];
   for (var i = 0; i < 9; i++) shafts.push({ a: -0.62 + i * 0.15 + (Math.random() - 0.5) * 0.06, w: 0.018 + Math.random() * 0.03, sp: 0.12 + Math.random() * 0.2, ph: Math.random() * 6.28, k: 0.5 + Math.random() * 0.5 });
   function drawShafts(t) {
+    if (G.shafts === false) return;  /* no rays on the home hero (Ani, 5 Dec) */
     var lt = G.light || [0.46, -0.55], sx = lt[0] * Wc, sy = lt[1] * Hc, L = Hc * 1.9;
     ctx.save(); ctx.globalCompositeOperation = 'screen';
     try { ctx.filter = 'blur(' + Math.round(10 * dpr) + 'px)'; } catch (e) {}
