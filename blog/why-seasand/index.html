@@ -241,9 +241,10 @@ html { scroll-padding-top: 136px; }
 .sea.hero-full .hero.hero-sub { padding: 0; gap: 0; }
 .hero .hero-full-img, .hero-full-img { margin: 0; width: 100%; max-width: none; }
 .hero-full-img img { display: block; width: 100%; height: auto; }
-.hero-full .hero-full-where { padding: 28px max(16px, env(safe-area-inset-left, 0px)) 18px; margin: 0; }
-@media (min-width: 760px) { .hero-full .hero-full-where { padding: 40px 48px 22px; } }
-@media (min-width: 1296px) { .hero-full .hero-full-where { padding-left: calc((100vw - 1200px) / 2 + 48px); } }
+/* eyebrow sits on the full hero at the same spot as on every other post (Ani, 5 Dec) */
+.sea.hero-full .hero.hero-sub { position: relative; }
+.hero-full .hero-over-where { position: absolute; z-index: 2; top: 64px; left: max(24px, calc((100% - 1104px) / 2)); margin: 0; color: #fff; text-shadow: 0 1px 6px rgba(10,25,45,.55); }
+.hero-full .hero-over-where::before { background: #fff; }
 </style>
 </head>
 <body>

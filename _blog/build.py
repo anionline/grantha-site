@@ -248,7 +248,7 @@ def post_parts(i):
         hero, band, extra_js = '<p class="where hero-full-where">Ship’s Log</p>\n      ' + read("heroes", p["hero_html"]), " hero-full", "<!-- hero script below -->" + HERO_JS
     elif p.get("hero"):
         # Full-width sand hero, title written in the sand (Ani, 5 Dec 2026): no sea band, no feathering.
-        hero = (f'<figure class="hero-full-img"><img src="/blog/{p["slug"]}/{p["hero"]}" alt="{e(p.get("cover_alt", ""))}" '
+        hero = (f'<p class="where hero-over-where">Ship’s Log</p>\n      <figure class="hero-full-img"><img src="/blog/{p["slug"]}/{p["hero"]}" alt="{e(p.get("cover_alt", ""))}" '
                 f'width="{p.get("hero_w", 2400)}" height="{p.get("hero_h", 945)}"></figure>')
         band, extra_js = " hero-full", "<!-- no cover fx on a full sand hero -->"
     head = (f'<header class="post-head">\n        <p class="date"><time datetime="{p["date"]}">{fmt(p["date"])}</time></p>\n'
