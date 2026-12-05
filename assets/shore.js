@@ -39,7 +39,7 @@
     if (!raf) raf = requestAnimationFrame(tick);
   }
   function bubble(cx, cy) {                    /* one or two very small bubbles rising through the water */
-    var n = Math.random() < 0.7 ? 1 : 2, sy = scrollY;
+    var n = Math.random() < 0.7 ? 2 : 4, sy = scrollY;  /* bubbles doubled (Ani, 5 Dec) */
     for (var k = 0; k < n; k++) {
       grains.push({ b: 1, x: cx + (Math.random() - 0.5) * 16, y: cy + Math.random() * 30 + sy, vx: 0,
         vy: -0.18 - Math.random() * 0.17, life: 0, max: 60 + Math.random() * 50,
