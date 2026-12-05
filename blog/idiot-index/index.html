@@ -261,7 +261,7 @@ html { scroll-padding-top: 136px; }
   <div class="wrap">
     <div class="hero hero-sub">
       <p class="where">Ship’s Log</p>
-      <figure class="cover" data-dir="a"><img src="/blog/idiot-index/cover-v2.jpg" alt="A graph drawn with a finger in wet sand at the water&#x27;s edge. The rockets line falls from high cost to low over time. The AI line stays flat at the top. Between them, scribbled in the sand: Why?" width="1600" height="840"><canvas class="fx" aria-hidden="true"></canvas><canvas class="water cover-water" aria-hidden="true"></canvas></figure>
+      <figure class="cover" data-dir="a"><img src="/blog/idiot-index/cover-v3.jpg" alt="A graph drawn with a finger in wet sand. The rockets line falls from high cost to low over time. The AI line stays flat at the top. Between them, scribbled in the sand: Why?" width="1600" height="840"><canvas class="fx" aria-hidden="true"></canvas><canvas class="water cover-water" aria-hidden="true"></canvas></figure>
     </div>
   </div>
 </div>
@@ -721,7 +721,13 @@ function initCover(fig, GEO, SANDMASK) {
   } else { mask.addEventListener('load', function () { frame(t0 + 3000); }); if (rImg) rImg.addEventListener('load', function () { frame(performance.now()); }); }
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (still && !raf) frame(performance.now()); }, 150); });
 }
-/* idiot-index: static cover (graph drawn in wet sand), no moving light */
+/* idiot-index: static cover (graph drawn in wet sand). No water over or around it (Ani, 5 Dec): no feathered mask, no water overlay. */
+(function () {
+  var f = document.querySelector(".cover");
+  if (!f) return;
+  f.style.webkitMaskImage = "none"; f.style.maskImage = "none"; f.style.borderRadius = "6px";
+  var w = f.querySelector(".cover-water"); if (w) w.style.display = "none";
+})();
 </script>
 <script src="/assets/shore.js" defer></script>
 </body>
