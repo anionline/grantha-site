@@ -110,6 +110,12 @@ def home(design_dir):
     if n != 1:
         sys.exit("home: reader icon not found")
     body = body.replace('href="#how"', 'href="/#how"').replace('href="#top"', 'href="/"')
+    # 9 Dec (Ani): no "See how it works" link in the hero.
+    hero_link = ('<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">\n'
+                 '<a href="/#how" style="color: #fbf8f2; font-size: 16px; padding: 14px 4px">See how it works →</a>\n</div>\n')
+    if body.count(hero_link) != 1:
+        sys.exit("home: hero link not found once")
+    body = body.replace(hero_link, "")
     body = rocket_lands(body)
     body = promise_second(body)
     body, css = views_inline(body, css, design_dir)
