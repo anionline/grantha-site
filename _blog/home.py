@@ -199,4 +199,18 @@ def build(css_v=None):
     html = base[:i] + new_main + base[j:]
     if css_v:
         html = re.sub(r'(/assets/site\.css\?v=)\w+', r'\g<1>' + css_v, html, count=1)
+    return check(html)
+
+
+MUST_HAVE = ["Don’t keep paying for your AI to r", 'id="promise"', 'id="context"', 'id="how"', 'id="try"', "Lower AI cost"]
+MUST_NOT = ["See how it works", "AI reads the context first", "Fewer, better documents", "see the context their AI uses", "Build on everything"]
+
+
+def check(html):
+    """Stop the build if the home page has drifted back toward the stale generator's version (the 8 Dec regression)."""
+    problems = [f"missing: {t}" for t in MUST_HAVE if t not in html] + [f"should not be on home: {t}" for t in MUST_NOT if t in html]
+    if len(re.findall(r'class="ss-sea-band"', html)) != 3:
+        problems.append("expected 3 sea bands below the hero")
+    if problems:
+        raise SystemExit("home page check failed:\n  " + "\n  ".join(problems))
     return html

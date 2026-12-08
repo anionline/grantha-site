@@ -98,33 +98,9 @@ HOME_CSS = [""]
 
 
 def home(design_dir):
-    body, css = body_of(os.path.join(design_dir, "Home-Merged.dc.html"))
-    body = hero_band(body, hush=True)
-    # The question lies on the sea floor and comes clear under the pointer, as "SeaSand is coming soon" did.
-    q = "Do your people and your AI know the same things about your company’s work?"  # Ani, 29 Nov 11:44 pm
-    h1 = re.search(r'(<h1 style="[^"]*")>' + re.escape(q) + r'</h1>', body)
-    body = body.replace(h1.group(0), f'{h1.group(1)} id="stealth" aria-label="{q}"><span class="hush" aria-hidden="true">{q}</span></h1>')
-    # The answer line stays empty: Ani, 29 Nov, "remove, leave the space"; the promise lives in the close.
-    body = people(body, "h")
-    body, n = OLD_PERSON.subn(NEW_PERSON, body)
-    if n != 1:
-        sys.exit("home: reader icon not found")
-    body = body.replace('href="#how"', 'href="/#how"').replace('href="#top"', 'href="/"')
-    # 9 Dec (Ani): no "See how it works" link in the hero.
-    hero_link = ('<div style="display: flex; flex-wrap: wrap; gap: 16px; align-items: center">\n'
-                 '<a href="/#how" style="color: #fbf8f2; font-size: 16px; padding: 14px 4px">See how it works →</a>\n</div>\n')
-    if body.count(hero_link) != 1:
-        sys.exit("home: hero link not found once")
-    body = body.replace(hero_link, "")
-    body = rocket_lands(body)
-    body = promise_second(body)
-    body, css = views_inline(body, css, design_dir)
-    body = co_context_heads(body)
-    w_in, w_out = _svg_before(body, '<section id="cost"'), _svg_after(body, '<section id="cost"')
-    body = story.reshape(body, design_dir, w_in, w_out)
-    body = flow(body, w_in, w_out)
-    HOME_CSS[:] = [css]
-    return body, css
+    """Retired 9 Dec. This generator predates the 5 Dec hand edits; running it on 8 Dec put 01-04 back on the home page.
+    The home page is built by home.py from the 5 Dec page. The old body is in git history (before this commit)."""
+    sys.exit("pages.home() is retired: it would overwrite the home page with a stale version. Use home.build().")
 
 
 # Ani, 30 Nov 8:47 am: "are there a couple of places where we can convert context to Co-context in headers?"
