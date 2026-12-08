@@ -114,7 +114,9 @@ def home(design_dir):
     body = promise_second(body)
     body, css = views_inline(body, css, design_dir)
     body = co_context_heads(body)
-    body = story.reshape(body, design_dir, _svg_before(body, '<section id="cost"'), _svg_after(body, '<section id="cost"'))
+    w_in, w_out = _svg_before(body, '<section id="cost"'), _svg_after(body, '<section id="cost"')
+    body = story.reshape(body, design_dir, w_in, w_out)
+    body = flow(body, w_in, w_out)
     HOME_CSS[:] = [css]
     return body, css
 
@@ -209,18 +211,113 @@ def promise_second(body):
              '<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #6e5729">THE PROMISE · ONE CONTEXT</span>' + close[ctx:])
     o = close.index(">", close.index('<section id="promise"')) + 1
     close = close[:o] + "\n" + story.cost_promise_row() + close[o:]
+    # 9 Dec (Ani): "Don't keep paying" and "Let your people" were both sand. The two promise rows are now two bands
+    # (cost sand, one context sea) and pages.flow alternates every band below them; the order of the page is unchanged.
+    tag_end = close.index(">", close.index('<section id="promise"')) + 1
+    open_tag = close[:tag_end]
+    split = close.index('<div class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 56px 40px 96px')
+    hair = '<div style="max-width: 1120px; margin: 0 auto; border-top: 1px solid #d8cfbf"></div>'
+    cost_part = close[:split]
+    assert hair in cost_part
+    cost_part = cost_part.replace(hair, "").replace("padding: 88px 40px 48px", "padding: 88px 40px 96px", 1) + "</section>"
+    ctx_part = (open_tag.replace('id="promise" class="ss-promise"', 'id="context" class="ss-promise"', 1)
+                + "\n" + close[split:].replace("padding: 56px 40px 96px", "padding: 88px 40px 96px", 1))
     body = body[:cs] + body[ce:]
     hs, he = section(body, "top")
-    body = body[:he] + "\n\n<!-- 2 · THE PROMISE (moved up and on sand, Ani 30 Nov) -->\n" + close + body[he:]
+    body = (body[:he] + "\n\n<!-- 2 · THE PROMISE, cost (moved up and on sand, Ani 30 Nov) -->\n" + cost_part
+            + "\n\n<!-- 3 · THE PROMISE, one context -->\n" + ctx_part + body[he:])
     # Why now and 03 knowledge go onto sea bands; How it works loses its hairline (sea comes before it now).
-    w0 = body.index("<!-- 2 · WHY NOW")
-    ws = body.index("<section", w0)
-    we = find_block(body, "section", ws)[1]
-    body = body[:ws] + sea_band(body[ws:we], wave_in, wave_out) + body[we:]
+    # Why now keeps its sand design; pages.flow decides the ground of every band.
     # 1 Dec: 03 knowledge is now 04 and on sand; the new 03 (people) and who-it's-for take the sea (story.py).
-    hs2, he2 = section(body, "how")
-    body = body[:hs2] + body[hs2:he2].replace("border-top: 1px solid #d8cfbf; ", "", 1) + body[he2:]
     return body
+
+
+PIECE_START = re.compile(r"\s*<(\w+)([^>]*)>")
+
+
+def pieces(body, start):
+    """The top-level elements of the page from `start` on: (tag, attrs, html). Comments are skipped."""
+    out, pos = [], start
+    while True:
+        c = re.compile(r"\s*<!--.*?-->", re.S).match(body, pos)
+        if c:
+            pos = c.end()
+            continue
+        m = PIECE_START.match(body, pos)
+        if not m:
+            return out, pos
+        st = m.start() + len(m.group(0)) - len(m.group(0).lstrip())
+        e = find_block(body, m.group(1), st)[1]
+        out.append((m.group(1), m.group(2), body[st:e]))
+        pos = e
+
+
+SEA_DIV = '<div class="ss-sea-band" style="background: #264f86; color: #fbf8f2; overflow: hidden">'
+
+
+def _bare(tag, attrs, html):
+    """A band's section, without the wave dividers and sea wrappers an earlier step put around it."""
+    if tag == "div" and "ss-sea-band" in attrs:
+        inner = html[html.index(">") + 1:html.rindex("</div>")].strip()
+        while inner.rstrip().endswith("</svg>") and "ss-wave" in inner[inner.rindex("<svg"):]:
+            inner = inner[:inner.rindex("<svg")].rstrip()
+        return inner
+    return html
+
+
+def flow(body, wave_in, wave_out):
+    """Sea and sand alternate, band after band, in the order of the page (Ani, 9 Dec: "don't cut corners when there's a standard").
+    After the hero and the cost promise: one context sea · why now sand · how it works sea · 01 sand · 02 sea · 03 sand ·
+    04 sea · who it's for sand. Each band is built for its ground (story.py); the wave dividers are the ones the design used,
+    so the sand and bubbles under the pointer (shore.js) work on every shoreline."""
+    start = body.index('<section id="context"')
+    items, end = pieces(body, start)
+    items = [(t, a, h) for t, a, h in items if t != "svg"]
+    secs = [_bare(t, a, h) for t, a, h in items]
+    ids = [re.search(r'id="([^"]*)"', x).group(1) if 'id="' in x[:200] else "why" for x in secs]
+    if ids != ["context", "why", "how", "cost", "answers", "people", "knowledge", "who"]:
+        sys.exit(f"flow: unexpected bands {ids}")
+    sea = [True, False, True, False, True, False, True, False]
+    conv = {
+        "context": lambda x: _context_on_sea(x),
+        "how": lambda x: story.how_on_sea(x.replace("border-top: 1px solid #d8cfbf; ", "", 1)),
+        "knowledge": lambda x: _tosea(x),
+    }
+    # the design's cost section carries its own sea ground; on sand it takes ink
+    secs = [x.replace('style="background: #264f86; color: #fbf8f2; overflow: hidden"', 'style="color: #151821; overflow: hidden"', 1)
+            if i == "cost" else x for i, x in zip(ids, secs)]
+    out = []
+    for n, (sid, x, is_sea) in enumerate(zip(ids, secs, sea)):
+        if is_sea and sid in conv:
+            x = conv[sid](x)
+        if not is_sea:
+            # a sand band after a sea band has no hairline above it: the shoreline is its edge
+            head = x[:x.index(">") + 1]
+            x = head.replace("border-top: 1px solid #d8cfbf; ", "", 1) + x[len(head):]
+        if is_sea:
+            last = n == len(secs) - 1
+            out.append(wave_in + "\n" + SEA_DIV + "\n" + x + ("" if last else "\n" + wave_out) + "\n</div>")
+        else:
+            out.append(x)
+    return body[:start] + "\n\n".join(out) + body[end:]
+
+
+def _tosea(t):
+    t = t.replace("border-top: 1px solid #d8cfbf; ", "")
+    for a, b in TO_SEA:
+        t = t.replace(a, b)
+    return t
+
+
+def _context_on_sea(x):
+    """The one-context row on a sea band: text takes the sea tokens; the figure (a light card over a dark graph) is kept as drawn."""
+    f0 = x.index("<figure")
+    f1 = x.index("</figure>", f0) + len("</figure>")
+    fig = x[f0:f1].replace('<g font-family="Inter Tight, Inter, sans-serif" font-size="13" fill="#5c5a52">',
+                           '<g font-family="Inter Tight, Inter, sans-serif" font-size="13" fill="#dbe4ef">')
+    x = _tosea(x[:f0]) + fig + _tosea(x[f1:])
+    x = x.replace("background: #f3ebdd; color: #fbf8f2;", "background: transparent; color: #fbf8f2;", 1)
+    return x
 
 
 def views_inline(body, css, design_dir):

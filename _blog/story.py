@@ -20,6 +20,13 @@ from dc_render import find_block
 SEA_TXT, SEA_SUB, GOLD, SEA_LINE, SEA_NOTE = "#fbf8f2", "#dbe4ef", "#c9a46c", "#4a6c9c", "#a8bcd8"
 INK, SAND_SUB, SAND_GOLD, SAND_LINE, BLUE = "#151821", "#5c5a52", "#6e5729", "#d8cfbf", "#264f86"
 MONO = "font-family: 'IBM Plex Mono', monospace"
+
+
+def ground(sea):
+    """The brand tokens for text on a sea band or on sand (brand book: foam and paper on sea, ink on sand)."""
+    if sea:
+        return dict(txt=SEA_TXT, sub=SEA_SUB, acc=GOLD, line=SEA_LINE, note=SEA_NOTE, good="#8fd1b0", rule=GOLD)
+    return dict(txt=INK, sub=SAND_SUB, acc=SAND_GOLD, line=SAND_LINE, note=SAND_SUB, good="#2e6b55", rule=BLUE)
 HEAD = "font-family: 'Inter Tight', sans-serif; font-weight: 500"
 
 
@@ -153,25 +160,29 @@ COST_TEXT = ("The Oyster Architecture gives every source three layers that AI re
              "only the part it needs, so every question costs a fraction of the tokens.")
 
 
-def _oyster_card():
+def _oyster_card(sea=True):
+    g = ground(sea)
+
     def row(label, text):
         return (f'<div style="display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: baseline; '
-                f'border-top: 1px solid {SEA_LINE}; padding-top: 12px"><span style="{MONO}; font-size: 12px; color: {GOLD}">{label}</span>'
-                f'<span style="font-size: 15px; line-height: 1.5; color: {SEA_TXT}">{text}</span></div>')
-    chip = (f'<span style="{MONO}; font-size: 11px; color: #8fd1b0; border: 1px solid #8fd1b0; padding: 1px 6px">CANONICAL</span>')
-    return (f'<div style="flex: 1 1 460px; min-width: 0; border: 1px solid {SEA_LINE}; padding: 26px 28px; display: flex; '
+                f'border-top: 1px solid {g["line"]}; padding-top: 12px"><span style="{MONO}; font-size: 12px; color: {g["acc"]}">{label}</span>'
+                f'<span style="font-size: 15px; line-height: 1.5; color: {g["txt"]}">{text}</span></div>')
+    chip = (f'<span style="{MONO}; font-size: 11px; color: {g["good"]}; border: 1px solid {g["good"]}; padding: 1px 6px">CANONICAL</span>')
+    return (f'<div style="flex: 1 1 460px; min-width: 0; border: 1px solid {g["line"]}; padding: 26px 28px; display: flex; '
             f'flex-direction: column; gap: 14px">'
-            f'<span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: {SEA_SUB}">OYSTER ARCHITECTURE · ONE SOURCE</span>'
-            f'<span style="{MONO}; font-size: 16px; color: {SEA_TXT}">Wire Transfer Policy v4</span>'
+            f'<span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: {g["sub"]}">OYSTER ARCHITECTURE · ONE SOURCE</span>'
+            f'<span style="{MONO}; font-size: 16px; color: {g["txt"]}">Wire Transfer Policy v4</span>'
             + row("HEADER", f"Policy · Treasury · {chip} · replaces v3")
             + row("LEDGER", "v3 → v4: who changed what, and why")
             + row("ABSTRACT", "What it says: limits, approvals, new payees")
-            + f'<span style="border-top: 1px solid {SEA_LINE}; padding-top: 12px; font-size: 14px; color: {GOLD}">'
+            + f'<span style="border-top: 1px solid {g["line"]}; padding-top: 12px; font-size: 14px; color: {g["acc"]}">'
               'The AI reads these three first, then opens §3 only.</span></div>')
 
 
-def _tokens_card(stat_block, note):
-    return (f'<div style="flex: 1 1 380px; min-width: 0; border: 1px solid {GOLD}; background: #1f4475; padding: 26px 28px; '
+def _tokens_card(stat_block, note, sea=True):
+    # On sand the card is a sea-blue panel with foam text (brand book); on a sea band it is a deeper blue so it still reads as a card.
+    bg = "#1f4475" if sea else "#264f86"
+    return (f'<div style="flex: 1 1 380px; min-width: 0; border: 1px solid {GOLD}; background: {bg}; color: {SEA_TXT}; padding: 26px 28px; '
             f'display: flex; flex-direction: column; justify-content: center; gap: 14px">'
             f'<span style="font-size: 12px; font-weight: 600; letter-spacing: 2px; color: {GOLD}">WHAT IT SAVES</span>'
             + stat_block + note + "</div>")
@@ -184,7 +195,7 @@ FLOW = [("ASKED", GOLD, "“What’s the daily limit for a new payee?” · anal
         ("REUSED", "#8fd1b0", "Starts from the kept answer")]
 
 
-def cost_oyster_first(body):
+def cost_oyster_first(body, sea=True):
     s, e = _section(body, "cost")
     sec = body[s:e]
     rule = f'<span style="display: block; width: 48px; height: 2px; background: {GOLD}"></span>\n'
@@ -208,12 +219,27 @@ def cost_oyster_first(body):
                       for k, c, t in FLOW)
             + f'<span style="font-size: 14px; color: {GOLD}; padding-top: 6px">Any kept answer can be replayed, with the sources it used.</span></div>')
     sec = sec[:a] + flow + sec[b:n0] + sec[n1:]
-    top = (_header("01 · LOWER AI COST", COST_TITLE, COST_TEXT, sea=True).replace("<h2 ", '<h2 id="cost-h" ', 1)
-           + f'\n<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">{_oyster_card()}{_tokens_card(stat, note)}</div>\n')
+    top = (_header("01 · LOWER AI COST", COST_TITLE, COST_TEXT, sea=sea).replace("<h2 ", '<h2 id="cost-h" ', 1)
+           + f'\n<div style="display: flex; flex-wrap: wrap; gap: 24px; align-items: stretch">{_oyster_card(sea)}{_tokens_card(stat, note, sea)}</div>\n')
     pad = sec.index('<div class="ss-pad"')
     first = sec.index(">", pad) + 1
     sec = sec[:first] + "\n" + top + sec[first:]
     return body[:s] + sec + body[e:]
+
+
+def how_on_sea(sec):
+    """How it works on a sea band: the header takes the sea tokens; the diagram, drawn for sand, sits on a light panel
+    (the same pattern as the people panel), so its labels keep their contrast."""
+    h0 = sec.index('<div style="display: flex; flex-direction: column; gap: 20px; max-width: 820px">')
+    h1 = find_block(sec, "div", h0)[1]
+    head = sec[h0:h1]
+    for a, b in ((f"color: {SAND_SUB}", f"color: {SEA_SUB}"), (f"color: {SAND_GOLD}", f"color: {GOLD}"),
+                 (f"background: {BLUE}", f"background: {GOLD}")):
+        head = head.replace(a, b)
+    k = sec.rindex("</section>")
+    panel = (f'<div class="ss-how-panel" style="background: #f3ebdd; color: {INK}; padding: 36px 32px 40px; display: flex; '
+             f'flex-direction: column; gap: 28px">\n' + sec[h1:k].strip() + "\n</div>\n")
+    return sec[:h0] + head + "\n" + panel + sec[k:]
 
 
 # ---------- 02 · Better answers: fewer, better documents, chosen by their state ----------
@@ -230,12 +256,15 @@ DOCS = [("Wire Transfer Policy v4", "CANONICAL", "#2e6b55", "Read, §3 only"),
         ("2022 wire limits FAQ", "DEAD", "#6e7079", "Ignored")]
 
 
-def answers_state():
+def answers_state(sea=False):
+    g = ground(sea)
+    # On a sea band the five bars are tints of foam and sand (no green or red on sea blue); the words carry the state.
+    bars = {"NEW": "#a8bcd8", "EMERGING": GOLD, "CANONICAL": SEA_TXT, "DEPRECATING": "#7f97ba", "DEAD": "#4d6d9b"}
     strip = ('<div class="ss-states" role="list" aria-label="The five states of a source, and what the AI does with each">'
              + "".join(f'<div role="listitem" style="display: flex; flex-direction: column; gap: 8px">'
-                       f'<span style="height: 6px; background: {c}"></span>'
-                       f'<span style="{MONO}; font-size: 13px; font-weight: 500; letter-spacing: 1px; color: {INK}">{n}</span>'
-                       f'<span style="font-size: 14px; line-height: 1.45; color: {SAND_SUB}">{t}</span></div>'
+                       f'<span style="height: 6px; background: {bars[n] if sea else c}"></span>'
+                       f'<span style="{MONO}; font-size: 13px; font-weight: 500; letter-spacing: 1px; color: {g["txt"]}">{n}</span>'
+                       f'<span style="font-size: 14px; line-height: 1.45; color: {g["sub"]}">{t}</span></div>'
                        for n, c, t in STATES) + "</div>")
     rows = "".join(f'<div class="ss-docrow" style="display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px 16px; align-items: center; '
                    f'border-top: 1px solid #ece4d6; padding: 12px 0"><span style="font-size: 15px; color: {INK}">{d}</span>'
@@ -255,7 +284,7 @@ def answers_state():
             + _header("02 · BETTER ANSWERS", "Fewer, better documents, chosen by their state.",
                       "Most wrong answers start with the wrong document: an old version, a copy, a draft. SeaSand knows "
                       "where every source stands, from new to dead, so your AI reads fewer documents and the right ones. "
-                      "The same question gets the same answer.", sea=False)
+                      "The same question gets the same answer.", sea=sea)
             + "\n" + strip + "\n" + panel + "\n</section>")
 
 
@@ -324,32 +353,35 @@ CC_PHONE = ('<div class="ss-cc-m" role="group" aria-label="People, AI and agents
               f'<span style="{HEAD}; font-size: 20px; line-height: 1.25">One shared context. Every read and every write makes it better.</span></div></div>')
 
 
-def _with_play(fig):
+def _with_play(fig, sea=True):
     """The pause / play control above the figure, where it can be seen (Ani, 1 Dec 2:16 pm)."""
     import pages
+    btn = pages.PLAY_BTN if sea else pages.PLAY_BTN.replace("color: #151821; background: #fbf8f2; border: 1px solid #fbf8f2",
+                                                         "color: #fbf8f2; background: #264f86; border: 1px solid #264f86")
     row = (f'<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap">'
-           f'<span style="font-size: 14px; color: {SEA_SUB}">The views turn by themselves. Pick a tab, or pause them.</span>'
-           f'{pages.PLAY_BTN}</div>')
+           f'<span style="font-size: 14px; color: {SEA_SUB if sea else SAND_SUB}">The views turn by themselves. Pick a tab, or pause them.</span>'
+           f'{btn}</div>')
     return f'<div style="display: flex; flex-direction: column; gap: 14px">{row}\n{fig}</div>'
 
 
-def people_band(fig, design_dir, wave_in, wave_out):
+def people_band(fig, design_dir, sea=False):
     diagram, who = _v2_people(design_dir)
     head = _header("03 · CONTEXT FOR YOUR PEOPLE", "Your people see the context their AI uses.",
                    "People, AI and agents work from one context, and every flow runs both ways. AI learns from how people "
                    "decide. People see what AI and agents produce, and can correct it. Agents start from what was "
-                   "already worked out.", sea=True)
+                   "already worked out.", sea=sea)
     # Ani, 1 Dec 3:10 pm: everything stays on home; the two-way diagram and who knows share one panel, one at a time (click).
-    panel = (f'<div class="ss-cc-panel ss-cc-tabs" style="background: #f3ebdd; color: {INK}; padding: 36px 32px 40px; display: flex; '
+    # On sand the panel is a raised card (brand token #eae1d0 with a hairline), so it still reads as a panel.
+    pbg = "#f3ebdd" if sea else "#eae1d0; border: 1px solid #d6cbb7"
+    panel = (f'<div class="ss-cc-panel ss-cc-tabs" style="background: {pbg}; color: {INK}; padding: 36px 32px 40px; display: flex; '
              f'flex-direction: column; gap: 28px">\n'
              '<input type="radio" name="cc" id="cc-t1" class="ss-cc-r" checked><input type="radio" name="cc" id="cc-t2" class="ss-cc-r">\n'
              f'<div class="ss-cc-bar"><span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: {SAND_GOLD}">ONE CONTEXT, BOTH WAYS</span>'
              '<div class="ss-cc-tl" role="group" aria-label="Show"><label for="cc-t1">Both ways</label><label for="cc-t2">Who knows</label></div></div>\n'
              f'<div class="ss-cc-p1">{diagram}\n{CC_PHONE}</div>\n<div class="ss-cc-p2">{who}</div>\n</div>')
     sec = ('<section id="people" class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 88px 40px 96px; '
-           'display: flex; flex-direction: column; gap: 40px">\n' + head + "\n" + _with_play(fig) + "\n" + panel + "\n</section>")
-    return (wave_in + '\n<div class="ss-sea-band" style="background: #264f86; color: #fbf8f2; overflow: hidden">\n'
-            + sec + "\n" + wave_out + "\n</div>")
+           'display: flex; flex-direction: column; gap: 40px">\n' + head + "\n" + _with_play(fig, sea) + "\n" + panel + "\n</section>")
+    return sec
 
 
 # ---------- 04 · Derived knowledge, then who it's for ----------
@@ -376,21 +408,21 @@ AUDIENCES = [
 ]
 
 
-def who_band(wave_in):
-    cols = "".join(f'<div style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid {SEA_LINE}; padding-top: 20px">'
-                   f'<h3 style="{HEAD}; font-size: 24px; line-height: 1.2; color: {SEA_TXT}">{t}</h3>'
-                   f'<p style="font-size: 16px; line-height: 1.6; color: {SEA_SUB}">{p}</p></div>' for t, p in AUDIENCES)
+def who_band(sea=False):
+    g = ground(sea)
+    cols = "".join(f'<div style="display: flex; flex-direction: column; gap: 12px; border-top: 1px solid {g["line"]}; padding-top: 20px">'
+                   f'<h3 style="{HEAD}; font-size: 24px; line-height: 1.2; color: {g["txt"]}">{t}</h3>'
+                   f'<p style="font-size: 16px; line-height: 1.6; color: {g["sub"]}">{p}</p></div>' for t, p in AUDIENCES)
     sec = ('<section id="who" class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 88px 40px 104px; '
            'display: flex; flex-direction: column; gap: 40px">\n'
            f'<div style="display: flex; flex-direction: column; gap: 20px; max-width: 820px">'
-           f'<span style="display: block; width: 48px; height: 2px; background: {GOLD}"></span>'
-           f'<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: {GOLD}">WHO IT’S FOR</span>'
+           f'<span style="display: block; width: 48px; height: 2px; background: {g["rule"]}"></span>'
+           f'<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: {g["acc"]}">WHO IT’S FOR</span>'
            f'<h2 style="{HEAD}; font-size: clamp(32px, 3.8vw, 50px); line-height: 1.1; letter-spacing: -0.5px">'
            'For the people who run AI, pay for it and work with it.</h2></div>\n'
            f'<div class="ss-who" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px">{cols}</div>\n'
            "</section>")
-    return (wave_in + '\n<div class="ss-sea-band" style="background: #264f86; color: #fbf8f2; overflow: hidden">\n'
-            + sec + "\n</div>")
+    return sec
 
 
 def reshape(body, design_dir, wave_in, wave_out):
@@ -404,14 +436,14 @@ def reshape(body, design_dir, wave_in, wave_out):
     # (2, eyebrow) "HUMANS & AI" stays together, so "AI" never sits alone on a phone line
     body = _once(body, "FOR HUMANS &amp; AI</span>", "FOR HUMANS&nbsp;&amp;&nbsp;AI</span>", "fix 2: eyebrow")
     body = how_upgrade(body)
-    body = cost_oyster_first(body)
+    body = cost_oyster_first(body, sea=False)   # 9 Dec: bands alternate; see pages.flow
     s, e = _section(body, "answers")
     ans = body[s:e]
     f0 = ans.index("<figure")
     fig = ans[f0:find_block(ans, "figure", f0)[1]]
-    body = body[:s] + answers_state() + "\n\n<!-- 03 · CONTEXT FOR YOUR PEOPLE -->\n" + people_band(fig, design_dir, wave_in, wave_out) + body[e:]
+    body = body[:s] + answers_state(sea=True) + "\n\n<!-- 03 · CONTEXT FOR YOUR PEOPLE -->\n" + people_band(fig, design_dir, sea=False) + body[e:]
     s, e = _section(body, "knowledge")
-    body = body[:s] + knowledge_04(body[s:e]) + "\n\n<!-- WHO IT'S FOR (later the use-cases page) -->\n" + who_band(wave_in) + body[e:]
+    body = body[:s] + knowledge_04(body[s:e]) + "\n\n<!-- WHO IT'S FOR (later the use-cases page) -->\n" + who_band(sea=False) + body[e:]
     return drop_replay(body)
 
 
