@@ -62,6 +62,7 @@ HUSH_JS = read("partials", "hush.js")  # the home headline under sand (from "Sea
 FONTS = ('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600'
          '&family=Noto+Sans+JP:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">')
 import pages  # noqa: E402  home, SeaScape and Hiring from the Positioning thread's boards (29 Nov)
+import home  # noqa: E402  the home page: the 5 Dec page plus the changes since (9 Dec)
 
 posts = [p for p in json.loads(read("posts.json")) if p.get("published", True)]
 posts.sort(key=lambda p: p["date"], reverse=True)          # newest first
@@ -400,16 +401,9 @@ def board_css(css):
 
 
 def build_home():
-    body, css = pages.home(DESIGN)
-    write("index.html", shell(
-        title="SeaSand · A Co-context platform for humans & AI",
-        canonical=f"{BASE}/",
-        description="Do your people and your AI know the same things about your company’s work? SeaSand gives your people and your AI one context: lower AI cost, better answers, and derived knowledge to build on.",
-        current="home", body=body, css=board_css(css),
-        js=("if (location.hash === '#hiring') location.replace('/hiring/');  /* old links to the Hiring section */\n"
-            + COVER_FX_JS + pages.band_fx_call("#top.ss-hero", bubbles=False, shafts=False) + HUSH_JS  # no bubbles on home (Ani, 30 Nov)
-            + pages.SEASCAPE_JS + pages.ROCKET_JS),  # the three views' tabs; the rocket lands (Ani, 30 Nov)
-    ))
+    """The home page is the 5 Dec page with the later changes applied (see home.py); pages.home (the old generator) is no longer used."""
+    write("index.html", home.build(css_v=CSS_V))
+    sync_page_nav("index.html", current="home")
 
 
 def build_how():
