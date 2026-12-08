@@ -202,7 +202,13 @@ def promise_second(body):
     close = close[:t0] + close[close.index("</svg>", t0) + 6:]
     close = close.replace('<section id="close" style="background: #264f86; color: #fbf8f2;',
                           '<section id="promise" class="ss-promise" style="background: #f3ebdd; color: #151821;', 1)
-    close = (close.replace('fill="#dbe4ef"', 'fill="#5c5a52"').replace("padding: 56px 40px 96px", "padding: 88px 40px 96px"))
+    close = (close.replace('fill="#dbe4ef"', 'fill="#5c5a52"').replace("padding: 56px 40px 96px", "padding: 56px 40px 96px"))
+    # 8 Dec feedback (via Ani): the promise has two elements, cost first, then the one-context line.
+    ctx = close.index("<h2", close.index('<section id="promise"'))
+    close = (close[:ctx] + '<span style="display: block; width: 48px; height: 2px; background: #264f86"></span>'
+             '<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #6e5729">THE PROMISE · ONE CONTEXT</span>' + close[ctx:])
+    o = close.index(">", close.index('<section id="promise"')) + 1
+    close = close[:o] + "\n" + story.cost_promise_row() + close[o:]
     body = body[:cs] + body[ce:]
     hs, he = section(body, "top")
     body = body[:he] + "\n\n<!-- 2 · THE PROMISE (moved up and on sand, Ani 30 Nov) -->\n" + close + body[he:]

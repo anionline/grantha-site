@@ -508,3 +508,66 @@ def _how_page(how, reuse, panel, gray, wave_in, wave_out):
                       "Agents start from what was already worked out.", sea=False)
             + "\n" + panel + "\n</section>")
     return ("\n".join([hero, how, _sea(reuse, wave_in, wave_out, "reuse"), both, _sea(gray, wave_in, "", "gray-box")]))
+
+
+
+# ---------- The promise, first element: cost (feedback relayed by Ani, 8 Dec) ----------
+def _pages(x0, y0, solid=None, ghost=False):
+    """A 10 × 4 grid of small document icons (40 documents). One can be solid and highlighted; the rest ghost."""
+    out = []
+    for r in range(4):
+        for c in range(10):
+            x, y = x0 + c * 28, y0 + r * 34
+            hit = solid == (c, r)
+            if ghost and not hit:
+                out.append(f'<rect x="{x}" y="{y}" width="22" height="28" rx="2" fill="none" stroke="#b9b2a2" stroke-width="1" stroke-dasharray="3 3" opacity=".7"/>')
+            elif hit:
+                out.append(f'<rect x="{x - 3}" y="{y - 4}" width="28" height="36" rx="2.5" fill="#fbf8f2" stroke="#264f86" stroke-width="1.6"/>'
+                           f'<rect x="{x + 1}" y="{y + 7}" width="20" height="11" fill="#c9a46c" fill-opacity=".7" stroke="#6e5729" stroke-width=".8"/>'
+                           f'<path d="M{x + 2} {y + 2} H{x + 17} M{x + 2} {y + 22} H{x + 18}" stroke="#9aa6b8" stroke-width="1.4"/>')
+            else:
+                out.append(f'<rect x="{x}" y="{y}" width="22" height="28" rx="2" fill="#e9e3d8" stroke="#b9b2a2" stroke-width="1"/>'
+                           f'<path d="M{x + 4} {y + 8} H{x + 18} M{x + 4} {y + 14} H{x + 18} M{x + 4} {y + 20} H{x + 14}" stroke="#a49d8e" stroke-width="1.2"/>')
+    return "".join(out)
+
+
+def _pill(y):
+    return (f'<rect x="12" y="{y}" width="104" height="38" rx="19" fill="#fbf8f2" stroke="#264f86" stroke-width="1.4"/>'
+            f'<text x="64" y="{y + 24}" font-family="Inter, sans-serif" font-size="17" fill="{INK}" text-anchor="middle">A question</text>'
+            f'<path d="M124 {y + 19} H168" stroke="#264f86" stroke-width="1.6"/><path d="M162 {y + 13} L170 {y + 19} L162 {y + 25}" fill="none" stroke="#264f86" stroke-width="1.6"/>')
+
+
+COST_GRAPHIC = (
+    '<figure aria-label="Illustration: the same question asked two ways. Today the AI reads a whole folder of forty documents and you pay for all forty. '
+    'With SeaSand it reads the one paragraph that serves the question and leaves the other thirty-nine closed." style="flex: 1 1 460px; min-width: 0; margin: 0">'
+    '<svg viewBox="0 0 620 490" role="img" aria-label="Top: a question sends the AI through all forty documents in a folder. Bottom: the same question reaches one paragraph in one document; the other thirty-nine stay closed." '
+    'style="width: 100%; max-width: 600px; height: auto; display: block; margin: 0 auto">'
+    f'<text x="12" y="24" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" letter-spacing="3" fill="{SAND_SUB}">TODAY</text>'
+    f'<text x="608" y="24" font-family="IBM Plex Mono, monospace" font-size="13" letter-spacing="2" fill="#8a8276" text-anchor="end">ILLUSTRATION</text>'
+    + _pill(78) + _pages(180, 40)
+    + f'<text x="180" y="200" font-family="Inter, sans-serif" font-size="20" font-weight="600" fill="{INK}">The whole folder, every time</text>'
+    f'<text x="180" y="226" font-family="Inter, sans-serif" font-size="17" fill="#a8321f">40 read, and you pay for all 40</text>'
+    f'<path d="M12 246 H608" stroke="{SAND_LINE}" stroke-width="1"/>'
+    f'<text x="12" y="276" font-family="IBM Plex Mono, monospace" font-size="15" font-weight="600" letter-spacing="3" fill="{BLUE}">WITH SEASAND</text>'
+    + _pill(318) + _pages(180, 284, solid=(3, 1), ghost=True)
+    + f'<text x="180" y="442" font-family="Inter, sans-serif" font-size="20" font-weight="600" fill="{INK}">Only what serves the ask</text>'
+    f'<text x="180" y="468" font-family="Inter, sans-serif" font-size="17" fill="{BLUE}">1 paragraph read, 39 stay closed</text>'
+    '</svg></figure>')
+
+
+def cost_promise_row():
+    """The promise opens with cost, then goes on to the one-context line (Ani, 8 Dec: 'two elements ... cost probably comes first')."""
+    return (
+        '<div class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 88px 40px 48px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">\n'
+        '<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px">\n'
+        '<span style="display: block; width: 48px; height: 2px; background: #264f86"></span>'
+        f'<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: {SAND_GOLD}">THE PROMISE · LOWER AI COST</span>'
+        "<h2 style=\"font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(32px, 4vw, 52px); line-height: 1.1; letter-spacing: -1px; max-width: 860px\">"
+        "Don’t keep paying for your AI to re-read all your files every time you ask it a question.</h2>"
+        f"<p style=\"font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; color: {BLUE}; max-width: 640px\">"
+        "Read what serves the ask, not the whole folder.</p>"
+        '<p style="font-size: 19px; line-height: 1.6; max-width: 640px">SeaSand gives your AI a short map of your company’s documents, so it opens the few that answer the question and skips the rest. '
+        'Measured on our own documents, that is 6× to 60× fewer tokens.*</p>'
+        f'<span style="font-size: 13px; color: {SAND_SUB}">* Measured on our own 1,134 documents, 46 scored questions.</span>'
+        '</div>\n' + COST_GRAPHIC + '\n</div>\n'
+        f'<div style="max-width: 1120px; margin: 0 auto; border-top: 1px solid {SAND_LINE}"></div>\n')
