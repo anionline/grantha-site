@@ -300,7 +300,7 @@ html { scroll-padding-top: 136px; }
 .ssx-up{animation:ssx-rise 4.5s ease-out infinite}
 .ssx-pulse{animation:ssx-pulse 2.6s ease-in-out infinite}
 .ssx-bar{transform-box:fill-box;transform-origin:0 50%}
-@supports (animation-timeline: view()){.ssx-bar{animation:ssx-grow linear both;animation-timeline:view();animation-range:entry 10% cover 40%}}
+@supports (animation-timeline: view()){.ssx-bar{animation:ssx-grow linear both;animation-timeline:view();animation-range:entry 0% entry 100%}}
 #knowledge .ssx-up,#knowledge .ssx-flow{animation:none!important}
 @media (prefers-reduced-motion: reduce){#problem *,#knowledge *,#who .ssx-ico *{animation:none!important}}
 @media (max-width: 720px){.ssx-anspic{display:none}
