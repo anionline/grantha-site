@@ -14,7 +14,7 @@ from story_data import ctx  # noqa: E402
 
 # Light shafts, motes and bubbles over a sea band (the initCover function from the post covers), with no sand mask.
 NO_SAND = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII="
-BAND_GEO = '{"pearl": [0, 0, 0], "shell": [0.86, 1.04, 0.22], "floor": 1.0, "light": [0.8, -0.45]}'
+BAND_GEO = '{"pearl": [0, 0, 0], "shell": [0.86, 1.04, 0.22], "floor": 1.0, "light": [0.8, -0.45], "bubbleScale": 0.1}'
 
 
 def band_fx_call(selector, bubbles=True, shafts=True):

@@ -641,7 +641,7 @@ function initCover(fig, GEO, SANDMASK) {
     ctx.save();
     bubbles = bubbles.filter(function (b) {
       b.y -= b.vy * dt; b.age += dt;
-      var x = (b.x + Math.sin(t * 2.2 + b.ph) * b.wob) * Wc, y = b.y * Hc, r = b.r * Wc;
+      var x = (b.x + Math.sin(t * 2.2 + b.ph) * b.wob) * Wc, y = b.y * Hc, r = b.r * Wc * (G.bubbleScale || 1);  /* full-width sea bands: smaller bubbles (Ani, 9 Dec) */
       var fade = Math.min(1, b.age * 2) * Math.min(1, b.y / 0.15);
       if (b.y < -0.05) return false;
       var g = ctx.createRadialGradient(x, y, r * 0.2, x, y, r);

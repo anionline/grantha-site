@@ -482,7 +482,7 @@ function initCover(fig, GEO, SANDMASK) {
     ctx.save();
     bubbles = bubbles.filter(function (b) {
       b.y -= b.vy * dt; b.age += dt;
-      var x = (b.x + Math.sin(t * 2.2 + b.ph) * b.wob) * Wc, y = b.y * Hc, r = b.r * Wc;
+      var x = (b.x + Math.sin(t * 2.2 + b.ph) * b.wob) * Wc, y = b.y * Hc, r = b.r * Wc * (G.bubbleScale || 1);  /* full-width sea bands: smaller bubbles (Ani, 9 Dec) */
       var fade = Math.min(1, b.age * 2) * Math.min(1, b.y / 0.15);
       if (b.y < -0.05) return false;
       if (G.rocket && G.rocket.surface && b.y < G.rocket.surface) return false;  /* no bubbles in the air above the sea (Ani, 5 Dec) */
@@ -656,7 +656,7 @@ function initCover(fig, GEO, SANDMASK) {
   } else { mask.addEventListener('load', function () { frame(t0 + 3000); }); if (rImg) rImg.addEventListener('load', function () { frame(performance.now()); }); }
   var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { size(); if (still && !raf) frame(performance.now()); }, 150); });
 }
-initCover(document.querySelector(".sea-sub"), {"pearl": [0, 0, 0], "shell": [0.86, 1.04, 0.22], "floor": 1.0, "light": [0.8, -0.45]}, "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=");
+initCover(document.querySelector(".sea-sub"), {"pearl": [0, 0, 0], "shell": [0.86, 1.04, 0.22], "floor": 1.0, "light": [0.8, -0.45], "bubbleScale": 0.1}, "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNkYAAAAAYAAjCB0C8AAAAASUVORK5CYII=");
 </script>
 <script src="/assets/shore.js" defer></script>
 </body>

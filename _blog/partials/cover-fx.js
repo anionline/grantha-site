@@ -94,7 +94,7 @@ function initCover(fig, GEO, SANDMASK) {
     ctx.save();
     bubbles = bubbles.filter(function (b) {
       b.y -= b.vy * dt; b.age += dt;
-      var x = (b.x + Math.sin(t * 2.2 + b.ph) * b.wob) * Wc, y = b.y * Hc, r = b.r * Wc;
+      var x = (b.x + Math.sin(t * 2.2 + b.ph) * b.wob) * Wc, y = b.y * Hc, r = b.r * Wc * (G.bubbleScale || 1);  /* full-width sea bands: smaller bubbles (Ani, 9 Dec) */
       var fade = Math.min(1, b.age * 2) * Math.min(1, b.y / 0.15);
       if (b.y < -0.05) return false;
       if (G.rocket && G.rocket.surface && b.y < G.rocket.surface) return false;  /* no bubbles in the air above the sea (Ani, 5 Dec) */
