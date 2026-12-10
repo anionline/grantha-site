@@ -529,24 +529,3 @@ SEASCAPE_JS = """
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
 })();
 """
-
-
-# ---------- hero photos on the top sea band (Ani, 9 Dec): diver on Hiring, big-wave barrel on Sea Suite ----------
-# Free Unsplash photos, served from Unsplash's CDN: diver by Clint Bustrillos (1CfmH5WGwMQ), barrel by Matt Paul Catalano (MUwfuO5RXEo).
-# Toned into the sea navy; a little motion (Ani: "a bit of animation"): slow push-in, the diver bobs, the barrel drifts.
-SEA_PHOTO_CSS = """<style>
-.sea-photo { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-.sea-photo i { position: absolute; inset: -6% -4%; background-repeat: no-repeat; will-change: transform; }
-.sea-photo::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, #264f86 0%, #264f86 40%, rgba(38,79,134,0) 66%), linear-gradient(rgba(38,79,134,.48), rgba(38,79,134,.48)); }
-.sea-photo--diver i { background-image: url(https://images.unsplash.com/photo-1597332631449-19e77016b782?w=2400&q=80&auto=format); background-size: 64% auto; background-position: 100% 47%; animation: sp-push 26s ease-in-out infinite alternate, sp-bob 6.5s ease-in-out infinite; }
-.sea-photo--barrel i { background-image: url(https://images.unsplash.com/photo-1616645728806-838c6bf184af?w=2400&q=80&auto=format); background-size: 72% auto; background-position: 100% 74%; animation: sp-push 30s ease-in-out infinite alternate, sp-drift 14s ease-in-out infinite alternate; }
-@keyframes sp-push { from { scale: 1; } to { scale: 1.08; } }
-@keyframes sp-bob { 0%, 100% { translate: 0 0; } 50% { translate: 0 1.2%; } }
-@keyframes sp-drift { from { translate: 1.5% 0.6%; } to { translate: -1.5% -0.6%; } }
-.sea-sub.has-photo > canvas { opacity: .35; }
-@media (prefers-reduced-motion: reduce) { .sea-photo i { animation: none; } }
-</style>"""
-
-
-def sea_photo(kind):
-    return SEA_PHOTO_CSS + f'<div class="sea-photo sea-photo--{kind}" aria-hidden="true"><i></i></div>'
