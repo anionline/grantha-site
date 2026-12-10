@@ -489,7 +489,7 @@ function initCover(fig, GEO, SANDMASK) {
   var shafts = [];
   for (var i = 0; i < 9; i++) shafts.push({ a: -0.62 + i * 0.15 + (Math.random() - 0.5) * 0.06, w: 0.018 + Math.random() * 0.03, sp: 0.12 + Math.random() * 0.2, ph: Math.random() * 6.28, k: 0.5 + Math.random() * 0.5 });
   function drawShafts(t) {
-    if (G.shafts === false) return;  /* no rays on the home hero (Ani, 5 Dec) */
+    if (G.shafts !== true) return;  /* no sun rays anywhere (Ani, 5 and 10 Dec) */
     var lt = G.light || [0.46, -0.55], sx = lt[0] * Wc, sy = lt[1] * Hc, L = Hc * 1.9;
     ctx.save(); ctx.globalCompositeOperation = 'screen';
     try { ctx.filter = 'blur(' + Math.round(10 * dpr) + 'px)'; } catch (e) {}
