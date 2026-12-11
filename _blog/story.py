@@ -593,7 +593,7 @@ def cost_promise_row():
         '<div class="ss-pad" style="max-width: 1200px; margin: 0 auto; padding: 88px 40px 48px; display: flex; flex-wrap: wrap; gap: 48px; align-items: center">\n'
         '<div style="flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; gap: 24px">\n'
         '<span style="display: block; width: 48px; height: 2px; background: #264f86"></span>'
-        f'<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: {SAND_GOLD}">THE PROMISE · LOWER AI COST</span>'
+        f'<span style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: {SAND_GOLD}">LOWER AI COST</span>'
         "<h2 style=\"font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(32px, 4vw, 52px); line-height: 1.1; letter-spacing: -1px; max-width: 860px\">"
         "Don’t keep paying for your AI to re-read all your files every time you ask it a question.</h2>"
         f"<p style=\"font-family: 'Inter Tight', sans-serif; font-weight: 500; font-size: clamp(24px, 2.6vw, 32px); line-height: 1.2; color: {BLUE}; max-width: 640px\">"
