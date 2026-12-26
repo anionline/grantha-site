@@ -1,5 +1,24 @@
 [
   {
+    "slug": "lets-make-2027-amazing",
+    "title": "Let's make 2027 amazing",
+    "date": "2026-12-26",
+    "author": "Ani Chaudhuri",
+    "role": "Founder & CEO",
+    "dek": "We have better tools than any generation before us. Let's use them on the problems that matter most.",
+    "description": "We have better tools than any generation before us. Let's use them on the problems that matter most.",
+    "image": "og-v4.jpg",
+    "published": true,
+    "cover_alt": "Hokusai's woodblock print of a great wave about to break over three rowing boats, with Mount Fuji small in the distance. Printed in the sky: Be fearless. Make mistakes.",
+    "hero": "hero-v4.jpg",
+    "hero_w": 2400,
+    "hero_h": 1200,
+    "hero_phone": "hero-v4-phone.webp",
+    "hero_phone_h": 1355,
+    "hero_ink": "#183a66",
+    "hero_label_min": "10.8%"
+  },
+  {
     "slug": "idiot-index",
     "title": "The idiot-index, from rockets to AI answers",
     "date": "2026-12-05",

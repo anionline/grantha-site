@@ -261,6 +261,14 @@ def post_parts(i):
         img_src = f'/blog/{p["slug"]}/{stem}-{widths[0]}.webp' if widths else f'/blog/{p["slug"]}/{p["hero"]}'
         hero = (f'<p class="where hero-over-where">Ship’s Log</p>\n      <figure class="hero-full-img"><img src="{img_src}"{srcset} alt="{e(p.get("cover_alt", ""))}" '
                 f'width="{p.get("hero_w", 2400)}" height="{p.get("hero_h", 945)}" fetchpriority="high" decoding="async"></figure>')
+        if p.get("hero_phone"):
+            # Taller crop on phones, so the picture stays large enough to read.
+            hero = hero.replace("<img ", f'<picture><source media="(max-width: 640px)" srcset="/blog/{p["slug"]}/{p["hero_phone"]}" width="1200" height="{p.get("hero_phone_h", 1080)}"><img ', 1).replace("></figure>", "></picture></figure>", 1)
+        if p.get("hero_ink"):
+            # Light cover: the eyebrow is printed in ink instead of white.
+            # hero_label_min: keep the eyebrow clear of something at the picture's left edge (not on the phone picture).
+            label = f' @media (min-width: 641px) {{ .hero-full .hero-over-where {{ left: max({p["hero_label_min"]}, calc((100% - 1104px)/2)); }} }}' if p.get("hero_label_min") else ""
+            hero = f'<style>.hero-full .hero-over-where {{ color: {p["hero_ink"]}; text-shadow: none; }} .hero-full .hero-over-where::before {{ background: {p["hero_ink"]}; }}{label}</style>\n      ' + hero
         band, extra_js = " hero-full", "<!-- no cover fx on a full sand hero -->"
     head = (f'<header class="post-head">\n        <p class="date"><time datetime="{p["date"]}">{fmt(p["date"])}</time></p>\n'
             f'        <h1>{e(p["title"])}</h1>\n        <p class="dek"><strong>{e(p["dek"])}</strong>'

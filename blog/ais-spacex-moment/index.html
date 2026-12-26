@@ -300,6 +300,7 @@ html { scroll-padding-top: 136px; }
       <nav class="postnav" aria-label="Ship’s Log posts">
         <p class="kicker">Posts</p>
         <ul>
+          <li><a href="/blog/lets-make-2027-amazing/"><span class="date"><time datetime="2026-12-26">Dec 26, 2026</time></span><span class="t">Let&#x27;s make 2027 amazing</span></a></li>
           <li><a href="/blog/idiot-index/"><span class="date"><time datetime="2026-12-05">Dec 5, 2026</time></span><span class="t">The idiot-index, from rockets to AI answers</span></a></li>
           <li><a href="/blog/new-ideas-new-names/"><span class="date"><time datetime="2026-11-25">Nov 25, 2026</time></span><span class="t">New ideas, new names, old references</span></a></li>
           <li><a href="/blog/ais-spacex-moment/" aria-current="page"><span class="date"><time datetime="2026-11-15">Nov 15, 2026</time></span><span class="t">AI&#x27;s SpaceX moment</span></a></li>
@@ -534,7 +535,7 @@ function initCover(fig, GEO, SANDMASK) {
     ctx.save();
     bubbles = bubbles.filter(function (b) {
       b.y -= b.vy * dt; b.age += dt;
-      var x = (b.x + Math.sin(t * 2.2 + b.ph) * b.wob) * Wc, y = b.y * Hc, r = b.r * Wc;
+      var x = (b.x + Math.sin(t * 2.2 + b.ph) * b.wob) * Wc, y = b.y * Hc, r = b.r * Wc * (G.bubbleScale || 1);  /* full-width sea bands: smaller bubbles (Ani, 9 Dec) */
       var fade = Math.min(1, b.age * 2) * Math.min(1, b.y / 0.15);
       if (b.y < -0.05) return false;
       if (G.rocket && G.rocket.surface && b.y < G.rocket.surface) return false;  /* no bubbles in the air above the sea (Ani, 5 Dec) */
